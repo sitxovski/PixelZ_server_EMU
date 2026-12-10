@@ -14,6 +14,34 @@
 
 </div>
 
+<div align="center">
+
+## 📥 [DOWNLOAD THE READY-TO-PLAY PACK — Yandex Disk](https://disk.yandex.ru/d/lBZyWmJ0pl_c6g)
+
+### [`PixelzPortable.zip`](https://disk.yandex.ru/d/lBZyWmJ0pl_c6g) · 1.8 GB · Windows 10/11 + Android arm64
+
+**Game + server in one archive. Nothing to install on the PC — unpack, set the address, play.**
+
+</div>
+
+> [!IMPORTANT]
+> **What the archive contains**
+>
+> | Folder / file | What it is |
+> |---|---|
+> | `apk\` | 🎮 **The game itself** — patched _Fury Survivor_ v1.070, 4 split APKs (install all 4 together) |
+> | `server\` | 🖥️ The game server with admin panel and 100 bots (empty database — your account is created on first login) |
+> | `python\` | 🐍 Portable Python 3.13 with all server libraries — no installation needed |
+> | `set_server_address.cmd` | 📍 Writes your PC's address into the APK and re-signs it |
+> | `start_server.cmd` · `autostart_on.cmd` / `autostart_off.cmd` | ▶️ Run the server in a window / as a hidden background task at logon |
+> | `firewall_allow.cmd` | 🔓 Opens the server port in Windows Firewall |
+> | `install_apk.cmd` + `tools\adb\` | 📱 Installs the game on a phone over USB (adb included) |
+> | `settings.cmd` | ⚙️ Port and admin login |
+> | `keys\` | 🔑 The APK signing key (needed to change the address and to update the installed game) |
+> | `README.md` / `README_RU.md` | 📖 Step-by-step guide: PC setup, network, APK address, 3 ways to install, troubleshooting |
+>
+> SHA-256: `86ec81e1fa578573d858ddf96455a098d152d73101debcb84a8948bedef7f2ec`
+
 ---
 
 ## ✨ What it is
@@ -34,7 +62,7 @@ down. This project rebuilds the game server from the client's own code and traff
 
 The pack contains a step-by-step guide in English and Russian. In short:
 
-1. Unpack `PixelzPortable.zip` anywhere on a Windows PC.
+1. [Download `PixelzPortable.zip`](https://disk.yandex.ru/d/lBZyWmJ0pl_c6g) and unpack it anywhere on a Windows PC.
 2. `set_server_address.cmd` → pick the PC's address the phone can reach (LAN or [Tailscale](https://tailscale.com/)).
 3. `firewall_allow.cmd`, then `start_server.cmd` (or `autostart_on.cmd` for a background service).
 4. Install the 4 APKs together: `install_apk.cmd` over USB, or the SAI app on the phone.
@@ -42,8 +70,8 @@ The pack contains a step-by-step guide in English and Russian. In short:
 
 Full guide: [`tools/pack/files/README.md`](tools/pack/files/README.md).
 
-> APKs, game assets and signing keys are **not** in this repository. Build the pack from your own copy of the
-> game (see below).
+> APKs, game assets and signing keys are **not** in this repository — get the ready pack from
+> [Yandex Disk](https://disk.yandex.ru/d/lBZyWmJ0pl_c6g) or build it from your own copy of the game (see below).
 
 ## 🧩 Repository layout
 
