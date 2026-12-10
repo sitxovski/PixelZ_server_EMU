@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>DB browser</h1>
+<p class="muted small">{{ path }} · {{ '{:,}'.format(size) }} bytes · <a href="/admin/db/sql">read-only SQL console →</a></p>
+<div class="tablewrap"><table class="t" style="max-width:700px">
+  <tr><th>table</th><th class="num">rows</th><th class="num">columns</th></tr>
+  {% for t in tables %}<tr><td><a href="/admin/db/{{ t.name }}">{{ t.name }}</a></td><td class="num">{{ '{:,}'.format(t.rows) }}</td><td class="num">{{ t.cols }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "_m.html" import csrf_field, postbtn with context %}
+{% block content %}
+<h1>Hot update</h1>
+<p class="muted small">game.getVersion → <code>{update:1, id, url}</code>: the client downloads the zip (lua / asset bundles) into
+persistentDataPath. Zips in <code>{{ hdir }}</code> are served at <code>/hotupdate/&lt;name&gt;</code>.</p>
+<div class="panel">
+  <h2>Current config {% if hu.enabled %}<span class="badge warn">ENABLED</span>{% else %}<span class="badge">disabled</span>{% endif %}</h2>
+  <form method="post" action="/admin/hotupdate/config" class="row">
+    {{ csrf_field() }}
+    <label class="check"><input type="checkbox" name="enabled" value="1" {{ 'checked' if hu.enabled }}> enabled</label>
+    <label>id <input type="number" name="id" value="{{ hu.id or 0 }}"></label>
+    <label style="flex:1">url <input name="url" class="wide" value="{{ hu.url or '' }}"></label>
+    <button class="primary">Save</button>
+  </form>
+</div>
+<div class="panel">
+  <h2>Files</h2>
+  <div class="tablewrap"><table class="t compact">
+    <tr><th>name</th><th class="num">size</th><th>modified</th><th></th></tr>
+    {% for f in files %}
+    <tr><td><a href="/hotupdate/{{ f.name }}">{{ f.name }}</a>{% if hu.url and hu.url.endswith('/' ~ f.name) %} <span class="badge ok">in use</span>{% endif %}</td>
+      <td class="num">{{ '{:,}'.format(f.size) }}</td><td class="small">{{ f.mtime|ts }}</td>
+      <td class="actions">
+        <form method="post" action="/admin/hotupdate/use" class="inline" data-confirm="Make every client download {{ f.name }}?">
+          {{ csrf_field() }}<input type="hidden" name="name" value="{{ f.name }}">
+          <input name="base" value="{{ base }}" size="26" title="public base URL the phones use"><button class="small primary">Use (new id)</button></form>
+        {{ postbtn('/admin/hotupdate/delete', 'Delete', cls='small danger', fields={'name': f.name}, confirm='Delete this file?') }}
+      </td></tr>
+    {% else %}<tr><td colspan="4" class="muted">no files</td></tr>{% endfor %}
+  </table></div>
+  <h3>Upload zip</h3>
+  <form method="post" action="/admin/hotupdate/upload" enctype="multipart/form-data" class="row">
+    {{ csrf_field() }}
+    <input type="file" name="file" accept=".zip">
+    <label>save as (optional) <input name="name" placeholder="update_2.zip"></label>
+    <button class="primary">Upload</button>
+  </form>
+</div>
+{% endblock %}

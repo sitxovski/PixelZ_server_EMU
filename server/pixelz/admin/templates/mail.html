@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_m.html" import pager, postbtn, csrf_field, ulink with context %}
+{% from "_mailform.html" import mail_fields with context %}
+{% block content %}
+<h1>Mail & gifts</h1>
+<div class="panel" id="compose">
+  <h2>Compose</h2>
+  <form method="post" action="/admin/mail/send" class="stack" data-confirm="Send this mail?">
+    {{ csrf_field() }}
+    <div class="row">
+      <label class="check"><input type="radio" name="target" value="player" checked> player(s)</label>
+      <label>player ids (comma separated) <input name="user_ids" value="{{ user }}" size="30"></label>
+      <label class="check"><input type="radio" name="target" value="broadcast"> broadcast to everybody ({{ players_total }} players, incl. future ones)</label>
+    </div>
+    {{ mail_fields(None, [], {}, langs, charge_keys) }}
+    <button class="primary">Send</button>
+  </form>
+  <p class="small muted">Rewards are granted client-side when the mail is claimed (once per player). reOrder makes the client deliver the
+  ChargeRoot package again (purchase recovery).</p>
+</div>
+
+<form class="panel row" method="get">
+  <label>player id <input name="user" value="{{ user }}" size="10"></label>
+  <label>kind <select name="kind">{% for v, l in [('', 'all'), ('personal', 'personal'), ('broadcast', 'broadcast')] %}<option value="{{ v }}" {{ 'selected' if v == kind }}>{{ l }}</option>{% endfor %}</select></label>
+  <label>text <input name="q" value="{{ q }}"></label>
+  <label class="check"><input type="checkbox" name="deleted" value="1" {{ 'checked' if deleted == '1' }}> include deleted</label>
+  <button>Filter</button>
+</form>
+{{ pager(p) }}
+<div class="tablewrap"><table class="t compact">
+  <tr><th>#</th><th>to</th><th>title</th><th>rewards</th><th>window</th><th>created</th><th class="num">claims</th><th></th></tr>
+  {% for m in rows %}
+  <tr class="{{ 'muted' if m.deleted }}">
+    <td><a href="/admin/mail/{{ m.id }}">{{ m.id }}</a></td>
+    <td>{% if m.user_id %}{{ ulink(m.user_id, m.display_name) }}{% else %}<span class="badge info">broadcast</span>{% endif %}</td>
+    <td>{{ m.title|trunc(60) }}{% if m.i18n %} <span class="badge">i18n</span>{% endif %}{% if m.re_order %} <span class="badge info">reOrder {{ m.re_order }}</span>{% endif %}{% if m.deleted %} <span class="badge">deleted</span>{% endif %}</td>
+    <td class="small">{{ rewards_label(jload(m.rewards, []))|trunc(120) }}</td>
+    <td class="small">{{ m.start|ts(False) }} → {{ m.end|ts(False) }}</td>
+    <td class="small nowrap">{{ m.created|ts(False) }}</td>
+    <td class="num">{{ m.claims }}</td>
+    <td class="actions">
+      {% if m.deleted %}{{ postbtn('/admin/mail/%d/restore'|format(m.id), 'Restore', cls='small') }}
+      {% else %}{{ postbtn('/admin/mail/%d/delete'|format(m.id), 'Delete', cls='small danger', confirm='Hide this mail from players?') }}{% endif %}
+    </td>
+  </tr>
+  {% else %}<tr><td colspan="8" class="muted">no mail</td></tr>{% endfor %}
+</table></div>
+{{ pager(p) }}
+{% endblock %}

@@ -1,0 +1,36 @@
+{% macro csrf_field() %}<input type="hidden" name="_csrf" value="{{ csrf }}">{% endmacro %}
+
+{# small inline POST button form #}
+{% macro postbtn(action, label, confirm=None, cls='', fields=None, title='') %}
+<form method="post" action="{{ action }}" class="inline"{% if confirm %} data-confirm="{{ confirm }}"{% endif %}>
+  {{ csrf_field() }}
+  {% for k, v in (fields or {}).items() %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
+  <button type="submit" class="btn {{ cls }}"{% if title %} title="{{ title }}"{% endif %}>{{ label }}</button>
+</form>
+{% endmacro %}
+
+{% macro pager(p) %}
+{% if p.pages > 1 %}
+<div class="pager">
+  {% if p.page > 1 %}<a href="{{ qs(page=1) }}">« first</a> <a href="{{ qs(page=p.page-1) }}">‹ prev</a>{% endif %}
+  <span>page {{ p.page }} / {{ p.pages }} · {{ p.total }} rows</span>
+  {% if p.page < p.pages %}<a href="{{ qs(page=p.page+1) }}">next ›</a> <a href="{{ qs(page=p.pages) }}">last »</a>{% endif %}
+</div>
+{% else %}<div class="pager"><span>{{ p.total }} rows</span></div>{% endif %}
+{% endmacro %}
+
+{# rewards editor: hidden JSON input + JS rows with item key autocomplete #}
+{% macro rewards_editor(name='rewards', value=None) %}
+<div class="rewards-editor" data-name="{{ name }}">
+  <input type="hidden" name="{{ name }}" value="{{ (value or [])|jcompact }}">
+  <div class="rw-rows"></div>
+  <button type="button" class="btn small rw-add">+ reward</button>
+  <noscript>Rewards JSON: <textarea name="{{ name }}_raw"></textarea></noscript>
+</div>
+{% endmacro %}
+
+{% macro dtinput(name, value, required=False) %}
+<input type="datetime-local" step="1" name="{{ name }}" value="{{ value|dtl }}"{{ ' required' if required }} class="dt">
+{% endmacro %}
+
+{% macro ulink(uid, name=None) %}{% if uid %}<a href="/admin/players/{{ uid }}">{{ uid }}{% if name %} · {{ name }}{% endif %}</a>{% else %}—{% endif %}{% endmacro %}

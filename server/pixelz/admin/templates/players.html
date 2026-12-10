@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_m.html" import pager with context %}
+{% block content %}
+<h1>Players</h1>
+<form class="panel row" method="get">
+  <label>id / name / sdk_id / note <input name="q" value="{{ q }}" autofocus></label>
+  <label>show <select name="show">
+    {% for v, l in [('', 'all'), ('online', 'online (5 min)'), ('new', 'new (24 h)'), ('banned', 'banned'), ('reported', 'anti-cheat reports')] %}
+    <option value="{{ v }}" {{ 'selected' if v == show }}>{{ l }}</option>{% endfor %}</select></label>
+  <label>sort <select name="sort">{% for s in sorts %}<option {{ 'selected' if s == sort }}>{{ s }}</option>{% endfor %}</select></label>
+  <button class="primary">Search</button> <a href="/admin/players">reset</a>
+</form>
+{{ pager(p) }}
+<div class="tablewrap"><table class="t">
+  <tr><th>id</th><th>name</th><th>sdk_id</th><th class="num">lvl</th><th class="num">base</th><th>zone</th><th>platform / lang</th>
+      <th>created</th><th>last seen</th><th>flags</th></tr>
+  {% for u in rows %}
+  <tr>
+    <td><a href="/admin/players/{{ u.id }}">{{ u.id }}</a></td>
+    <td>{{ u.display_name or '' }}{% if u.name_flag %} <span class="badge">{{ u.name_flag }}</span>{% endif %}</td>
+    <td class="small mono">{{ u.sdk_id|trunc(28) }}</td>
+    <td class="num">{{ u.level }}</td><td class="num">{{ u.base_city_level }}</td><td>{{ u.zone }}</td>
+    <td class="small">{{ u.platform or '' }} {{ u.lang or '' }}</td>
+    <td class="small nowrap">{{ u.created|ts(False) }}</td>
+    <td class="small nowrap">{{ u.last_seen|ago(game_now) }}</td>
+    <td>{% if u.banned %}<span class="badge bad">banned</span>{% endif %}
+        {% if u.last_seen and u.last_seen >= game_now - 300 %}<span class="badge ok">online</span>{% endif %}
+        {% if u.hacker_reports %}<span class="badge warn">{{ u.hacker_reports }} reports</span>{% endif %}
+        {% if u.server_command %}<span class="badge info">cmd</span>{% endif %}</td>
+  </tr>
+  {% else %}<tr><td colspan="10" class="muted">no players found</td></tr>{% endfor %}
+</table></div>
+{{ pager(p) }}
+{% endblock %}

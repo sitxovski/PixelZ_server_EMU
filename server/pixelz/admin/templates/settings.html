@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% from "_m.html" import csrf_field, postbtn, dtinput with context %}
+{% block content %}
+<h1>Settings</h1>
+<div class="panel" id="quick">
+  <h2>Server state & clock</h2>
+  <div class="grid">
+    <form method="post" action="/admin/settings/state" class="stack">
+      {{ csrf_field() }}
+      <label class="field">versionState (account.login)
+        <select name="version_state">{% for c in choices.version_state %}<option {{ 'selected' if c == version_state }}>{{ c }}</option>{% endfor %}
+          {% if version_state not in choices.version_state %}<option selected>{{ version_state }}</option>{% endif %}</select></label>
+      <label class="check"><input type="checkbox" name="maintenance" value="1" {{ 'checked' if maintenance }}> maintenance (reject all calls except login/version with -899)</label>
+      <button class="primary">Apply</button>
+    </form>
+    <div class="stack">
+      <div>Real UTC <span class="mono">{{ real_now|ts }}</span> · offset <b>{{ time_offset }}</b> s · game <span class="mono"><b>{{ game_now|ts }}</b></span></div>
+      <form method="post" action="/admin/settings/time" class="row">{{ csrf_field() }}<input type="hidden" name="mode" value="target">
+        <label>set game clock to (UTC) {{ dtinput('target', game_now) }}</label><button>Set</button></form>
+      <form method="post" action="/admin/settings/time" class="row">{{ csrf_field() }}<input type="hidden" name="mode" value="offset">
+        <label>offset seconds <input type="number" name="offset" value="{{ time_offset }}"></label><button>Set</button></form>
+      <div class="actions">
+        {% for s, l in [(-86400, '−1 d'), (-3600, '−1 h'), (3600, '+1 h'), (86400, '+1 d'), (604800, '+7 d')] %}
+        {{ postbtn('/admin/settings/time', l, cls='small', fields={'mode': 'shift', 'shift': s}) }}{% endfor %}
+        {{ postbtn('/admin/settings/time', 'reset to real time', cls='small', fields={'mode': 'reset'}) }}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% for title, keys in groups %}
+<div class="panel">
+  <h2>{{ title }}</h2>
+  <div class="tablewrap"><table class="t">
+  {% for k in keys %}
+  {% set s = allv[k] %}
+  {% set modified = k in stored %}
+  <tr id="s-{{ k }}">
+    <td style="width:30%"><b class="mono">{{ k }}</b> <span class="badge">{{ s.kind }}</span>
+      {% if modified %}<span class="badge info">stored</span>{% endif %}
+      <div class="small muted">{{ s.desc }}</div>
+      {% if k in special %}<div class="small"><a href="{{ special[k] }}">dedicated editor →</a></div>{% endif %}</td>
+    <td>
+      <form method="post" action="/admin/settings/set" class="row">
+        {{ csrf_field() }}<input type="hidden" name="key" value="{{ k }}">
+        {% if s.kind == 'bool' %}
+          <select name="value"><option value="true" {{ 'selected' if s.value }}>true</option><option value="false" {{ 'selected' if not s.value }}>false</option></select>
+        {% elif s.kind == 'int' %}
+          <input type="number" name="value" value="{{ s.value }}">
+        {% elif s.kind == 'json' %}
+          <textarea name="value" id="v-{{ k }}" rows="{{ jrows(s.value) }}" style="flex:1">{{ jdumps(s.value) }}</textarea>
+          <button type="button" class="small" data-json-format="v-{{ k }}">format</button><span id="v-{{ k }}-status"></span>
+        {% else %}
+          <input name="value" value="{{ s.value }}" list="c-{{ k }}" size="30">
+          {% if k in choices %}<datalist id="c-{{ k }}">{% for c in choices[k] %}<option value="{{ c }}">{% endfor %}</datalist>{% endif %}
+        {% endif %}
+        <button class="primary small">Save</button>
+      </form>
+      {% if modified %}<div class="small muted" style="margin-top:4px">default: <span class="mono">{{ s.default|jcompact|trunc(200) }}</span>
+        {{ postbtn('/admin/settings/reset', 'reset to default', cls='small', fields={'key': k}, confirm='Reset ' ~ k ~ ' to its default?') }}</div>{% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+  </table></div>
+</div>
+{% endfor %}
+{% if extra %}
+<div class="panel">
+  <h2>Stored keys without a definition</h2>
+  <table class="t compact">{% for r in extra %}<tr><td class="mono">{{ r.key }}</td><td class="mono small wrap">{{ r.value|trunc(300) }}</td>
+    <td>{{ postbtn('/admin/settings/reset', 'delete', cls='small danger', fields={'key': r.key}, confirm='Delete stored key?') }}</td></tr>{% endfor %}</table>
+</div>
+{% endif %}
+{% endblock %}

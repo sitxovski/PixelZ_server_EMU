@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_m.html" import csrf_field, postbtn, dtinput with context %}
+{% macro news_form(i=None, it={}) %}
+<form method="post" action="/admin/news/save" class="stack">
+  {{ csrf_field() }}{% if i is not none %}<input type="hidden" name="i" value="{{ i }}">{% endif %}
+  <div class="row">
+    <label style="flex:1">title <input name="title" class="wide" value="{{ it.title or '' }}"></label>
+    <label>language (empty = all) <input name="lang" value="{{ it.lang or '' }}" size="5" list="langs"></label>
+    <label>from (UTC) {{ dtinput('start', it.start) }}</label>
+    <label>until (UTC) {{ dtinput('end', it.end) }}</label>
+  </div>
+  <label class="field">content <textarea name="content" rows="4">{{ it.content or '' }}</textarea></label>
+  <button class="primary">{{ 'Save' if i is not none else 'Add' }}</button>
+</form>
+{% endmacro %}
+{% block content %}
+<h1>Login news</h1>
+<p class="muted small">game.getNewsPublic — popup on the login screen. Items are filtered by the client's lang and the optional window.</p>
+<datalist id="langs">{% for l in ['en', 'ru', 'de', 'fr', 'es', 'pt', 'tr', 'jp', 'kr', 'tw', 'cn'] %}<option value="{{ l }}">{% endfor %}</datalist>
+{% for x in items %}
+<div class="panel">
+  <div class="row" style="justify-content:space-between">
+    <h3 style="margin:0">#{{ x.i + 1 }} {{ x.it.title }} {% if x.visible %}<span class="badge ok">visible now</span>{% else %}<span class="badge">not visible now</span>{% endif %}
+      {% if x.it.lang %}<span class="badge info">{{ x.it.lang }}</span>{% endif %}</h3>
+    <div class="actions">
+      {{ postbtn('/admin/news/move', '↑', cls='small', fields={'i': x.i, 'd': -1}) }}
+      {{ postbtn('/admin/news/move', '↓', cls='small', fields={'i': x.i, 'd': 1}) }}
+      {{ postbtn('/admin/news/delete', 'Delete', cls='small danger', fields={'i': x.i}, confirm='Delete this news item?') }}
+    </div>
+  </div>
+  {{ news_form(x.i, x.it) }}
+</div>
+{% else %}<div class="panel muted">No news items.</div>{% endfor %}
+<div class="panel">
+  <h2>Add item</h2>
+  {{ news_form() }}
+</div>
+{% endblock %}

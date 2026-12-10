@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_m.html" import postbtn, csrf_field, ulink with context %}
+{% from "_mailform.html" import mail_fields with context %}
+{% block content %}
+<h1>Mail #{{ m.id }} {% if m.user_id %}to {{ ulink(m.user_id) }}{% else %}<span class="badge info">broadcast</span>{% endif %}
+  {% if m.deleted %}<span class="badge">deleted</span>{% endif %}</h1>
+<div class="actions" style="margin-bottom:12px">
+  {% if m.deleted %}{{ postbtn('/admin/mail/%d/restore'|format(m.id), 'Restore') }}
+  {% else %}{{ postbtn('/admin/mail/%d/delete'|format(m.id), 'Delete (hide)', cls='danger', confirm='Hide this mail from players?') }}{% endif %}
+  {{ postbtn('/admin/mail/%d/purge'|format(m.id), 'Delete permanently', cls='danger', confirm='Delete mail and all claim records permanently? This cannot be undone.') }}
+</div>
+<div class="panel">
+  <h2>Edit</h2>
+  <p class="small muted">Created {{ m.created|ts }}. Current rewards: {{ rewards_label(rewards) or 'none' }}</p>
+  <form method="post" action="/admin/mail/{{ m.id }}/edit" class="stack">
+    {{ csrf_field() }}
+    {{ mail_fields(m, rewards, i18n, langs, charge_keys) }}
+    <button class="primary">Save</button>
+  </form>
+</div>
+<div class="panel">
+  <h2>Claims ({{ claims|length }})</h2>
+  {% if claims %}{{ postbtn('/admin/mail/%d/claims/delete'|format(m.id), 'Reset all claims', cls='small danger', confirm='Everybody can claim this mail again. Continue?') }}{% endif %}
+  <table class="t compact" style="margin-top:8px"><tr><th>player</th><th>claimed at</th><th></th></tr>
+  {% for c in claims %}<tr><td>{{ ulink(c.user_id, c.display_name) }}</td><td>{{ c.ts|ts }}</td>
+    <td>{{ postbtn('/admin/mail/%d/claims/delete'|format(m.id), 'Reset', cls='small', fields={'user_id': c.user_id}) }}</td></tr>
+  {% else %}<tr><td colspan="3" class="muted">not claimed yet</td></tr>{% endfor %}</table>
+</div>
+{% endblock %}

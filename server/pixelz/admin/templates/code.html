@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_m.html" import csrf_field, rewards_editor, dtinput, ulink, postbtn with context %}
+{% block content %}
+<h1>Code <span class="mono">{{ c.code }}</span> {% if c.enabled %}<span class="badge ok">enabled</span>{% else %}<span class="badge">disabled</span>{% endif %}</h1>
+<div class="panel">
+  <form method="post" action="/admin/codes/edit" class="stack">
+    {{ csrf_field() }}<input type="hidden" name="code" value="{{ c.code }}">
+    <div class="row">
+      <label>type <input name="type" value="{{ c.type }}"></label>
+      <label>max uses (0 = unlimited) <input type="number" name="max_uses" value="{{ c.max_uses }}"></label>
+      <label>valid from (UTC) {{ dtinput('start', c.start) }}</label>
+      <label>valid until (UTC) {{ dtinput('end', c.end) }}</label>
+      <label>note <input name="note" value="{{ c.note or '' }}"></label>
+      <label class="check"><input type="checkbox" name="enabled" value="1" {{ 'checked' if c.enabled }}> enabled</label>
+    </div>
+    <div class="field"><b>Rewards</b> {{ rewards_editor('rewards', rewards) }}</div>
+    <button class="primary">Save</button>
+  </form>
+  <p class="small muted">created {{ c.created|ts }} · {{ c.uses }} use(s)</p>
+  <div class="actions">
+    {{ postbtn('/admin/codes/bulk', 'Reset uses', fields={'code': c.code, 'op': 'reset'}, confirm='Delete all usage records (everyone can use it again)?') }}
+    {{ postbtn('/admin/codes/bulk', 'Delete code', cls='danger', fields={'code': c.code, 'op': 'delete'}, confirm='Delete this code permanently?') }}
+  </div>
+</div>
+<div class="panel">
+  <h2>Used by ({{ uses|length }})</h2>
+  <table class="t compact"><tr><th>player</th><th>time</th><th></th></tr>
+  {% for u in uses %}<tr><td>{{ ulink(u.user_id, u.display_name) }}</td><td>{{ u.ts|ts }}</td>
+    <td>{{ postbtn('/admin/players/%d/code_uses/delete'|format(u.user_id), 'Allow again', cls='small', fields={'code': c.code}) }}</td></tr>
+  {% else %}<tr><td colspan="3" class="muted">nobody yet</td></tr>{% endfor %}</table>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+# Large / proprietary game binaries — keep locally, never commit
+original/*
+!original/.gitkeep
+decompiled/*
+!decompiled/.gitkeep
+captures/*
+!captures/.gitkeep
+
+# Runtime
+*.log
+*.db
+*.sqlite
+.env
+node_modules/
+__pycache__/
+.venv/
+
+# Third-party tools (downloaded)
+vendor/
+build/
+keys/
+captures/.token
+
+# Wayback mirrors of official websites (large, third-party content)
+archive/
+
+# Server runtime data (database, logs, admin password/secret) and built packs
+server/data/
+dist/
+*.pyc
+

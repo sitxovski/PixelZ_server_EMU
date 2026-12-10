@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% from "_m.html" import csrf_field, dtinput with context %}
+{% block content %}
+<h1>Calendar & seasons</h1>
+<div class="grid">
+<div class="panel">
+  <h2>Festive calendar <span class="muted small">(Lua hotfix in the patched APK)</span></h2>
+  <p class="small muted">Sent as <code>festive_calendar</code> in account.login. When present, ONLY these windows apply (empty = off).
+  "Client defaults" (null) = built-in yearly dates: Halloween Oct 24–Nov 8, decor Dec 1–Jan 8, Christmas Dec 23–28, New Year Dec 28–Jan 3.</p>
+  <p>Current: {% if festive is none %}<span class="badge info">client defaults (null)</span>{% else %}<span class="badge ok">server windows</span>{% endif %}</p>
+  <form method="post" action="/admin/calendar/festive" class="stack">
+    {{ csrf_field() }}
+    <label class="check"><input type="checkbox" name="use_defaults" value="1" {{ 'checked' if festive is none }}> use client defaults (send nothing)</label>
+    <table class="t compact">
+      <tr><th>window</th><th>start (UTC)</th><th>end (UTC)</th><th>state</th></tr>
+      {% for n in festive_names %}
+      {% set w = (festive or {}).get(n) or [0, 0] %}
+      <tr><td><b>{{ n }}</b></td>
+        <td>{{ dtinput(n ~ '_start', w[0] or None) }}</td><td>{{ dtinput(n ~ '_end', w[1] or None) }}</td>
+        <td class="small">{% if festive is none %}—{% elif w[0] and w[0] <= now < w[1] %}<span class="badge ok">active</span>{% elif w[0] and w[0] > now %}upcoming{% elif w[0] %}past{% else %}off{% endif %}</td></tr>
+      {% endfor %}
+    </table>
+    <button class="primary">Save</button>
+  </form>
+</div>
+
+<div class="panel">
+  <h2>Version-update bonus <span class="muted small">(material_warehouse — 21 Active_Chapter stages)</span></h2>
+  <p class="small muted">A new id starts a new event instance for every player.</p>
+  <form method="post" action="/admin/calendar/warehouse" class="stack">
+    {{ csrf_field() }}
+    <div class="row">
+      <label>id <input name="id" value="{{ mw.id }}" size="12"></label>
+      <label>start (UTC) {{ dtinput('start', mw.start) }}</label>
+      <label>end (UTC) {{ dtinput('end', mw.end) }}</label>
+    </div>
+    <div class="actions">
+      <button type="button" class="small" data-now="start">start = now</button>
+      <button type="button" class="small" data-shift="end|604800">end +7 d</button>
+      <span class="small">state: {% if mw.start and mw.start <= now < mw.end %}<span class="badge ok">active</span>{% elif mw.start and mw.start > now %}upcoming{% else %}inactive{% endif %}</span>
+    </div>
+    <button class="primary">Save</button>
+  </form>
+</div>
+</div>
+
+<div class="panel">
+  <h2>Seasons</h2>
+  <div class="grid">
+    <div>
+      <dl class="kv">
+        <dt>current (sent)</dt><dd><b>#{{ season.seasonNo }}</b> week {{ season.curWeek }} · {{ season.seasonST|ts }} → {{ season.seasonET|ts }}
+          {% if ov %}<span class="badge warn">override</span>{% endif %}</dd>
+        <dt>seasonET_T</dt><dd>{{ season.seasonET_T|ts }}</dd>
+        <dt>next (sent)</dt><dd>#{{ next_season.seasonNo }} · {{ next_season.seasonST|ts }} → {{ next_season.seasonET|ts }}</dd>
+      </dl>
+      <h3>Computed calendar (anchor, ignoring override)</h3>
+      <table class="t compact">
+        <tr><th>#</th><th>start</th><th>end</th><th>ET_T</th></tr>
+        {% for s in seasons %}<tr class="{{ 'on' if s.current }}"><td>{% if s.current %}<b>{{ s.no }}</b> ◀{% else %}{{ s.no }}{% endif %}</td>
+          <td class="small">{{ s.st|ts }}</td><td class="small">{{ s.et|ts }}</td><td class="small">{{ s.et_t|ts }}</td></tr>{% endfor %}
+      </table>
+    </div>
+    <form method="post" action="/admin/calendar/season" class="stack">
+      {{ csrf_field() }}
+      <h3>Anchor</h3>
+      <div class="row">
+        <label>anchor season no <input type="number" name="anchor_no" value="{{ season_cfg.anchor_no }}"></label>
+        <label>anchor start (UTC) {{ dtinput('anchor_st', season_cfg.anchor_st) }}</label>
+        <label>length (days) <input type="number" name="length_days" value="{{ season_cfg.length_days or 50 }}"></label>
+      </div>
+      <h3>Override (force a specific season)</h3>
+      <label class="check"><input type="checkbox" name="override_on" value="1" {{ 'checked' if ov }}> override active</label>
+      <div class="row">
+        <label>seasonNo <input type="number" name="ov_no" value="{{ ov.seasonNo or season.seasonNo }}"></label>
+        <label>curWeek <input type="number" name="ov_week" value="{{ ov.curWeek or season.curWeek }}"></label>
+      </div>
+      <div class="row">
+        <label>seasonST {{ dtinput('ov_st', ov.seasonST or season.seasonST) }}</label>
+        <label>seasonET {{ dtinput('ov_et', ov.seasonET or season.seasonET) }}</label>
+        <label>seasonET_T (empty = ET − 1 d) {{ dtinput('ov_et_t', ov.seasonET_T) }}</label>
+      </div>
+      <button class="primary">Save season settings</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

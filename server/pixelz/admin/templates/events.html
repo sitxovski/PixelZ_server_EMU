@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "_m.html" import postbtn with context %}
+{% block content %}
+<h1>Festival / lottery schedule</h1>
+<div class="actions" style="margin-bottom:12px">
+  <a class="btn primary" href="/admin/events/new?kind=festival">+ new festival</a>
+  <a class="btn primary" href="/admin/events/new?kind=lottery">+ new lottery (auto-sell)</a>
+  <a class="btn" href="/admin/calendar">festive calendar / seasons →</a>
+</div>
+<div class="grid">
+{% for k, e in current.items() %}
+  <div class="panel"><h2>{{ k|capitalize }} served now</h2>
+    {% if e %}<a href="/admin/events/{{ e.id }}"><b>{{ e.title }}</b></a> #{{ e.id }} — until {{ e.endat|ts }} ({{ (e.endat - now)|duration }} left)
+    {% else %}<span class="muted">nothing (client hides the event)</span>{% endif %}</div>
+{% endfor %}
+</div>
+<p class="small muted">The client shows an event whenever <code>title</code> is present; the server only serves the enabled instance whose
+[start, end) contains the game clock. New festival instances need start &gt; previous end; new lottery instances need a new lottery id.</p>
+
+{% for g in ['active', 'upcoming', 'past', 'disabled'] %}
+<div class="panel">
+  <h2>{{ g|capitalize }} <span class="muted small">({{ groups[g]|length }})</span></h2>
+  {% if groups[g] %}
+  <div class="tablewrap"><table class="t compact">
+    <tr><th>#</th><th>kind</th><th>title</th><th>lottery id</th><th>start (UTC)</th><th>end (UTC)</th><th>length</th><th>when</th><th></th></tr>
+    {% for e in groups[g] %}
+    <tr><td>{{ e.id }}</td><td>{{ e.kind }}</td><td><a href="/admin/events/{{ e.id }}">{{ e.title }}</a>{% if e.note %} <span class="muted small">{{ e.note }}</span>{% endif %}</td>
+      <td>{{ e.lottery_id or '' }}</td><td class="small nowrap">{{ e.startat|ts }}</td><td class="small nowrap">{{ e.endat|ts }}</td>
+      <td class="small">{{ (e.endat - e.startat)|duration }}</td>
+      <td class="small">{% if g == 'upcoming' %}starts {{ e.startat|ago(now) }}{% elif g == 'active' %}ends {{ e.endat|ago(now) }}{% else %}{{ e.endat|ago(now) }}{% endif %}</td>
+      <td class="actions">
+        <a class="btn small" href="/admin/events/{{ e.id }}">edit</a>
+        {{ postbtn('/admin/events/%d/toggle'|format(e.id), 'Disable' if e.enabled else 'Enable', cls='small') }}
+        {{ postbtn('/admin/events/%d/duplicate'|format(e.id), 'Duplicate', cls='small') }}
+        {{ postbtn('/admin/events/%d/delete'|format(e.id), 'Delete', cls='small danger', confirm='Delete this event permanently?') }}
+      </td></tr>
+    {% endfor %}
+  </table></div>
+  {% else %}<p class="muted">none</p>{% endif %}
+</div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,350 @@
+{% extends "base.html" %}
+{% from "_m.html" import postbtn, csrf_field, pager, ulink, rewards_editor with context %}
+{% block content %}
+<h1>{{ u.display_name or '(no name)' }} <span class="muted">#{{ u.id }}</span>
+  {% if online %}<span class="badge ok">online</span>{% endif %}
+  {% if u.banned %}<span class="badge bad">banned</span>{% endif %}
+  {% if u.hacker_reports %}<span class="badge warn">{{ u.hacker_reports }} anti-cheat reports</span>{% endif %}
+</h1>
+<div class="actions" style="margin-bottom:12px">
+  <a class="btn" href="/admin/mail?user={{ u.id }}#compose">✉ send mail</a>
+  <a class="btn" href="/admin/grants?user={{ u.id }}">give gold / package</a>
+  <a class="btn" href="/admin/requests?user={{ u.id }}">requests</a>
+  {{ postbtn('/admin/players/%d/kick'|format(u.id), 'Kick (end sessions)', confirm='Deactivate all sessions of this player?') }}
+  {% for t, c, n in other_tables %}<a class="btn" href="/admin/db/{{ t }}?col={{ c }}&op=eq&val={{ u.id }}" title="rows in {{ t }} where {{ c }} = {{ u.id }}">{{ t }} ({{ n }})</a>{% endfor %}
+</div>
+<div class="tabs">
+  {% for k, l in tabs %}<a href="?tab={{ k }}" class="{{ 'on' if k == tab }}">{{ l }}</a>{% endfor %}
+</div>
+
+{% if tab == 'account' %}
+<div class="grid">
+  <div class="panel">
+    <h2>Account</h2>
+    <form method="post" action="/admin/players/{{ u.id }}/account" class="stack">
+      {{ csrf_field() }}
+      <div class="row">
+        <label>display name <input name="display_name" value="{{ u.display_name }}" maxlength="24"></label>
+        <label>name flag <input name="name_flag" value="{{ u.name_flag }}" size="6"></label>
+      </div>
+      <div class="row">
+        <label>level <input type="number" name="level" value="{{ u.level }}"></label>
+        <label>base city level <input type="number" name="base_city_level" value="{{ u.base_city_level }}"></label>
+        <label>zone <input type="number" name="zone" value="{{ u.zone }}"></label>
+      </div>
+      <div class="row">
+        <label>downloads left today <input type="number" name="download_last_count" value="{{ u.download_last_count }}"></label>
+        <label>anti-cheat reports <input type="number" name="hacker_reports" value="{{ u.hacker_reports }}"></label>
+      </div>
+      <label class="field">admin note <input name="note" value="{{ u.note or '' }}" class="wide"></label>
+      <button class="primary">Save</button>
+    </form>
+  </div>
+  <div class="panel">
+    <h2>Info</h2>
+    <dl class="kv">
+      <dt>sdk_id</dt><dd class="mono">{{ u.sdk_id }}</dd>
+      <dt>channel</dt><dd>{{ u.channel }} / {{ u.channel_no }}</dd>
+      <dt>platform / lang</dt><dd>{{ u.platform }} / {{ u.lang }}</dd>
+      <dt>created</dt><dd>{{ u.created|ts }}</dd>
+      <dt>last login</dt><dd>{{ u.last_login|ts }} ({{ u.last_login|ago(now) }})</dd>
+      <dt>last seen</dt><dd>{{ u.last_seen|ts }} ({{ u.last_seen|ago(now) }})</dd>
+      <dt>download day</dt><dd>{{ u.download_day }}</dd>
+      <dt>requests</dt><dd><a href="/admin/requests?user={{ u.id }}">{{ req_count }}</a></dd>
+    </dl>
+  </div>
+</div>
+<div class="grid">
+  <div class="panel">
+    <h2>Ban</h2>
+    {% if u.banned %}
+      <p>Banned. Reason: <b>{{ u.ban_reason or '—' }}</b></p>
+      {{ postbtn('/admin/players/%d/unban'|format(u.id), 'Unban', cls='primary') }}
+    {% else %}
+    <form method="post" action="/admin/players/{{ u.id }}/ban" class="row" data-confirm="Ban this player? (client gets -995)">
+      {{ csrf_field() }}
+      <label>reason <input name="reason" size="30"></label>
+      <label class="check"><input type="checkbox" name="kick" value="1" checked> end sessions now</label>
+      <button class="danger">Ban</button>
+    </form>
+    {% endif %}
+  </div>
+  <div class="panel">
+    <h2>One-shot server_command</h2>
+    <p class="small muted">Sent once in the next account.login response, then cleared. Known: <code>mustBackDb</code> (force cloud-save download).</p>
+    <form method="post" action="/admin/players/{{ u.id }}/command" class="row">
+      {{ csrf_field() }}
+      <label>command <input name="server_command" value="{{ u.server_command }}" list="cmds"></label>
+      <datalist id="cmds"><option value="mustBackDb"></datalist>
+      <button class="primary">Set</button>
+    </form>
+  </div>
+</div>
+<div class="panel">
+  <h2>Sessions</h2>
+  <div class="tablewrap"><table class="t compact">
+    <tr><th>token</th><th>created</th><th>last seen</th><th>active</th><th>ip</th><th>device</th><th></th></tr>
+    {% for s in sessions %}
+    <tr><td class="mono small">{{ s.token[:12] }}…</td><td class="small">{{ s.created|ts }}</td><td class="small">{{ s.last_seen|ago(now) }}</td>
+      <td>{% if s.active %}<span class="badge ok">active</span>{% else %}<span class="badge">inactive</span>{% endif %}</td>
+      <td>{{ s.ip }}</td><td>{{ s.device }}</td>
+      <td>{{ postbtn('/admin/players/%d/sessions/delete'|format(u.id), '×', cls='small danger', fields={'token': s.token}, title='delete session') }}</td></tr>
+    {% else %}<tr><td colspan="7" class="muted">no sessions</td></tr>{% endfor %}
+  </table></div>
+  {{ postbtn('/admin/players/%d/sessions/delete'|format(u.id), 'Delete inactive sessions', cls='small') }}
+</div>
+<div class="panel">
+  <h2>Latest requests</h2>
+  <table class="t compact">{% for r in last_reqs %}<tr><td><a href="/admin/requests/{{ r.id }}">#{{ r.id }}</a></td><td class="small">{{ r.ts|ts }}</td><td>{{ r.method }}</td><td class="cat-{{ r.category }}">{{ r.category }}</td></tr>
+  {% else %}<tr><td class="muted">none</td></tr>{% endfor %}</table>
+</div>
+<div class="panel">
+  <h2>Danger zone</h2>
+  <form method="post" action="/admin/players/{{ u.id }}/delete" class="row" data-confirm="Delete this player and ALL their data permanently? This cannot be undone.">
+    {{ csrf_field() }}
+    <label>type the id <b>{{ u.id }}</b> to confirm <input name="confirm" size="10"></label>
+    <button class="danger">Delete player permanently</button>
+  </form>
+</div>
+
+{% elif tab == 'profile' %}
+<div class="panel">
+  <h2>Profile columns <span class="muted small">(what other players see via game.getOtherPlayerData; grey = default, not stored)</span></h2>
+  <div class="tablewrap"><table class="t compact">
+    <tr><th>key</th><th>value</th><th>updated</th><th></th></tr>
+    {% for r in profile %}
+    <tr>
+      <td class="mono">{{ r.key }}</td>
+      <td style="width:70%"><form method="post" action="/admin/players/{{ u.id }}/profile/set" class="row">
+        {{ csrf_field() }}<input type="hidden" name="key" value="{{ r.key }}">
+        <textarea name="value" rows="1" style="min-height:32px;flex:1" class="{{ '' if r.stored else 'muted' }}">{{ r.value if r.value is not none }}</textarea>
+        <button class="small">Save</button></form></td>
+      <td class="small nowrap">{{ r.updated|ts if r.stored else 'default' }}</td>
+      <td>{% if r.stored %}{{ postbtn('/admin/players/%d/profile/delete'|format(u.id), 'Reset', cls='small danger', fields={'key': r.key}, confirm='Delete stored value (back to default)?') }}{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table></div>
+  <h3>Add / set key</h3>
+  <form method="post" action="/admin/players/{{ u.id }}/profile/set" class="row">
+    {{ csrf_field() }}
+    <label>key <input name="key"></label><label style="flex:1">value <input name="value" class="wide"></label><button class="primary">Set</button>
+  </form>
+</div>
+
+{% elif tab == 'saves' %}
+<div class="grid">
+{% for s in slots %}
+  <div class="panel">
+    <h2>{{ s.label }}</h2>
+    {% if s.row %}
+    <dl class="kv">
+      <dt>updated</dt><dd>{{ s.row.updatedat|ts }} ({{ s.row.updatedat|ago(now) }})</dd>
+      <dt>level</dt><dd>{{ s.row.level }}</dd>
+      <dt>size</dt><dd>{{ s.row.size }} bytes, {{ s.records }} records</dd>
+    </dl>
+    <div class="actions" style="margin:8px 0">
+      <a class="btn primary" href="/admin/players/{{ u.id }}/save/{{ s.slot }}">View / edit records</a>
+      <a class="btn" href="/admin/players/{{ u.id }}/save/{{ s.slot }}/download">⬇ Download</a>
+      {{ postbtn('/admin/players/%d/save/%s/copy'|format(u.id, s.slot), 'Copy to other slot', confirm='Overwrite the other slot with this one?') }}
+      {{ postbtn('/admin/players/%d/save/%s/delete'|format(u.id, s.slot), 'Delete slot', cls='danger', confirm='Delete this save slot? (history is kept)') }}
+    </div>
+    {% else %}<p class="muted">empty</p>{% endif %}
+    <details><summary>Upload / replace</summary>
+      <form method="post" action="/admin/players/{{ u.id }}/save/{{ s.slot }}/upload" enctype="multipart/form-data" class="stack" data-confirm="Replace this save slot?">
+        {{ csrf_field() }}
+        <label class="field">file <input type="file" name="file"></label>
+        <label class="field">…or paste the blob <textarea name="data" rows="4"></textarea></label>
+        <div class="row">
+          <label>level shown in the list <input name="level" size="6" value="{{ s.row.level if s.row }}"></label>
+          <label class="check"><input type="checkbox" name="rewrite_uid" value="1" checked> rewrite record uid prefix to {{ u.id }}</label>
+        </div>
+        <button class="primary">Upload</button>
+        <p class="small muted">Tip: then set server_command <code>mustBackDb</code> so the client downloads it at next login.</p>
+      </form>
+    </details>
+  </div>
+{% endfor %}
+</div>
+<div class="panel">
+  <h2>History <span class="muted small">(last 30 per slot; client uploads and admin changes)</span></h2>
+  <div class="tablewrap"><table class="t compact">
+    <tr><th>#</th><th>slot</th><th>time</th><th>level</th><th class="num">size</th><th>source</th><th></th></tr>
+    {% for h in history %}
+    <tr><td>{{ h.id }}</td><td>{{ h.slot }}</td><td class="small">{{ h.updatedat|ts }}</td><td>{{ h.level }}</td><td class="num">{{ h.size }}</td><td>{{ h.source }}</td>
+      <td class="actions">
+        <a class="btn small" href="/admin/players/{{ u.id }}/save/{{ h.slot }}?hid={{ h.id }}">view</a>
+        <a class="btn small" href="/admin/players/{{ u.id }}/save/{{ h.slot }}/download?hid={{ h.id }}">⬇</a>
+        <form method="post" action="/admin/players/{{ u.id }}/save/{{ h.slot }}/restore" class="inline" data-confirm="Restore this version?">
+          {{ csrf_field() }}<input type="hidden" name="hid" value="{{ h.id }}">
+          <select name="target" class="small"><option value="playerAllData" {{ 'selected' if h.slot == 'playerAllData' }}>→ auto</option><option value="playerAllDataByHand" {{ 'selected' if h.slot == 'playerAllDataByHand' }}>→ manual</option></select>
+          <button class="small">Restore</button></form>
+      </td></tr>
+    {% else %}<tr><td colspan="7" class="muted">no history</td></tr>{% endfor %}
+  </table></div>
+</div>
+
+{% elif tab == 'marks' %}
+<div class="panel">
+  <h2>Marks <span class="muted small">(tut#N = tutorial step, map#chapter#… = progress)</span></h2>
+  <form class="row" method="get"><input type="hidden" name="tab" value="marks"><label>filter <input name="mq" value="{{ mq }}"></label><button>Filter</button></form>
+  <form method="post" action="/admin/players/{{ u.id }}/marks/delete" data-confirm="Delete selected marks?">
+    {{ csrf_field() }}
+    <div class="tablewrap"><table class="t compact">
+      <tr><th><input type="checkbox" data-check-all="key"></th><th>key</th><th>value</th><th class="num">count</th><th>first</th><th>last</th></tr>
+      {% for m in marks %}
+      <tr><td><input type="checkbox" name="key" value="{{ m.key }}"></td><td class="mono">{{ m.key }}</td><td class="wrap">{{ m.value }}</td><td class="num">{{ m.count }}</td>
+        <td class="small">{{ m.first_ts|ts }}</td><td class="small">{{ m.last_ts|ts }}</td></tr>
+      {% else %}<tr><td colspan="6" class="muted">no marks</td></tr>{% endfor %}
+    </table></div>
+    <button class="danger small">Delete selected</button>
+  </form>
+  <h3>Set mark</h3>
+  <form method="post" action="/admin/players/{{ u.id }}/marks/set" class="row">
+    {{ csrf_field() }}
+    <label>key <input name="key"></label><label>value <input name="value" value="1"></label>
+    <label>count <input type="number" name="count" value="1"></label><button class="primary">Save</button>
+  </form>
+  <h3>Delete by prefix</h3>
+  <form method="post" action="/admin/players/{{ u.id }}/marks/delete" class="row" data-confirm="Delete all marks with this prefix?">
+    {{ csrf_field() }}<label>prefix <input name="prefix" placeholder="tut#"></label><button class="danger">Delete</button>
+  </form>
+</div>
+
+{% elif tab == 'oplog' %}
+<div class="panel">
+  <h2>Operation log <span class="muted small">(gold/silver deltas, rollback, ban reports…)</span></h2>
+  <form class="row" method="get"><input type="hidden" name="tab" value="oplog"><label>filter <input name="mq" value="{{ mq }}"></label><button>Filter</button></form>
+  {{ pager(p) }}
+  <div class="tablewrap"><table class="t compact">
+    <tr><th>#</th><th>time</th><th>key</th><th>value</th></tr>
+    {% for r in oplog %}<tr><td>{{ r.id }}</td><td class="small nowrap">{{ r.ts|ts }}</td><td>{{ r.key }}</td><td class="wrap mono small">{{ r.value }}</td></tr>
+    {% else %}<tr><td colspan="4" class="muted">empty</td></tr>{% endfor %}
+  </table></div>
+  {{ pager(p) }}
+  {{ postbtn('/admin/players/%d/oplog/clear'|format(u.id), 'Clear oplog', cls='danger small', confirm='Delete all oplog rows of this player?') }}
+</div>
+
+{% elif tab == 'ranks' %}
+<div class="panel">
+  <h2>Leaderboard entries</h2>
+  <div class="tablewrap"><table class="t compact">
+    <tr><th>board</th><th>dir</th><th class="num">position</th><th>value</th><th class="num">likes</th><th>day</th><th>updated</th><th></th></tr>
+    {% for r in ranks %}
+    <tr><td><a href="/admin/ranks/board?b={{ r.board|urlencode }}">{{ r.board }}</a></td><td>{{ r.dir }}</td><td class="num">{{ r.pos }}</td>
+      <td><form method="post" action="/admin/ranks/entry" class="row">{{ csrf_field() }}
+        <input type="hidden" name="board" value="{{ r.board }}"><input type="hidden" name="user_id" value="{{ u.id }}">
+        <input type="number" name="value" value="{{ r.value }}"><input type="number" name="likes" value="{{ r.likes or 0 }}" title="likes" style="width:70px"><button class="small">Save</button></form></td>
+      <td class="num">{{ r.likes or 0 }}</td><td>{{ r.day }}</td><td class="small">{{ r.updated|ts }}</td>
+      <td>{{ postbtn('/admin/ranks/entry/delete', 'Delete', cls='small danger', fields={'board': r.board, 'user_id': u.id}, confirm='Remove from this board?') }}</td></tr>
+    {% else %}<tr><td colspan="8" class="muted">not on any board</td></tr>{% endfor %}
+  </table></div>
+  <h3>Add / set entry</h3>
+  <form method="post" action="/admin/ranks/entry" class="row">{{ csrf_field() }}
+    <input type="hidden" name="user_id" value="{{ u.id }}">
+    <label>board <input name="board" placeholder="base_city_level"></label><label>value <input type="number" name="value"></label>
+    <button class="primary">Set</button></form>
+  {% if rank_last %}
+  <h3>Yesterday's final positions (daily boards)</h3>
+  <table class="t compact"><tr><th>board</th><th>rank</th><th>day</th></tr>
+  {% for r in rank_last %}<tr><td>{{ r.board }}</td><td>{{ r.rank }}</td><td>{{ r.day }}</td></tr>{% endfor %}</table>
+  {% endif %}
+</div>
+
+{% elif tab == 'social' %}
+<div class="grid">
+  <div class="panel">
+    <h2>Friends <span class="muted small">{{ friends|length }} / {{ friend_cap }}</span></h2>
+    <table class="t compact">
+      <tr><th>friend</th><th class="num">lvl</th><th>since</th><th>last seen</th><th></th></tr>
+      {% for f in friends %}<tr><td>{{ ulink(f.friend_id, f.display_name) }}</td><td class="num">{{ f.level }}</td><td class="small">{{ f.since|ts(False) }}</td><td class="small">{{ f.last_seen|ago(now) }}</td>
+        <td>{{ postbtn('/admin/players/%d/friends/remove'|format(u.id), 'Remove', cls='small danger', fields={'friend_id': f.friend_id}, confirm='Remove this friendship (both sides)?') }}</td></tr>
+      {% else %}<tr><td colspan="5" class="muted">no friends</td></tr>{% endfor %}
+    </table>
+    <form method="post" action="/admin/players/{{ u.id }}/friends/add" class="row" style="margin-top:8px">{{ csrf_field() }}
+      <label>add friend (player id) <input name="friend_id" size="10"></label><button>Add (mutual)</button></form>
+  </div>
+  <div class="panel">
+    <h2>Friend requests</h2>
+    <h3>incoming</h3>
+    <table class="t compact">{% for r in req_in %}<tr><td>{{ ulink(r.from_id, r.display_name) }}</td><td class="small">{{ r.ts|ts }}</td>
+      <td>{{ postbtn('/admin/players/%d/friend_requests/delete'|format(u.id), '×', cls='small danger', fields={'from_id': r.from_id, 'to_id': r.to_id}) }}</td></tr>
+      {% else %}<tr><td class="muted">none</td></tr>{% endfor %}</table>
+    <h3>outgoing</h3>
+    <table class="t compact">{% for r in req_out %}<tr><td>{{ ulink(r.to_id, r.display_name) }}</td><td class="small">{{ r.ts|ts }}</td>
+      <td>{{ postbtn('/admin/players/%d/friend_requests/delete'|format(u.id), '×', cls='small danger', fields={'from_id': r.from_id, 'to_id': r.to_id}) }}</td></tr>
+      {% else %}<tr><td class="muted">none</td></tr>{% endfor %}</table>
+  </div>
+</div>
+<div class="grid">
+  <div class="panel">
+    <h2>Friend gifts received</h2>
+    <table class="t compact"><tr><th>from</th><th>time</th><th>delivered</th></tr>
+      {% for g in gifts %}<tr><td>{{ ulink(g.from_id, g.display_name) }}</td><td class="small">{{ g.ts|ts }}</td><td>{{ 'yes' if g.delivered else 'pending' }}</td></tr>
+      {% else %}<tr><td colspan="3" class="muted">none</td></tr>{% endfor %}</table>
+    {{ postbtn('/admin/players/%d/friend_gifts/clear'|format(u.id), 'Clear gifts (sent + received)', cls='small danger', confirm='Delete all friend gifts of this player?') }}
+  </div>
+  <div class="panel">
+    <h2>Visits / invites</h2>
+    <table class="t compact"><tr><th>kind</th><th>from</th><th>to</th><th>time</th><th>delivered</th></tr>
+      {% for v in visits %}<tr><td>{{ v.kind }}</td><td>{{ ulink(v.from_user, v.from_name) }}</td><td>{{ ulink(v.target) }}</td><td class="small">{{ v.ts|ts }}</td><td>{{ v.delivered }}</td></tr>
+      {% else %}<tr><td colspan="5" class="muted">none</td></tr>{% endfor %}</table>
+  </div>
+</div>
+
+{% elif tab == 'mail' %}
+<div class="panel">
+  <h2>Mailbox <a class="btn small" href="/admin/mail?user={{ u.id }}#compose">✉ new mail</a></h2>
+  <div class="tablewrap"><table class="t compact">
+    <tr><th>#</th><th>to</th><th>title</th><th>rewards</th><th>window</th><th>created</th><th>claimed</th><th></th></tr>
+    {% for m in mails %}
+    <tr class="{{ 'muted' if m.deleted }}"><td><a href="/admin/mail/{{ m.id }}">{{ m.id }}</a></td><td>{{ 'personal' if m.user_id else 'broadcast' }}</td>
+      <td>{{ m.title }}{% if m.deleted %} <span class="badge">deleted</span>{% endif %}{% if m.re_order %} <span class="badge info">reOrder {{ m.re_order }}</span>{% endif %}</td>
+      <td class="small">{{ rewards_label(jload(m.rewards, [])) }}</td>
+      <td class="small">{{ m.start|ts(False) }} → {{ m.end|ts(False) }}</td><td class="small">{{ m.created|ts(False) }}</td>
+      <td>{% if m.claimed_ts %}<span class="badge ok">{{ m.claimed_ts|ts(False) }}</span>{% else %}<span class="muted">no</span>{% endif %}</td>
+      <td>{% if m.claimed_ts %}{{ postbtn('/admin/mail/%d/claims/delete'|format(m.id), 'Reset claim', cls='small', fields={'user_id': u.id}, confirm='Let the player claim this mail again?') }}{% endif %}</td></tr>
+    {% else %}<tr><td colspan="8" class="muted">no mail</td></tr>{% endfor %}
+  </table></div>
+</div>
+
+{% elif tab == 'payments' %}
+<div class="panel">
+  <h2>Orders (in-game purchases)</h2>
+  <div class="tablewrap"><table class="t compact">
+    <tr><th>order</th><th>root_key</th><th>product</th><th>amount</th><th>status</th><th>created</th><th>updated</th><th></th></tr>
+    {% for o in orders %}
+    <tr><td class="mono small">{{ o.order_no }}</td><td>{{ o.root_key }}</td><td>{{ o.product_id }}</td><td>{{ o.amount }}</td>
+      <td>{{ order_status.get(o.status, o.status) }}</td><td class="small">{{ o.created|ts }}</td><td class="small">{{ o.updated|ts }}</td>
+      <td class="actions">{% if o.status == 0 %}
+        {{ postbtn('/admin/orders/status', 'Approve', cls='small primary', fields={'order_no': o.order_no, 'status': 1}) }}
+        {{ postbtn('/admin/orders/status', 'Deny', cls='small danger', fields={'order_no': o.order_no, 'status': 3}) }}{% endif %}</td></tr>
+    {% else %}<tr><td colspan="8" class="muted">no orders</td></tr>{% endfor %}
+  </table></div>
+</div>
+<div class="panel">
+  <h2>Web grants (gold / packages delivered by the client's 45 s poll)</h2>
+  <form method="post" action="/admin/grants/give" class="row">{{ csrf_field() }}
+    <input type="hidden" name="user_id" value="{{ u.id }}">
+    <label>what <select name="root_key"><option value="card">card = gold (points)</option>
+      {% for k in charge_keys %}<option>{{ k }}</option>{% endfor %}</select></label>
+    <label>points (gold, card only) <input type="number" name="point" value="100"></label>
+    <label>note <input name="note"></label>
+    <button class="primary">Give</button>
+  </form>
+  <table class="t compact" style="margin-top:8px">
+    <tr><th>#</th><th>order</th><th>root_key</th><th>point</th><th>created</th><th>delivered</th><th></th></tr>
+    {% for g in grants %}<tr><td>{{ g.id }}</td><td class="mono small">{{ g.order_no }}</td><td>{{ g.root_key }}</td><td>{{ g.point }}</td><td class="small">{{ g.created|ts }}</td>
+      <td>{{ g.delivered|ts if g.delivered else 'pending' }}</td>
+      <td>{% if not g.delivered %}{{ postbtn('/admin/grants/%d/delete'|format(g.id), 'Cancel', cls='small danger', confirm='Cancel this grant?') }}{% endif %}</td></tr>
+    {% else %}<tr><td colspan="7" class="muted">none</td></tr>{% endfor %}
+  </table>
+</div>
+<div class="panel">
+  <h2>Gift codes used</h2>
+  <table class="t compact"><tr><th>code</th><th>type</th><th>rewards</th><th>time</th><th></th></tr>
+    {% for c in codes %}<tr><td><a href="/admin/codes/view?code={{ c.code|urlencode }}">{{ c.code }}</a></td><td>{{ c.type }}</td><td class="small">{{ rewards_label(jload(c.rewards, [])) }}</td><td class="small">{{ c.ts|ts }}</td>
+      <td>{{ postbtn('/admin/players/%d/code_uses/delete'|format(u.id), 'Allow again', cls='small', fields={'code': c.code}) }}</td></tr>
+    {% else %}<tr><td colspan="5" class="muted">none</td></tr>{% endfor %}</table>
+</div>
+{% endif %}
+{% endblock %}

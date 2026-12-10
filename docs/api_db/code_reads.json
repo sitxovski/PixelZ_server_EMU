@@ -1,0 +1,1488 @@
+{
+ "Error": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "MyHttpRequest.<LoadAction>d__14$$MoveNext"
+  ]
+ },
+ "Response": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "MyHttpRequest.<LoadAction>d__14$$MoveNext"
+  ]
+ },
+ "Result": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "MyHttpRequest.<LoadAction>d__14$$MoveNext"
+  ]
+ },
+ "RetMsg": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "MyHttpRequest.<LoadAction>d__14$$MoveNext"
+  ]
+ },
+ "[{0}]参与战斗,exp+{1}\\n": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.V_Guild_Chapter_UI$$getGuildBattleLogSucc"
+  ]
+ },
+ "access_token": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MyHttpUtil.<>c__DisplayClass0_0$$<loginToServer>b__0"
+  ]
+ },
+ "android_ad_code": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MainGame_1$$loginToServerSuccCallBack"
+  ]
+ },
+ "announcement": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildData$$setUserGuildInfo"
+  ]
+ },
+ "applystatus": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.Guild$$.ctor"
+  ]
+ },
+ "auto_save_sec": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MainGame_1$$loginToServerSuccCallBack"
+  ]
+ },
+ "base_info": {
+  "functions": 2,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.OtherPlayerObj$$readLocalData",
+   "QianYi.Game.Hero.V_Gameing_UI_Root_3$$openOtherPlayerBaseCityInfo"
+  ]
+ },
+ "bigdata": {
+  "functions": 2,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MainGame_1$$downloadAllDataSucc",
+   "QianYi.Game.Hero.V_Gameing_UI_Root$$downloadAllDataSucc"
+  ]
+ },
+ "bigdataUpdatedat": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MyHttpUtil.<>c__DisplayClass8_0$$<getAllPlayerData>b__0"
+  ]
+ },
+ "bodyTool_info": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.V_Gameing_UI_Root_3$$showOtherPlayerInfo"
+  ]
+ },
+ "boss": {
+  "functions": 3,
+  "reads": {
+   "Count(array)": [
+    "QianYi.Game.Hero.V_Guild_Operate_UI$$getOperateBossData"
+   ],
+   "object (has sub-keys)": [
+    "QianYi.Game.Hero.V_Guild_Operate_UI$$getOperateBossData"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.Map_99X_Load$$getNoticeTimeSucc",
+   "QianYi.Game.Hero.UI_GuildOperateItem$$getBossInfoSucc",
+   "QianYi.Game.Hero.V_Guild_Operate_UI$$getOperateBossData"
+  ]
+ },
+ "boss_hp": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildOperateBoss$$.ctor"
+  ]
+ },
+ "boss_id": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildOperateBoss$$.ctor"
+  ]
+ },
+ "boss_search": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.Map_99X_Load$$getNoticeTimeSucc"
+  ]
+ },
+ "boss_times": {
+  "functions": 2,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildOperateBoss$$.ctor",
+   "QianYi.Game.Hero.UI_GuildOperateItem$$getBossInfoSucc"
+  ]
+ },
+ "buff": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildMineData$$SetMineBuff"
+  ]
+ },
+ "business": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.SDK_CallBack$$SDKAdPlayCallBack"
+  ]
+ },
+ "cache_id": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildOperateBoss$$.ctor"
+  ]
+ },
+ "chapter": {
+  "functions": 2,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildData$$setUserGuildInfo",
+   "QianYi.Game.Hero.GuildRankData$$.ctor"
+  ]
+ },
+ "chapterschedule": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildData$$setUserGuildInfo"
+  ]
+ },
+ "code": {
+  "functions": 2,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.SDK_CallBack$$SDKAdPlayCallBack",
+   "Request.<>c__DisplayClass4_0$$<send>b__0"
+  ]
+ },
+ "commanderid": {
+  "functions": 1,
+  "reads": {
+   "object (has sub-keys)": [
+    "QianYi.Game.Hero.GuildData$$setUserGuildInfo"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildData$$setUserGuildInfo"
+  ]
+ },
+ "commandername": {
+  "functions": 3,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.Guild$$.ctor",
+   "QianYi.Game.Hero.GuildData$$setUserGuildInfo",
+   "QianYi.Game.Hero.GuildRankData$$.ctor"
+  ]
+ },
+ "content": {
+  "functions": 1,
+  "reads": {
+   "array (indexed)": [
+    "QianYi.Game.Hero.MainGame_1$$uiOpenNews"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MainGame_1$$uiOpenNews"
+  ]
+ },
+ "contribution": {
+  "functions": 3,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildDonateLog$$.ctor",
+   "QianYi.Game.Hero.GuildMemberData$$.ctor",
+   "QianYi.Game.Hero.GuildSignInData$$.ctor"
+  ]
+ },
+ "count": {
+  "functions": 1,
+  "reads": {
+   "array (indexed)": [
+    "QianYi.Game.Hero.MyHttpUtil.<>c$$<getCodeReward>b__6_0"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MyHttpUtil.<>c$$<getCodeReward>b__6_0"
+  ]
+ },
+ "currency": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.V_Gameing_UI_Root$$updateChargeUI"
+  ]
+ },
+ "data": {
+  "functions": 3,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.SDK_CallBack$$GetChargePriceCallBack",
+   "QianYi.Game.Hero.SDK_CallBack$$SDKAdPlayCallBack",
+   "Request.<>c__DisplayClass4_0$$<send>b__0"
+  ]
+ },
+ "displayName": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.UI_RankItem$$getSkinInfoSucc"
+  ]
+ },
+ "displayname": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildApplyData$$.ctor"
+  ]
+ },
+ "download_last_count": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MainGame_1$$loginToServerSuccCallBack"
+  ]
+ },
+ "endat": {
+  "functions": 2,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.AutoSellActivityObj$$Init",
+   "QianYi.Game.Hero.HolidayActivityObj$$Init"
+  ]
+ },
+ "eq_break_info": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.V_Gameing_UI_Root_3$$showOtherPlayerInfo"
+  ]
+ },
+ "equip_list": {
+  "functions": 2,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.OtherPlayerObj$$initEquip",
+   "QianYi.Game.Hero.V_Gameing_UI_Root_3$$showOtherPlayerInfo"
+  ]
+ },
+ "equipmentes": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.AutoSellActivityObj$$Init"
+  ]
+ },
+ "event": {
+  "functions": 2,
+  "reads": {
+   "ToJson()": [
+    "QianYi.Game.Hero.MainGame_1$$loginToServerSuccCallBack",
+    "QianYi.Game.Hero.MyHttpUtil.<>c__DisplayClass4_0$$<getSeasonInfo>b__0"
+   ],
+   "object (has sub-keys)": [
+    "QianYi.Game.Hero.MyHttpUtil.<>c__DisplayClass4_0$$<getSeasonInfo>b__0"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MainGame_1$$loginToServerSuccCallBack",
+   "QianYi.Game.Hero.MyHttpUtil.<>c__DisplayClass4_0$$<getSeasonInfo>b__0"
+  ]
+ },
+ "exchange": {
+  "functions": 2,
+  "reads": {
+   "object (has sub-keys)": [
+    "QianYi.Game.Hero.HolidayActivityObj$$Init"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.AutoSellActivityObj$$Init",
+   "QianYi.Game.Hero.HolidayActivityObj$$Init"
+  ]
+ },
+ "exp": {
+  "functions": 3,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildData$$setUserGuildInfo",
+   "QianYi.Game.Hero.GuildDonateLog$$.ctor",
+   "QianYi.Game.Hero.GuildSignInData$$.ctor"
+  ]
+ },
+ "expire_time": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildOperateBoss$$.ctor"
+  ]
+ },
+ "extInfo": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.V_Gameing_UI_Root$$chargeBtnClick"
+  ]
+ },
+ "find_username": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildOperateBoss$$.ctor"
+  ]
+ },
+ "flag": {
+  "functions": 2,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildApplyData$$.ctor",
+   "QianYi.Game.Hero.GuildMemberData$$.ctor"
+  ]
+ },
+ "follower_info": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.V_Gameing_UI_Root_3$$showOtherPlayerInfo"
+  ]
+ },
+ "friendLike": {
+  "functions": 1,
+  "reads": {
+   "Count(array)": [
+    "QianYi.Game.Hero.Map_99X_Load$$getNoticeTimeSucc"
+   ],
+   "array (indexed)": [
+    "QianYi.Game.Hero.Map_99X_Load$$getNoticeTimeSucc"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.Map_99X_Load$$getNoticeTimeSucc"
+  ]
+ },
+ "full": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.Guild$$.ctor"
+  ]
+ },
+ "goodkey": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildDonateLog$$.ctor"
+  ]
+ },
+ "guild": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.V_Gameing_UI_Guild_Sys$$getUserGuildInfoSucc"
+  ]
+ },
+ "guildapply": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildData$$setUserGuildInfo"
+  ]
+ },
+ "guildid": {
+  "functions": 4,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.Guild$$.ctor",
+   "QianYi.Game.Hero.GuildData$$setUserGuildInfo",
+   "QianYi.Game.Hero.GuildRankData$$.ctor",
+   "QianYi.Game.Hero.V_Gameing_UI_Guild_Sys$$getUserGuildInfoSucc"
+  ]
+ },
+ "guildname": {
+  "functions": 3,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.Guild$$.ctor",
+   "QianYi.Game.Hero.GuildData$$setUserGuildInfo",
+   "QianYi.Game.Hero.GuildRankData$$.ctor"
+  ]
+ },
+ "guilds": {
+  "functions": 1,
+  "reads": {
+   "Count(array)": [
+    "QianYi.Game.Hero.V_Gameing_UI_Guild_Sys$$getGuildRankDataSucc"
+   ],
+   "array (indexed)": [
+    "QianYi.Game.Hero.V_Gameing_UI_Guild_Sys$$getGuildRankDataSucc"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.V_Gameing_UI_Guild_Sys$$getGuildRankDataSucc"
+  ]
+ },
+ "id": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.AutoSellActivityObj$$Init"
+  ]
+ },
+ "impeach": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildMemberData$$.ctor"
+  ]
+ },
+ "invitees": {
+  "functions": 1,
+  "reads": {
+   "Count(array)": [
+    "QianYi.Game.Hero.MyHttpUtil.<>c__DisplayClass27_0$$<getRank>b__0"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MyHttpUtil.<>c__DisplayClass27_0$$<getRank>b__0"
+  ]
+ },
+ "ios_ad_code": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MainGame_1$$loginToServerSuccCallBack"
+  ]
+ },
+ "iscommander": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildData$$setUserGuildInfo"
+  ]
+ },
+ "item_about_list": {
+  "functions": 2,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.OtherPlayerObj$$initEquip",
+   "QianYi.Game.Hero.V_Gameing_UI_Root_3$$showOtherPlayerInfo"
+  ]
+ },
+ "item_about_list_1": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MyHttpUtil.<>c__DisplayClass44_0$$<getPlayerData>b__0"
+  ]
+ },
+ "item_about_list_2": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MyHttpUtil.<>c__DisplayClass44_0$$<getPlayerData>b__0"
+  ]
+ },
+ "item_about_list_3": {
+  "functions": 1,
+  "reads": {
+   "object (has sub-keys)": [
+    "QianYi.Game.Hero.MyHttpUtil.<>c__DisplayClass44_0$$<getPlayerData>b__0"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MyHttpUtil.<>c__DisplayClass44_0$$<getPlayerData>b__0"
+  ]
+ },
+ "ji_jia_list": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.V_Gameing_UI_Root_3$$showOtherPlayerInfo"
+  ]
+ },
+ "jointime": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildData$$setUserGuildInfo"
+  ]
+ },
+ "kill_time": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildOperateBoss$$.ctor"
+  ]
+ },
+ "kill_username": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildOperateBoss$$.ctor"
+  ]
+ },
+ "kit_info": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.V_Gameing_UI_Root_3$$showOtherPlayerInfo"
+  ]
+ },
+ "lastMyRankNo": {
+  "functions": 2,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.Map_World_Boss_Load$$getNormalRankSucc",
+   "QianYi.Game.Hero.V_Gameing_UI_Root$$getNormalRankSucc"
+  ]
+ },
+ "level": {
+  "functions": 6,
+  "reads": {
+   "array (indexed)": [
+    "QianYi.Game.Hero.GuildMineData$$SetMineBuff"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.Guild$$.ctor",
+   "QianYi.Game.Hero.GuildApplyData$$.ctor",
+   "QianYi.Game.Hero.GuildData$$setUserGuildInfo",
+   "QianYi.Game.Hero.GuildMemberData$$.ctor",
+   "QianYi.Game.Hero.GuildMineData$$SetMineBuff",
+   "QianYi.Game.Hero.GuildRankData$$.ctor"
+  ]
+ },
+ "list": {
+  "functions": 7,
+  "reads": {
+   "Count(array)": [
+    "QianYi.Game.Hero.MainGame_1$$getDataArrCallback",
+    "QianYi.Game.Hero.Map_99X_Load$$getFriendListSucc",
+    "QianYi.Game.Hero.V_Charge_By_Web$$webChargeSuccess",
+    "QianYi.Game.Hero.V_Friend_Sys_UI$$getFriendListSucc",
+    "QianYi.Game.Hero.V_Gameing_UI_MAP$$getFriendListSucc",
+    "QianYi.Game.Hero.V_Gameing_UI_Root$$getAllChargeOrderSucc"
+   ],
+   "array (indexed)": [
+    "QianYi.Game.Hero.MainGame_1$$getDataArrCallback",
+    "QianYi.Game.Hero.V_Friend_Sys_UI$$getFriendListSucc",
+    "QianYi.Game.Hero.V_Gameing_UI_MAP$$getFriendListSucc"
+   ],
+   "→ Int32.ToString": [
+    "QianYi.Game.Hero.V_Gameing_UI_Root$$getAllChargeOrderSucc"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [
+   "QianYi.Game.Hero.V_Gameing_UI_Root_3$$openFriendNewIcon",
+   "UnityEngine.Debug$$Log"
+  ],
+  "example_functions": [
+   "QianYi.Game.Hero.MainGame_1$$getDataArrCallback",
+   "QianYi.Game.Hero.Map_99X_Load$$getFriendListSucc",
+   "QianYi.Game.Hero.V_Charge_By_Web$$webChargeSuccess",
+   "QianYi.Game.Hero.V_Friend_Sys_UI$$getFriendListSucc",
+   "QianYi.Game.Hero.V_Gameing_UI_MAP$$getFriendListSucc",
+   "QianYi.Game.Hero.V_Gameing_UI_Root$$getAllChargeOrderSucc"
+  ]
+ },
+ "logs": {
+  "functions": 5,
+  "reads": {
+   "Count(array)": [
+    "QianYi.Game.Hero.V_Gameing_UI_Guild_Sys$$getGuildDonateLogData",
+    "QianYi.Game.Hero.V_Gameing_UI_Guild_Sys$$getGuildSignLogData",
+    "QianYi.Game.Hero.V_Guild_Chapter_UI$$getGuildBattleLogSucc",
+    "QianYi.Game.Hero.V_Guild_Operate_UI$$showGuildOperateLogData"
+   ],
+   "array (indexed)": [
+    "QianYi.Game.Hero.V_Gameing_UI_Guild_Sys$$getGuildDonateLogData",
+    "QianYi.Game.Hero.V_Gameing_UI_Guild_Sys$$getGuildSignLogData",
+    "QianYi.Game.Hero.V_Guild_Operate_UI$$showGuildOperateLogData"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildMineData$$SetMineLog",
+   "QianYi.Game.Hero.V_Gameing_UI_Guild_Sys$$getGuildDonateLogData",
+   "QianYi.Game.Hero.V_Gameing_UI_Guild_Sys$$getGuildSignLogData",
+   "QianYi.Game.Hero.V_Guild_Chapter_UI$$getGuildBattleLogSucc",
+   "QianYi.Game.Hero.V_Guild_Operate_UI$$showGuildOperateLogData"
+  ]
+ },
+ "mail": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.Map_99X_Load$$getNoticeTimeSucc"
+  ]
+ },
+ "material_warehouse_end_time": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MainGame_1$$loginToServerSuccCallBack"
+  ]
+ },
+ "material_warehouse_id": {
+  "functions": 1,
+  "reads": {
+   "object (has sub-keys)": [
+    "QianYi.Game.Hero.MainGame_1$$loginToServerSuccCallBack"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MainGame_1$$loginToServerSuccCallBack"
+  ]
+ },
+ "membercount": {
+  "functions": 3,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.Guild$$.ctor",
+   "QianYi.Game.Hero.GuildData$$setUserGuildInfo",
+   "QianYi.Game.Hero.GuildRankData$$.ctor"
+  ]
+ },
+ "members": {
+  "functions": 1,
+  "reads": {
+   "Count(array)": [
+    "QianYi.Game.Hero.V_Gameing_UI_Guild_Sys$$getGuildMembersSucc"
+   ],
+   "array (indexed)": [
+    "QianYi.Game.Hero.V_Gameing_UI_Guild_Sys$$getGuildMembersSucc"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.V_Gameing_UI_Guild_Sys$$getGuildMembersSucc"
+  ]
+ },
+ "mine": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildMineData$$SetMineBuff"
+  ]
+ },
+ "mineral": {
+  "functions": 2,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildMineData$$SetMineBuff",
+   "QianYi.Game.Hero.GuildRankData$$.ctor"
+  ]
+ },
+ "msg": {
+  "functions": 2,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MyHttpUtil.<>c$$<getCodeReward>b__6_0",
+   "Request.<>c__DisplayClass4_0$$<send>b__0"
+  ]
+ },
+ "myRankNo": {
+  "functions": 3,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.Map_World_Boss_Load$$getNormalRankSucc",
+   "QianYi.Game.Hero.V_Gameing_UI_Root$$getNormalRankSucc",
+   "QianYi.Game.Hero.V_Gameing_UI_Root$$getRankSucc"
+  ]
+ },
+ "name": {
+  "functions": 3,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildDonateLog$$.ctor",
+   "QianYi.Game.Hero.GuildMemberData$$.ctor",
+   "QianYi.Game.Hero.GuildSignInData$$.ctor"
+  ]
+ },
+ "news": {
+  "functions": 2,
+  "reads": {
+   "Count(array)": [
+    "QianYi.Game.Hero.MyHttpUtil.<>c__DisplayClass5_0$$<getLoginNews>b__0"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MyHttpUtil.<>c__DisplayClass5_0$$<getLoginNews>b__0",
+   "QianYi.Game.Hero.MyHttpUtil.<>c__DisplayClass9_0$$<getTitleNews>b__0"
+  ]
+ },
+ "nextEvent": {
+  "functions": 2,
+  "reads": {
+   "ToJson()": [
+    "QianYi.Game.Hero.MainGame_1$$loginToServerSuccCallBack",
+    "QianYi.Game.Hero.MyHttpUtil.<>c__DisplayClass4_0$$<getSeasonInfo>b__0"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [
+   "SeasonResultData$$get_curWeek",
+   "SeasonResultData$$get_seasonNo"
+  ],
+  "example_functions": [
+   "QianYi.Game.Hero.MainGame_1$$loginToServerSuccCallBack",
+   "QianYi.Game.Hero.MyHttpUtil.<>c__DisplayClass4_0$$<getSeasonInfo>b__0"
+  ]
+ },
+ "next_level_exp": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildData$$setUserGuildInfo"
+  ]
+ },
+ "ok": {
+  "functions": 20,
+  "reads": {
+   "IsBoolean?": [
+    "QianYi.Game.Hero.UI_GuildItem$$<clickJoinBtn>b__15_0",
+    "QianYi.Game.Hero.UI_GuildItem$$<clickOutBtn>b__16_0",
+    "QianYi.Game.Hero.UI_GuildMemberApplyItem$$<approveGuildApply>b__16_0",
+    "QianYi.Game.Hero.UI_GuildMemberApplyItem$$<rejectGuildApply>b__17_0",
+    "QianYi.Game.Hero.UI_GuildMemberItem$$<impeachBtnOK>b__27_0",
+    "QianYi.Game.Hero.UI_GuildMemberItem$$<kickGuildMember>b__23_0"
+   ],
+   "→ Boolean.Parse": [
+    "QianYi.Game.Hero.UI_GuildItem$$<clickJoinBtn>b__15_0",
+    "QianYi.Game.Hero.UI_GuildItem$$<clickOutBtn>b__16_0",
+    "QianYi.Game.Hero.UI_GuildMemberApplyItem$$<approveGuildApply>b__16_0",
+    "QianYi.Game.Hero.UI_GuildMemberApplyItem$$<rejectGuildApply>b__17_0",
+    "QianYi.Game.Hero.UI_GuildMemberItem$$<impeachBtnOK>b__27_0",
+    "QianYi.Game.Hero.UI_GuildMemberItem$$<kickGuildMember>b__23_0"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [
+   "QianYi.Game.Hero.UI_GuildItem$$UpdateUI",
+   "QianYi.Game.Hero.V_Gameing_UI_Guild_Sys$$closeGuildListPaneBtnClick",
+   "UnityEngine.GameObject$$SetActive"
+  ],
+  "example_functions": [
+   "QianYi.Game.Hero.MyHttpUtil.<>c$$<addFriend>b__52_0",
+   "QianYi.Game.Hero.MyHttpUtil.<>c$$<getCodeReward>b__6_0",
+   "QianYi.Game.Hero.MyHttpUtil.<>c__DisplayClass34_0$$<updateDisplayName>b__0",
+   "QianYi.Game.Hero.UI_GuildItem$$<clickJoinBtn>b__15_0",
+   "QianYi.Game.Hero.UI_GuildItem$$<clickOutBtn>b__16_0",
+   "QianYi.Game.Hero.UI_GuildMemberApplyItem$$<approveGuildApply>b__16_0"
+  ]
+ },
+ "open_ad": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MainGame_1$$loginToServerSuccCallBack"
+  ]
+ },
+ "open_christmas_status": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MainGame_1$$loginToServerSuccCallBack"
+  ]
+ },
+ "open_mecha_status": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MainGame_1$$loginToServerSuccCallBack"
+  ]
+ },
+ "open_mine_status": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MainGame_1$$loginToServerSuccCallBack"
+  ]
+ },
+ "operate": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MainGame_1$$loginToServerSuccCallBack"
+  ]
+ },
+ "param": {
+  "functions": 1,
+  "reads": {
+   "object (has sub-keys)": [
+    "QianYi.Game.Hero.SDK_CallBack$$SDKAdPlayCallBack"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.SDK_CallBack$$SDKAdPlayCallBack"
+  ]
+ },
+ "percent": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildOperateLog$$.ctor"
+  ]
+ },
+ "pet_info": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.V_Gameing_UI_Root_3$$showOtherPlayerInfo"
+  ]
+ },
+ "pet_info_2": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.V_Gameing_UI_Root_3$$showOtherPlayerInfo"
+  ]
+ },
+ "player_skin": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.V_Gameing_UI_Root_3$$showOtherPlayerInfo"
+  ]
+ },
+ "productId": {
+  "functions": 2,
+  "reads": {
+   "object (has sub-keys)": [
+    "QianYi.Game.Hero.V_Gameing_UI_Root$$updateChargeUI"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.V_Gameing_UI_Root$$chargeBtnClick",
+   "QianYi.Game.Hero.V_Gameing_UI_Root$$updateChargeUI"
+  ]
+ },
+ "progress": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.SDK_CallBack$$ObbDownloadCallBack"
+  ]
+ },
+ "prop_info": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.V_Gameing_UI_Root_3$$showOtherPlayerInfo"
+  ]
+ },
+ "rank": {
+  "functions": 8,
+  "reads": {
+   "Count(array)": [
+    "QianYi.Game.Hero.Map_World_Boss_Load$$getNormalRankSucc",
+    "QianYi.Game.Hero.V_Gameing_UI_MAP$$getOtherPlayerListSucc",
+    "QianYi.Game.Hero.V_Gameing_UI_Root$$getNormalRankSucc",
+    "QianYi.Game.Hero.V_Gameing_UI_Root$$getRankSucc",
+    "QianYi.Game.Hero.V_Guild_Buff_UI$$getGuildSelectSucc",
+    "QianYi.Game.Hero.V_Guild_MineFight_UI$$getGuildRankDataSucc"
+   ],
+   "array (indexed)": [
+    "QianYi.Game.Hero.V_Gameing_UI_MAP$$getOtherPlayerListSucc",
+    "QianYi.Game.Hero.V_Gameing_UI_Root$$getNormalRankSucc",
+    "QianYi.Game.Hero.V_Gameing_UI_Root$$getRankSucc",
+    "QianYi.Game.Hero.V_Guild_Buff_UI$$getGuildSelectSucc",
+    "QianYi.Game.Hero.V_Guild_MineFight_UI$$getGuildRankDataSucc"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildData$$setUserGuildInfo",
+   "QianYi.Game.Hero.GuildMineData$$SetMineBuff",
+   "QianYi.Game.Hero.Map_World_Boss_Load$$getNormalRankSucc",
+   "QianYi.Game.Hero.V_Gameing_UI_MAP$$getOtherPlayerListSucc",
+   "QianYi.Game.Hero.V_Gameing_UI_Root$$getNormalRankSucc",
+   "QianYi.Game.Hero.V_Gameing_UI_Root$$getRankSucc"
+  ]
+ },
+ "ranks": {
+  "functions": 1,
+  "reads": {
+   "Count(array)": [
+    "QianYi.Game.Hero.V_Gameing_UI_Guild_Sys$$<OpenGuildListPanel>b__113_0"
+   ],
+   "array (indexed)": [
+    "QianYi.Game.Hero.V_Gameing_UI_Guild_Sys$$<OpenGuildListPanel>b__113_0"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.V_Gameing_UI_Guild_Sys$$<OpenGuildListPanel>b__113_0"
+  ]
+ },
+ "rebates": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.AutoSellActivityObj$$Init"
+  ]
+ },
+ "recharges": {
+  "functions": 2,
+  "reads": {
+   "object (has sub-keys)": [
+    "QianYi.Game.Hero.AutoSellActivityObj$$Init",
+    "QianYi.Game.Hero.HolidayActivityObj$$Init"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.AutoSellActivityObj$$Init",
+   "QianYi.Game.Hero.HolidayActivityObj$$Init"
+  ]
+ },
+ "remaining_hp": {
+  "functions": 2,
+  "reads": {
+   "object (has sub-keys)": [
+    "QianYi.Game.Hero.UI_GuildOperateItem$$getBossInfoSucc"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildOperateBoss$$.ctor",
+   "QianYi.Game.Hero.UI_GuildOperateItem$$getBossInfoSucc"
+  ]
+ },
+ "review": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildData$$setUserGuildInfo"
+  ]
+ },
+ "rewards": {
+  "functions": 2,
+  "reads": {
+   "Count(array)": [
+    "QianYi.Game.Hero.V_Gameing_UI_Root_3$$openMail"
+   ],
+   "array (indexed)": [
+    "QianYi.Game.Hero.V_Gameing_UI_Root_3$$openMail"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MyHttpUtil.<>c$$<getCodeReward>b__6_0",
+   "QianYi.Game.Hero.V_Gameing_UI_Root_3$$openMail"
+  ]
+ },
+ "s_s_info": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.UI_RankItem$$getSkinInfoSucc"
+  ]
+ },
+ "server_command": {
+  "functions": 1,
+  "reads": {
+   "ToJson()": [
+    "QianYi.Game.Hero.MainGame_1$$loginToServerSuccCallBack"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MainGame_1$$loginToServerSuccCallBack"
+  ]
+ },
+ "shop": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.AutoSellActivityObj$$Init"
+  ]
+ },
+ "sign": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.SDK_CallBack$$ReCheckChargeOrderCallBack"
+  ]
+ },
+ "skin_info": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.UI_RankItem$$getSkinInfoSucc"
+  ]
+ },
+ "startat": {
+  "functions": 2,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.AutoSellActivityObj$$Init",
+   "QianYi.Game.Hero.HolidayActivityObj$$Init"
+  ]
+ },
+ "status": {
+  "functions": 5,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.SDK_CallBack$$LoginCallBack",
+   "QianYi.Game.Hero.SDK_CallBack$$ObbDownloadCallBack",
+   "QianYi.Game.Hero.SDK_CallBack$$ReCheckChargeOrderCallBack",
+   "QianYi.Game.Hero.SDK_CallBack$$SDKAdPlayCallBack",
+   "QianYi.Game.Hero.SDK_CallBack$$ShareCallBack"
+  ]
+ },
+ "tasks": {
+  "functions": 4,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.AutoSellActivityObj$$Init",
+   "QianYi.Game.Hero.AutoSellActivityObj$$initAutoSellQuestListObj",
+   "QianYi.Game.Hero.HolidayActivityObj$$Init",
+   "QianYi.Game.Hero.HolidayActivityObj$$initHolidayQuestListObj"
+  ]
+ },
+ "time": {
+  "functions": 13,
+  "reads": {
+   "ToJson()": [
+    "QianYi.Game.Hero.V_Guild_Operate_UI$$getOperateBossData"
+   ],
+   "→ Int64.Parse": [
+    "QianYi.Game.Hero.V_Guild_Operate_UI$$getOperateBossData"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [
+   "QianYi.Game.Hero.ClacUtil$$intToTime"
+  ],
+  "example_functions": [
+   "QianYi.Game.Hero.AutoSellActivityObj$$Init",
+   "QianYi.Game.Hero.GuildMineData$$SetMineBuff",
+   "QianYi.Game.Hero.HolidayActivityObj$$Init",
+   "QianYi.Game.Hero.MainGame_1$$loginToServerSuccCallBack",
+   "QianYi.Game.Hero.Map_99X_Load$$getNoticeTimeSucc",
+   "QianYi.Game.Hero.MyHttpUtil.<>c$$<updateWorldBossDamage>b__24_0"
+  ]
+ },
+ "timerange": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MyHttpUtil.<>c__DisplayClass8_0$$<getAllPlayerData>b__0"
+  ]
+ },
+ "title": {
+  "functions": 2,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.AutoSellActivityObj$$Init",
+   "QianYi.Game.Hero.HolidayActivityObj$$Init"
+  ]
+ },
+ "token": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.SDK_CallBack$$LoginCallBack"
+  ]
+ },
+ "total": {
+  "functions": 3,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.Guild$$.ctor",
+   "QianYi.Game.Hero.GuildData$$setUserGuildInfo",
+   "QianYi.Game.Hero.GuildRankData$$.ctor"
+  ]
+ },
+ "total_times": {
+  "functions": 1,
+  "reads": {
+   "object (has sub-keys)": [
+    "QianYi.Game.Hero.UI_GuildOperateItem$$getBossInfoSucc"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.UI_GuildOperateItem$$getBossInfoSucc"
+  ]
+ },
+ "type": {
+  "functions": 3,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildOperateLog$$.ctor",
+   "QianYi.Game.Hero.GuildSignInData$$.ctor",
+   "QianYi.Game.Hero.UI_GuildItem$$<clickJoinBtn>b__15_0"
+  ]
+ },
+ "updatedat": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildMemberData$$.ctor"
+  ]
+ },
+ "user": {
+  "functions": 1,
+  "reads": {
+   "ToJson()": [
+    "QianYi.Game.Hero.MainGame_1$$loginToServerSuccCallBack"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [
+   "UserResultData$$get_id"
+  ],
+  "example_functions": [
+   "QianYi.Game.Hero.MainGame_1$$loginToServerSuccCallBack"
+  ]
+ },
+ "userId": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.SDK_CallBack$$LoginCallBack"
+  ]
+ },
+ "userid": {
+  "functions": 8,
+  "reads": {
+   "array (indexed)": [
+    "QianYi.Game.Hero.GuildMineData$$SetMineLog"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildApplyData$$.ctor",
+   "QianYi.Game.Hero.GuildDonateLog$$.ctor",
+   "QianYi.Game.Hero.GuildMemberData$$.ctor",
+   "QianYi.Game.Hero.GuildMineData$$SetMineLog",
+   "QianYi.Game.Hero.GuildSignInData$$.ctor",
+   "QianYi.Game.Hero.V_Gameing_UI_Root_3$$baseCityInfoAddFriendBtnClick"
+  ]
+ },
+ "username": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildOperateLog$$.ctor"
+  ]
+ },
+ "users": {
+  "functions": 1,
+  "reads": {
+   "Count(array)": [
+    "QianYi.Game.Hero.V_Gameing_UI_Guild_Sys$$<openMemberApplyPanel>b__144_0"
+   ],
+   "array (indexed)": [
+    "QianYi.Game.Hero.V_Gameing_UI_Guild_Sys$$<openMemberApplyPanel>b__144_0"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.V_Gameing_UI_Guild_Sys$$<openMemberApplyPanel>b__144_0"
+  ]
+ },
+ "visitors": {
+  "functions": 1,
+  "reads": {
+   "Count(array)": [
+    "QianYi.Game.Hero.MyHttpUtil.<>c__DisplayClass27_0$$<getRank>b__0"
+   ]
+  },
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.MyHttpUtil.<>c__DisplayClass27_0$$<getRank>b__0"
+  ]
+ },
+ "weapon_list": {
+  "functions": 2,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.OtherPlayerObj$$initEquip",
+   "QianYi.Game.Hero.V_Gameing_UI_Root_3$$showOtherPlayerInfo"
+  ]
+ },
+ "zoneid": {
+  "functions": 1,
+  "reads": {},
+  "compared_to": [],
+  "passed_to": [],
+  "example_functions": [
+   "QianYi.Game.Hero.GuildRankData$$.ctor"
+  ]
+ }
+}

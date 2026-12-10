@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "_m.html" import pager, csrf_field, postbtn with context %}
+{% block content %}
+<h1>Table <span class="mono">{{ table }}</span></h1>
+<div class="actions" style="margin-bottom:10px">
+  <a class="btn" href="/admin/db">← tables</a>
+  {% if rowid %}<a class="btn" href="/admin/db/{{ table }}/new">+ insert row</a>{% endif %}
+  <a class="btn" href="/admin/db/sql?q={{ ('SELECT * FROM \"' ~ table ~ '\" LIMIT 100')|urlencode }}">SQL</a>
+</div>
+<form class="panel row" method="get">
+  <label>column <select name="col"><option value="">—</option>{% for c in cols %}<option {{ 'selected' if c.name == f.col }}>{{ c.name }}</option>{% endfor %}</select></label>
+  <label>op <select name="op">{% for k, v in ops.items() %}<option value="{{ k }}" {{ 'selected' if k == f.op }}>{{ v }}</option>{% endfor %}</select></label>
+  <label>value <input name="val" value="{{ f.val }}"></label>
+  <label>order by <select name="order"><option value="">{{ 'rowid' if rowid else '—' }}</option>{% for c in cols %}<option {{ 'selected' if c.name == f.order }}>{{ c.name }}</option>{% endfor %}</select></label>
+  <label>dir <select name="desc"><option value="1" {{ 'selected' if f.desc }}>desc</option><option value="0" {{ 'selected' if not f.desc }}>asc</option></select></label>
+  <label>per page <select name="per">{% for n in [25, 50, 100, 250, 500] %}<option {{ 'selected' if n == f.per }}>{{ n }}</option>{% endfor %}</select></label>
+  <button class="primary">Apply</button> <a href="/admin/db/{{ table }}">reset</a>
+</form>
+{{ pager(p) }}
+<div class="tablewrap"><table class="t compact">
+  <tr>{% if rowid %}<th>rowid</th>{% endif %}{% for c in cols %}<th title="{{ c.type }}{{ ' PK' if c.pk }}">{{ c.name }}{% if c.pk %} *{% endif %}</th>{% endfor %}{% if rowid %}<th></th>{% endif %}</tr>
+  {% for r in rows %}
+  <tr>
+    {% if rowid %}<td><a href="/admin/db/{{ table }}/row/{{ r.__rowid__ }}">{{ r.__rowid__ }}</a></td>{% endif %}
+    {% for c in cols %}{% set v = r[c.name] %}<td class="wrap small{{ ' mono' if v is string and v|length > 40 }}">{% if v is none %}<span class="muted">NULL</span>{% else %}{{ v|trunc(120) }}{% endif %}</td>{% endfor %}
+    {% if rowid %}<td>{{ postbtn('/admin/db/%s/row/%d/delete'|format(table, r.__rowid__), '×', cls='small danger', confirm='Delete this row permanently?') }}</td>{% endif %}
+  </tr>
+  {% else %}<tr><td colspan="{{ cols|length + 2 }}" class="muted">no rows</td></tr>{% endfor %}
+</table></div>
+{{ pager(p) }}
+{% if f.col and p.total and rowid %}
+<div class="panel">
+  <form method="post" action="/admin/db/{{ table }}/delete_where" class="row" data-confirm="Delete ALL {{ p.total }} rows matching the filter? This cannot be undone.">
+    {{ csrf_field() }}<input type="hidden" name="col" value="{{ f.col }}"><input type="hidden" name="op" value="{{ f.op }}">
+    <input type="hidden" name="val" value="{{ f.val }}"><input type="hidden" name="expect" value="{{ p.total }}">
+    <button class="danger">Delete all {{ p.total }} matching rows</button>
+  </form>
+</div>
+{% endif %}
+<details><summary>schema</summary><pre>{{ schema }}</pre>
+{% if fks %}<p class="small">foreign keys: {% for k in fks %}{{ k.from }} → {{ k.table }}.{{ k.to }} ({{ k.on_delete }}){{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}</details>
+{% endblock %}

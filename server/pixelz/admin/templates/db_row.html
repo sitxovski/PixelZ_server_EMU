@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_m.html" import csrf_field, postbtn with context %}
+{% block content %}
+<h1><a href="/admin/db/{{ table }}">{{ table }}</a> — {{ 'row %d'|format(rid) if rid is not none else 'new row' }}</h1>
+<div class="panel">
+  <form method="post" action="{{ '/admin/db/%s/row/%d/update'|format(table, rid) if rid is not none else '/admin/db/%s/insert'|format(table) }}" class="stack"
+        data-confirm="{{ 'Save changes to this row?' if rid is not none else 'Insert this row?' }}">
+    {{ csrf_field() }}
+    <table class="t compact">
+      <tr><th>column</th><th>type</th><th>value</th><th>NULL</th></tr>
+      {% for c in cols %}
+      {% set v = r[c.name] if r else none %}
+      <tr><td class="mono"><b>{{ c.name }}</b>{% if c.pk %} (pk){% endif %}{% if c.notnull %} <span class="small muted">not null</span>{% endif %}</td>
+        <td class="small">{{ c.type }}{% if c.dflt_value is not none %}<br><span class="muted">default {{ c.dflt_value }}</span>{% endif %}</td>
+        <td style="width:70%"><textarea name="c_{{ c.name }}" rows="{{ 1 if (v is none or v is number or (v|string)|length < 80) else 6 }}" style="min-height:30px">{{ '' if v is none else v }}</textarea></td>
+        <td><input type="checkbox" name="__null__{{ c.name }}" value="1" {{ 'checked' if r and v is none }}
+             title="store NULL">{% if not r %} <label class="small"><input type="checkbox" name="__empty__{{ c.name }}" value="1"> ''</label>{% endif %}</td></tr>
+      {% endfor %}
+    </table>
+    <p class="small muted">{% if r %}Unchanged values are not written.{% else %}Empty fields are omitted (column default) unless '' is ticked.{% endif %} Integers in INTEGER columns are stored as numbers.</p>
+    <button class="primary">{{ 'Save' if r else 'Insert' }}</button>
+  </form>
+</div>
+{% if rid is not none %}
+{{ postbtn('/admin/db/%s/row/%d/delete'|format(table, rid), 'Delete row', cls='danger', confirm='Delete this row permanently? (foreign-key cascades apply)') }}
+{% endif %}
+{% endblock %}

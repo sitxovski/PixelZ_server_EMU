@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "_m.html" import postbtn with context %}
+{% block content %}
+<h1>Needs attention <span class="muted small">last {{ days }} days</span></h1>
+<form class="row" method="get" style="margin-bottom:12px">
+  <label>days <input type="number" name="days" value="{{ days }}" min="1"></label><button>Apply</button>
+</form>
+<p class="muted small">Unknown methods / params are protocol findings (document them in docs/ and add handlers). "Dismiss" deletes the
+grouped journal entries (the JSONL logs in data/logs keep them).</p>
+
+{% for cat, rows in groups.items() %}
+<div class="panel">
+  <h2 class="cat-{{ cat }}">{{ cat }} <span class="muted small">({{ rows|length }} groups)</span></h2>
+  {% if rows %}
+  <div class="tablewrap"><table class="t compact">
+    <tr><th>method / path</th><th class="num">count</th><th class="num">users</th><th>first seen</th><th>last seen</th><th>latest</th><th></th></tr>
+    {% for r in rows %}
+    <tr><td><a href="/admin/requests?cat={{ cat }}&method={{ r.m|urlencode }}">{{ r.m }}</a></td><td class="num">{{ r.c }}</td><td class="num">{{ r.users }}</td>
+      <td class="small nowrap">{{ r.first|ts }}</td><td class="small nowrap">{{ r.last|ts }}</td>
+      <td><a href="/admin/requests/{{ r.last_id }}">#{{ r.last_id }}</a></td>
+      <td>{{ postbtn('/admin/requests/dismiss', 'Dismiss', confirm='Delete these %d entries?'|format(r.c), cls='small', fields={'cat': cat, 'method': r.m}) }}</td></tr>
+    {% endfor %}
+  </table></div>
+  {% else %}<p class="muted">none</p>{% endif %}
+</div>
+{% endfor %}
+
+<div class="grid">
+<div class="panel">
+  <h2>Unknown params — which keys</h2>
+  <table class="t compact">
+    <tr><th>method</th><th>keys</th><th class="num">count</th><th>latest</th></tr>
+    {% for r in keys %}<tr><td>{{ r.method }}</td><td class="mono small">{{ r.note }}</td><td class="num">{{ r.c }}</td><td><a href="/admin/requests/{{ r.last_id }}">#{{ r.last_id }}</a></td></tr>
+    {% else %}<tr><td colspan="4" class="muted">none</td></tr>{% endfor %}
+  </table>
+</div>
+<div class="panel">
+  <h2>API error codes</h2>
+  <table class="t compact">
+    <tr><th>method</th><th>code</th><th class="num">count</th><th>latest</th></tr>
+    {% for r in api_codes %}<tr><td>{{ r.method }}</td><td>{{ r.resp_code }}</td><td class="num">{{ r.c }}</td><td><a href="/admin/requests/{{ r.last_id }}">#{{ r.last_id }}</a></td></tr>
+    {% else %}<tr><td colspan="4" class="muted">none</td></tr>{% endfor %}
+  </table>
+</div>
+</div>
+
+<div class="panel">
+  <h2>Exceptions (grouped by traceback tail)</h2>
+  {% for r in errors %}
+  <div><b>{{ r.method }}</b> × {{ r.c }} — last {{ r.last|ts }} <a href="/admin/requests/{{ r.last_id }}">#{{ r.last_id }}</a></div>
+  <pre>{{ r.tail }}</pre>
+  {% else %}<p class="muted">none</p>{% endfor %}
+</div>
+{% endblock %}

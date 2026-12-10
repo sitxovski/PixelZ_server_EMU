@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "_m.html" import pager, ulink, csrf_field with context %}
+{% block content %}
+<h1>Request journal</h1>
+{% if ferr %}<div class="flash bad">{{ ferr }}</div>{% endif %}
+<form class="panel row" method="get">
+  <label>category <select name="cat">
+    <option value="">any</option>
+    <option value="problems" {{ 'selected' if f.cat == 'problems' }}>⚠ problems (unknown/error)</option>
+    {% for c in categories %}<option {{ 'selected' if c == f.cat }}>{{ c }}</option>{% endfor %}
+  </select></label>
+  <label>method / path (* = wildcard) <input name="method" value="{{ f.method }}" list="methods"></label>
+  <datalist id="methods">{% for m in methods %}<option value="{{ m }}">{% endfor %}</datalist>
+  <label>user id <input name="user" value="{{ f.user }}" size="9"></label>
+  <label>ip <input name="ip" value="{{ f.ip }}" size="12"></label>
+  <label>text <input name="q" value="{{ f.q }}" placeholder="params, response, error…"></label>
+  <label>since (UTC) <input type="datetime-local" step="1" name="since" value="{{ f.since }}"></label>
+  <label>until (UTC) <input type="datetime-local" step="1" name="until" value="{{ f.until }}"></label>
+  <label>per page <select name="per">{% for n in [50, 100, 250, 500] %}<option {{ 'selected' if n == f.per }}>{{ n }}</option>{% endfor %}</select></label>
+  <button class="primary">Filter</button>
+  <a href="/admin/requests">reset</a>
+  <a class="btn" href="/admin/requests.jsonl{{ qs(page=None) }}">⬇ JSONL</a>
+</form>
+{{ pager(p) }}
+<div class="tablewrap"><table class="t compact">
+  <tr><th>#</th><th>time (UTC)</th><th>category</th><th>method / path</th><th>user</th><th>ip</th><th>code</th><th class="num">ms</th><th>params / error</th></tr>
+  {% for r in rows %}
+  <tr>
+    <td><a href="/admin/requests/{{ r.id }}">{{ r.id }}</a></td>
+    <td class="nowrap small">{{ r.ts|ts }}</td>
+    <td class="cat-{{ r.category }}">{{ r.category }}</td>
+    <td>{% if r.method %}<a href="{{ qs(method=r.method, page=None) }}">{{ r.method }}</a>{% else %}<span class="muted">{{ r.http_method }}</span> {{ r.path|trunc(60) }}{% endif %}</td>
+    <td>{% if r.user_id %}<a href="{{ qs(user=r.user_id, page=None) }}">{{ r.user_id }}</a>{% endif %}</td>
+    <td class="small">{{ r.ip }}</td>
+    <td>{{ r.resp_code if r.resp_code is not none else (r.http_status or '') }}</td>
+    <td class="num small">{{ '%.1f'|format(r.duration_ms) if r.duration_ms is not none }}</td>
+    <td class="wrap small mono">{% if r.error %}<span class="cat-error">{{ r.error|trunc(140) }}</span>{% else %}{{ r.plain|trunc(140) }}{% endif %}{% if r.note %} <span class="muted">[{{ r.note|trunc(100) }}]</span>{% endif %}</td>
+  </tr>
+  {% else %}<tr><td colspan="9" class="muted">no matching requests</td></tr>{% endfor %}
+</table></div>
+{{ pager(p) }}
+
+<div class="panel">
+  <h2>Prune journal</h2>
+  <form method="post" action="/admin/requests/prune" class="row" data-confirm="Delete journal entries permanently?">
+    {{ csrf_field() }}
+    <label>older than (days) <input type="number" name="days" value="30" min="0"></label>
+    <label>category <select name="cat"><option value="">all categories</option>
+      {% for c in categories %}<option>{{ c }}</option>{% endfor %}</select></label>
+    <button class="danger">Delete</button>
+    <span class="small muted">The JSONL files in data/logs are not touched.</span>
+  </form>
+</div>
+{% endblock %}

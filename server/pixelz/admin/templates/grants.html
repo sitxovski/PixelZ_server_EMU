@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_m.html" import pager, postbtn, csrf_field, ulink with context %}
+{% block content %}
+<h1>Web grants</h1>
+<div class="panel">
+  <h2>Give</h2>
+  <p class="small muted">Delivered by the client's 45-second poll (user.pullWebChargeResult) while the game is running.
+    <b>card</b> = gold (other2) × points; a ChargeRoot key gives that purchase package.</p>
+  <form method="post" action="/admin/grants/give" class="row">
+    {{ csrf_field() }}
+    <label>player id(s), comma separated <input name="user_ids" value="{{ user }}" size="24"></label>
+    <label>what <select name="root_key"><option value="card">card = gold (points)</option>
+      {% for c in charges %}<option value="{{ c.key }}">{{ c.key }} — {{ c.en or c.cn }} (${{ c.price_en }})</option>
+      {% else %}{% for k in charge_keys %}<option>{{ k }}</option>{% endfor %}{% endfor %}</select></label>
+    <label>points (gold, card only) <input type="number" name="point" value="100" min="0"></label>
+    <label>note <input name="note"></label>
+    <button class="primary">Give</button>
+  </form>
+</div>
+<form class="row" method="get" style="margin-bottom:8px">
+  <label>player id <input name="user" value="{{ user }}" size="10"></label>
+  <label class="check"><input type="checkbox" name="show" value="pending" {{ 'checked' if show == 'pending' }}> only undelivered</label>
+  <button>Filter</button>
+</form>
+{{ pager(p) }}
+<div class="tablewrap"><table class="t compact">
+  <tr><th>#</th><th>player</th><th>order</th><th>root_key</th><th>point</th><th>created</th><th>delivered</th><th>note</th><th></th></tr>
+  {% for g in rows %}
+  <tr><td>{{ g.id }}</td><td>{{ ulink(g.user_id, g.display_name) }}</td><td class="mono small">{{ g.order_no }}</td><td>{{ g.root_key }}</td><td>{{ g.point }}</td>
+    <td class="small">{{ g.created|ts }}</td><td>{% if g.delivered %}{{ g.delivered|ts }}{% else %}<span class="badge warn">pending</span>{% endif %}</td><td>{{ g.note or '' }}</td>
+    <td class="actions">
+      {% if g.delivered %}{{ postbtn('/admin/grants/%d/redeliver'|format(g.id), 'Re-deliver', cls='small', confirm='Deliver this grant again?') }}{% endif %}
+      {{ postbtn('/admin/grants/%d/delete'|format(g.id), 'Delete', cls='small danger', confirm='Delete this grant?') }}</td></tr>
+  {% else %}<tr><td colspan="9" class="muted">none</td></tr>{% endfor %}
+</table></div>
+{{ pager(p) }}
+{% endblock %}

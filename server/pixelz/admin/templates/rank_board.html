@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_m.html" import csrf_field, postbtn, pager, ulink with context %}
+{% block content %}
+<h1>Board <span class="mono">{{ b }}</span> <span class="badge">{{ dir }}</span>{% if daily %} <span class="badge info">daily</span>{% endif %}</h1>
+<p><a href="/admin/ranks">← all boards</a></p>
+{{ pager(p) }}
+<div class="tablewrap"><table class="t compact">
+  <tr><th class="num">#</th><th>player</th><th>value / likes</th><th>day</th><th>updated</th><th></th></tr>
+  {% for r in rows %}
+  <tr><td class="num"><b>{{ r.pos }}</b></td>
+    <td>{{ ulink(r.user_id, r.name) }}{% if not r.exists %} <span class="badge warn">deleted player</span>{% endif %}</td>
+    <td><form method="post" action="/admin/ranks/entry" class="row">{{ csrf_field() }}
+      <input type="hidden" name="board" value="{{ b }}"><input type="hidden" name="user_id" value="{{ r.user_id }}">
+      <input type="number" name="value" value="{{ r.value }}"><input type="number" name="likes" value="{{ r.likes }}" style="width:70px" title="likes">
+      <button class="small">Save</button></form></td>
+    <td>{{ r.day }}</td><td class="small">{{ r.updated|ts }}</td>
+    <td>{{ postbtn('/admin/ranks/entry/delete', 'Delete', cls='small danger', fields={'board': b, 'user_id': r.user_id}, confirm='Remove this entry?') }}</td></tr>
+  {% else %}<tr><td colspan="6" class="muted">empty</td></tr>{% endfor %}
+</table></div>
+{{ pager(p) }}
+<div class="grid">
+  <div class="panel">
+    <h2>Add / set entry</h2>
+    <form method="post" action="/admin/ranks/entry" class="row">{{ csrf_field() }}<input type="hidden" name="board" value="{{ b }}">
+      <label>player id <input name="user_id" size="10"></label><label>value <input type="number" name="value"></label>
+      <button class="primary">Set</button></form>
+  </div>
+  <div class="panel">
+    <h2>Clear board</h2>
+    <form method="post" action="/admin/ranks/board/delete" class="row" data-confirm="Delete all entries of {{ b }}?">{{ csrf_field() }}
+      <input type="hidden" name="board" value="{{ b }}">
+      <label class="check"><input type="checkbox" name="with_likes" value="1"> also likes + yesterday's positions</label>
+      <button class="danger">Clear</button></form>
+  </div>
+</div>
+{% if last %}
+<div class="panel">
+  <h2>Yesterday's final positions (lastMyRankNo)</h2>
+  <table class="t compact"><tr><th>rank</th><th>player</th><th>day</th></tr>
+  {% for r in last %}<tr><td>{{ r.rank }}</td><td>{{ ulink(r.user_id, r.display_name) }}</td><td>{{ r.day }}</td></tr>{% endfor %}</table>
+</div>
+{% endif %}
+{% endblock %}

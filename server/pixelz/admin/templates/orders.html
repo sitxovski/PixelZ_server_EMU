@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_m.html" import pager, postbtn, csrf_field, ulink with context %}
+{% block content %}
+<h1>Orders (in-game purchases)</h1>
+<div class="panel">
+  <form method="post" action="/admin/orders/charge_mode" class="row">
+    {{ csrf_field() }}
+    <label>charge_mode <select name="mode">
+      <option value="deny" {{ 'selected' if charge_mode == 'deny' }}>deny — orders wait for admin approval</option>
+      <option value="grant" {{ 'selected' if charge_mode == 'grant' }}>grant — every purchase is free / auto-approved</option></select></label>
+    <button>Save</button>
+    {% if counts.get(0) %}{{ postbtn('/admin/orders/approve_all', 'Approve all %d pending'|format(counts.get(0)), cls='primary', confirm='Approve every pending order?') }}{% endif %}
+  </form>
+  {% if free_iap %}<p class="flash warn small">free_iap is ON: the patched client completes purchases locally for free, so
+    orders only show up here when it is off (<a href="/admin/settings#s-free_iap">settings</a>).</p>{% endif %}
+  <p class="small muted">After approval the player presses "re-check order" (or the client's 30 s poll picks it up) and the client grants the GDE ChargeRoot package.</p>
+</div>
+<form class="row" method="get" style="margin-bottom:8px">
+  <label>status <select name="status" data-autosubmit><option value="">all</option>
+    {% for k, v in statuses.items() %}<option value="{{ k }}" {{ 'selected' if k|string == status }}>{{ v }} ({{ counts.get(k, 0) }})</option>{% endfor %}</select></label>
+  <label>player id <input name="user" value="{{ user }}" size="10"></label><button>Filter</button>
+</form>
+{{ pager(p) }}
+<div class="tablewrap"><table class="t compact">
+  <tr><th>order</th><th>player</th><th>root_key</th><th>product</th><th>amount</th><th>gold</th><th>platform</th><th>status</th><th>created</th><th></th></tr>
+  {% for o in rows %}
+  <tr><td class="mono small">{{ o.order_no }}</td><td>{{ ulink(o.user_id, o.display_name) }}</td><td>{{ o.root_key }}</td><td>{{ o.product_id }}</td>
+    <td>{{ o.amount }}</td><td>{{ o.gold }}</td><td>{{ o.platform }}</td><td>{{ statuses.get(o.status, o.status) }}</td><td class="small">{{ o.created|ts }}</td>
+    <td class="actions">
+      {% if o.status in (0, 3) %}{{ postbtn('/admin/orders/status', 'Approve', cls='small primary', fields={'order_no': o.order_no, 'status': 1}) }}{% endif %}
+      {% if o.status in (0, 1) %}{{ postbtn('/admin/orders/status', 'Deny', cls='small danger', fields={'order_no': o.order_no, 'status': 3}) }}{% endif %}
+      {% if o.status in (2, 4) %}{{ postbtn('/admin/orders/status', 'Deliver again', cls='small', fields={'order_no': o.order_no, 'status': 1}, confirm='Make the client grant this purchase again?') }}{% endif %}
+      {{ postbtn('/admin/orders/delete', '×', cls='small danger', fields={'order_no': o.order_no}, confirm='Delete this order record?') }}
+    </td></tr>
+  {% else %}<tr><td colspan="10" class="muted">no orders</td></tr>{% endfor %}
+</table></div>
+{{ pager(p) }}
+{% endblock %}

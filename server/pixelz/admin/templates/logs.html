@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "_m.html" import postbtn with context %}
+{% block content %}
+<h1>Log files</h1>
+<p class="muted small">{{ logdir }} — one JSONL file per journal category (the DB journal can be pruned independently).</p>
+<div class="tablewrap"><table class="t" style="max-width:900px">
+  <tr><th>file</th><th class="num">size</th><th>modified</th><th></th></tr>
+  {% for f in files %}
+  <tr><td><a href="/admin/logs/{{ f.name }}">{{ f.name }}</a></td><td class="num">{{ '{:,}'.format(f.size) }}</td><td class="small">{{ f.mtime|ts }}</td>
+    <td class="actions"><a class="btn small" href="/admin/logs/{{ f.name }}/download">⬇</a>
+      {{ postbtn('/admin/logs/%s/truncate'|format(f.name), 'Truncate', cls='small danger', confirm='Empty this log file?') }}</td></tr>
+  {% else %}<tr><td colspan="4" class="muted">no log files</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

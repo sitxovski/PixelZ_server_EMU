@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "_m.html" import csrf_field, postbtn with context %}
+{% block content %}
+<h1>Leaderboards</h1>
+<div class="panel">
+  <h2>Boards</h2>
+  <div class="tablewrap"><table class="t compact">
+    <tr><th>board</th><th class="num">entries</th><th>direction</th><th>daily</th><th class="num">best</th><th class="num">worst</th><th>last update</th><th></th></tr>
+    {% for b in boards %}
+    <tr><td><a href="/admin/ranks/board?b={{ b.board|urlencode }}">{{ b.board }}</a></td><td class="num">{{ b.n }}</td>
+      <td>{{ b.dir }}{{ ' (lower is better)' if b.dir == 'asc' }}</td><td>{{ 'yes' if b.daily }}</td>
+      <td class="num">{{ b.mn if b.dir == 'asc' else b.mx }}</td><td class="num">{{ b.mx if b.dir == 'asc' else b.mn }}</td>
+      <td class="small">{{ b.upd|ts }}</td>
+      <td>{{ postbtn('/admin/ranks/board/delete', 'Clear', cls='small danger', fields={'board': b.board}, confirm='Delete all entries of this board?') }}</td></tr>
+    {% else %}<tr><td colspan="8" class="muted">no leaderboard entries yet</td></tr>{% endfor %}
+  </table></div>
+  <p class="small muted">Known board names: {{ known|join(', ') }}. user.getRank returns at most {{ length_max }} rows (setting rank_length_max).</p>
+</div>
+<div class="grid">
+  <div class="panel">
+    <h2>Sort direction by prefix</h2>
+    <p class="small muted">Longest matching prefix wins; boards without a match sort desc (higher is better).</p>
+    <table class="t compact">
+      <tr><th>prefix</th><th>direction</th><th></th></tr>
+      {% for k, v in dirs.items() %}<tr><td class="mono">{{ k }}</td><td>{{ v }}</td>
+        <td class="actions">{{ postbtn('/admin/ranks/direction', 'flip', cls='small', fields={'prefix': k, 'dir': 'desc' if v == 'asc' else 'asc'}) }}
+          {{ postbtn('/admin/ranks/direction', '×', cls='small danger', fields={'prefix': k, 'dir': 'remove'}) }}</td></tr>{% endfor %}
+    </table>
+    <form method="post" action="/admin/ranks/direction" class="row" style="margin-top:8px">{{ csrf_field() }}
+      <label>prefix <input name="prefix"></label>
+      <label>direction <select name="dir"><option value="asc">asc (lower is better)</option><option value="desc">desc</option></select></label>
+      <button class="primary">Set</button></form>
+  </div>
+  <div class="panel">
+    <h2>Daily boards (reset 00:00 UTC)</h2>
+    <table class="t compact">
+      {% for b in daily %}<tr><td class="mono">{{ b }}</td><td>{{ postbtn('/admin/ranks/daily', 'remove', cls='small danger', fields={'board': b, 'on': ''}) }}</td></tr>
+      {% else %}<tr><td class="muted">none</td></tr>{% endfor %}
+    </table>
+    <form method="post" action="/admin/ranks/daily" class="row" style="margin-top:8px">{{ csrf_field() }}
+      <input type="hidden" name="on" value="1"><label>board <input name="board"></label><button class="primary">Add</button></form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,3547 @@
+{
+ "game.getVersion": {
+  "samples": 5,
+  "sources": [
+   "net_session_1.flows.jsonl",
+   "net_session_2.flows.jsonl",
+   "net_session_3.flows.jsonl",
+   "net_session_4.flows.jsonl",
+   "live_probe"
+  ],
+  "request": {
+   "version": {
+    "types": {
+     "str(float)": 5
+    },
+    "examples": [
+     "1.907"
+    ],
+    "empty_seen": false,
+    "min": 1.907,
+    "max": 1.907
+   },
+   "platform": {
+    "types": {
+     "str(int)": 5
+    },
+    "examples": [
+     "2"
+    ],
+    "empty_seen": false,
+    "min": 2.0,
+    "max": 2.0
+   },
+   "server": {
+    "types": {
+     "str(int)": 5
+    },
+    "examples": [
+     "0"
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   }
+  },
+  "response": {
+   "code": {
+    "types": {
+     "int": 5
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 5
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.update": {
+    "types": {
+     "int": 5
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data.id": {
+    "types": {
+     "int": 5
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data.url": {
+    "types": {
+     "str": 5
+    },
+    "examples": [
+     ""
+    ],
+    "empty_seen": true
+   },
+   "data.time": {
+    "types": {
+     "int": 5
+    },
+    "examples": [
+     1796557744,
+     1796558382,
+     1796560190,
+     1796561124,
+     1796561168
+    ],
+    "empty_seen": false,
+    "min": 1796557744.0,
+    "max": 1796561168.0
+   }
+  }
+ },
+ "game.getNewsPublic": {
+  "samples": 6,
+  "sources": [
+   "net_session_1.flows.jsonl",
+   "net_session_2.flows.jsonl",
+   "net_session_3.flows.jsonl",
+   "net_session_4.flows.jsonl",
+   "live_probe"
+  ],
+  "request": {
+   "lang": {
+    "types": {
+     "str": 6
+    },
+    "examples": [
+     "ru",
+     "en"
+    ],
+    "empty_seen": false
+   }
+  },
+  "response": {
+   "code": {
+    "types": {
+     "int": 6
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 6
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.news": {
+    "types": {
+     "array": 6
+    },
+    "examples": [],
+    "empty_seen": true
+   },
+   "data.time": {
+    "types": {
+     "int": 6
+    },
+    "examples": [
+     1796557745,
+     1796558384,
+     1796560192,
+     1796561125,
+     1796561172
+    ],
+    "empty_seen": false,
+    "min": 1796557745.0,
+    "max": 1796561176.0
+   }
+  }
+ },
+ "account.login": {
+  "samples": 4,
+  "sources": [
+   "net_session_1.flows.jsonl",
+   "net_session_2.flows.jsonl",
+   "net_session_3.flows.jsonl",
+   "net_session_4.flows.jsonl"
+  ],
+  "request": {
+   "channel": {
+    "types": {
+     "str": 4
+    },
+    "examples": [
+     "leiting"
+    ],
+    "empty_seen": false
+   },
+   "lang": {
+    "types": {
+     "str": 4
+    },
+    "examples": [
+     "ru"
+    ],
+    "empty_seen": false
+   },
+   "sdkId": {
+    "types": {
+     "str": 4
+    },
+    "examples": [
+     "leiting_wez2jf75"
+    ],
+    "empty_seen": false
+   },
+   "platform": {
+    "types": {
+     "str": 4
+    },
+    "examples": [
+     "android"
+    ],
+    "empty_seen": false
+   },
+   "sdkToken": {
+    "types": {
+     "str": 4
+    },
+    "examples": [
+     "650e0ccf63ab317d39d9f5ff865a3287"
+    ],
+    "empty_seen": false
+   },
+   "channelNo": {
+    "types": {
+     "str(int)": 4
+    },
+    "examples": [
+     "310001"
+    ],
+    "empty_seen": false,
+    "min": 310001.0,
+    "max": 310001.0
+   }
+  },
+  "response": {
+   "code": {
+    "types": {
+     "int": 4
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 4
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.isOpenRank": {
+    "types": {
+     "bool": 4
+    },
+    "examples": [
+     true
+    ],
+    "empty_seen": false
+   },
+   "data.versionState": {
+    "types": {
+     "str": 4
+    },
+    "examples": [
+     "open"
+    ],
+    "empty_seen": false
+   },
+   "data.user": {
+    "types": {
+     "object": 4
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.user.id": {
+    "types": {
+     "int": 4
+    },
+    "examples": [
+     7074451
+    ],
+    "empty_seen": false,
+    "min": 7074451.0,
+    "max": 7074451.0
+   },
+   "data.event": {
+    "types": {
+     "object": 4
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.event.curWeek": {
+    "types": {
+     "int": 4
+    },
+    "examples": [
+     2
+    ],
+    "empty_seen": false,
+    "min": 2.0,
+    "max": 2.0
+   },
+   "data.event.seasonNo": {
+    "types": {
+     "str(int)": 4
+    },
+    "examples": [
+     "56"
+    ],
+    "empty_seen": false,
+    "min": 56.0,
+    "max": 56.0
+   },
+   "data.event.seasonST": {
+    "types": {
+     "int": 4
+    },
+    "examples": [
+     1795564800
+    ],
+    "empty_seen": false,
+    "min": 1795564800.0,
+    "max": 1795564800.0
+   },
+   "data.event.seasonET": {
+    "types": {
+     "int": 4
+    },
+    "examples": [
+     1799884800
+    ],
+    "empty_seen": false,
+    "min": 1799884800.0,
+    "max": 1799884800.0
+   },
+   "data.event.seasonET_T": {
+    "types": {
+     "int": 4
+    },
+    "examples": [
+     1799798400
+    ],
+    "empty_seen": false,
+    "min": 1799798400.0,
+    "max": 1799798400.0
+   },
+   "data.nextEvent": {
+    "types": {
+     "object": 4
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.nextEvent.curWeek": {
+    "types": {
+     "int": 4
+    },
+    "examples": [
+     -1
+    ],
+    "empty_seen": false,
+    "min": -1.0,
+    "max": -1.0
+   },
+   "data.nextEvent.seasonNo": {
+    "types": {
+     "str(int)": 4
+    },
+    "examples": [
+     "57"
+    ],
+    "empty_seen": false,
+    "min": 57.0,
+    "max": 57.0
+   },
+   "data.nextEvent.seasonST": {
+    "types": {
+     "int": 4
+    },
+    "examples": [
+     1799884800
+    ],
+    "empty_seen": false,
+    "min": 1799884800.0,
+    "max": 1799884800.0
+   },
+   "data.nextEvent.seasonET": {
+    "types": {
+     "int": 4
+    },
+    "examples": [
+     1804204800
+    ],
+    "empty_seen": false,
+    "min": 1804204800.0,
+    "max": 1804204800.0
+   },
+   "data.nextEvent.seasonET_T": {
+    "types": {
+     "int": 4
+    },
+    "examples": [
+     1804118400
+    ],
+    "empty_seen": false,
+    "min": 1804118400.0,
+    "max": 1804118400.0
+   },
+   "data.zone": {
+    "types": {
+     "int": 4
+    },
+    "examples": [
+     659
+    ],
+    "empty_seen": false,
+    "min": 659.0,
+    "max": 659.0
+   },
+   "data.access_token": {
+    "types": {
+     "str": 4
+    },
+    "examples": [
+     "d83024e25085201763351e6bdda837989fc72b47",
+     "adcfe046962917b01cd8f3df6962dc3a1f9a01e8",
+     "2150647a368e17a94f7c111b2cff30fb40f42479",
+     "039845a9dd36155300a952ede0371f639325ed7b"
+    ],
+    "empty_seen": false
+   },
+   "data.download_last_count": {
+    "types": {
+     "int": 2,
+     "str(int)": 2
+    },
+    "examples": [
+     2,
+     "1"
+    ],
+    "empty_seen": false,
+    "min": 1.0,
+    "max": 2.0
+   },
+   "data.open_level": {
+    "types": {
+     "int": 4
+    },
+    "examples": [
+     200
+    ],
+    "empty_seen": false,
+    "min": 200.0,
+    "max": 200.0
+   },
+   "data.android_ad_code": {
+    "types": {
+     "array": 4
+    },
+    "examples": [],
+    "empty_seen": true
+   },
+   "data.ios_ad_code": {
+    "types": {
+     "array": 4
+    },
+    "examples": [],
+    "empty_seen": true
+   },
+   "data.open_ad": {
+    "types": {
+     "str": 4
+    },
+    "examples": [
+     "open"
+    ],
+    "empty_seen": false
+   },
+   "data.test_ad": {
+    "types": {
+     "str(bool)": 4
+    },
+    "examples": [
+     "false"
+    ],
+    "empty_seen": false
+   },
+   "data.auto_save_sec": {
+    "types": {
+     "int": 4
+    },
+    "examples": [
+     180
+    ],
+    "empty_seen": false,
+    "min": 180.0,
+    "max": 180.0
+   },
+   "data.open_b_level": {
+    "types": {
+     "int": 4
+    },
+    "examples": [
+     40
+    ],
+    "empty_seen": false,
+    "min": 40.0,
+    "max": 40.0
+   },
+   "data.time": {
+    "types": {
+     "int": 4
+    },
+    "examples": [
+     1796557746,
+     1796558384,
+     1796560192,
+     1796561125
+    ],
+    "empty_seen": false,
+    "min": 1796557746.0,
+    "max": 1796561125.0
+   },
+   "data.server_command": {
+    "types": {
+     "str": 4
+    },
+    "examples": [
+     ""
+    ],
+    "empty_seen": true
+   },
+   "data.open_mine_status": {
+    "types": {
+     "bool": 4
+    },
+    "examples": [
+     true
+    ],
+    "empty_seen": false
+   },
+   "data.open_mecha_status": {
+    "types": {
+     "bool": 4
+    },
+    "examples": [
+     true
+    ],
+    "empty_seen": false
+   },
+   "data.open_christmas_status": {
+    "types": {
+     "bool": 4
+    },
+    "examples": [
+     true
+    ],
+    "empty_seen": false
+   },
+   "data.material_warehouse_start_time": {
+    "types": {
+     "int": 4
+    },
+    "examples": [
+     1594944000
+    ],
+    "empty_seen": false,
+    "min": 1594944000.0,
+    "max": 1594944000.0
+   },
+   "data.material_warehouse_end_time": {
+    "types": {
+     "int": 4
+    },
+    "examples": [
+     1595808000
+    ],
+    "empty_seen": false,
+    "min": 1595808000.0,
+    "max": 1595808000.0
+   },
+   "data.material_warehouse_id": {
+    "types": {
+     "int": 4
+    },
+    "examples": [
+     20200717
+    ],
+    "empty_seen": false,
+    "min": 20200717.0,
+    "max": 20200717.0
+   },
+   "data.operate": {
+    "types": {
+     "bool": 4
+    },
+    "examples": [
+     true
+    ],
+    "empty_seen": false
+   }
+  }
+ },
+ "user.mark": {
+  "samples": 19,
+  "sources": [
+   "net_session_1.flows.jsonl",
+   "net_session_2.flows.jsonl"
+  ],
+  "request": {
+   "key": {
+    "types": {
+     "str": 19
+    },
+    "examples": [
+     "tut#1",
+     "tut#2",
+     "tut#3",
+     "tut#4",
+     "tut#5"
+    ],
+    "empty_seen": false
+   },
+   "value": {
+    "types": {
+     "str(int)": 19
+    },
+    "examples": [
+     "1"
+    ],
+    "empty_seen": false,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "token": {
+    "types": {
+     "str": 19
+    },
+    "examples": [
+     "<token>"
+    ],
+    "empty_seen": false
+   }
+  },
+  "response": {
+   "code": {
+    "types": {
+     "int": 19
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 19
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.ok": {
+    "types": {
+     "bool": 19
+    },
+    "examples": [
+     true
+    ],
+    "empty_seen": false
+   },
+   "data.time": {
+    "types": {
+     "int": 19
+    },
+    "examples": [
+     1796557750,
+     1796557783,
+     1796557873,
+     1796557881,
+     1796557885
+    ],
+    "empty_seen": false,
+    "min": 1796557750.0,
+    "max": 1796559274.0
+   }
+  }
+ },
+ "game.getServerTime": {
+  "samples": 7,
+  "sources": [
+   "net_session_1.flows.jsonl",
+   "net_session_2.flows.jsonl",
+   "live_probe"
+  ],
+  "request": {
+   "token": {
+    "types": {
+     "str": 6
+    },
+    "examples": [
+     "<token>"
+    ],
+    "empty_seen": false
+   }
+  },
+  "response": {
+   "code": {
+    "types": {
+     "int": 7
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 7
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.time": {
+    "types": {
+     "int": 7
+    },
+    "examples": [
+     1796557951,
+     1796557961,
+     1796558214,
+     1796558391,
+     1796559167
+    ],
+    "empty_seen": false,
+    "min": 1796557951.0,
+    "max": 1796561164.0
+   }
+  }
+ },
+ "user.useVerifyCode": {
+  "samples": 2,
+  "sources": [
+   "net_session_1.flows.jsonl",
+   "net_session_2.flows.jsonl"
+  ],
+  "request": {
+   "keys": {
+    "types": {
+     "str": 2
+    },
+    "examples": [
+     "code"
+    ],
+    "empty_seen": false
+   },
+   "code": {
+    "types": {
+     "str": 2
+    },
+    "examples": [
+     "rdded",
+     "djdidj"
+    ],
+    "empty_seen": false
+   },
+   "token": {
+    "types": {
+     "str": 2
+    },
+    "examples": [
+     "<token>"
+    ],
+    "empty_seen": false
+   }
+  },
+  "response": {
+   "code": {
+    "types": {
+     "int": 2
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 2
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.ok": {
+    "types": {
+     "bool": 2
+    },
+    "examples": [
+     false
+    ],
+    "empty_seen": false
+   },
+   "data.msg": {
+    "types": {
+     "str": 2
+    },
+    "examples": [
+     "invalid"
+    ],
+    "empty_seen": false
+   },
+   "data.time": {
+    "types": {
+     "int": 2
+    },
+    "examples": [
+     1796557987,
+     1796558399
+    ],
+    "empty_seen": false,
+    "min": 1796557987.0,
+    "max": 1796558399.0
+   }
+  }
+ },
+ "user.savePlayerData": {
+  "samples": 23,
+  "sources": [
+   "net_session_1.flows.jsonl",
+   "net_session_2.flows.jsonl"
+  ],
+  "request": {
+   "keys": {
+    "types": {
+     "str": 23
+    },
+    "examples": [
+     "level",
+     "base_info|equip_list|weapon_list|item_about_list_1|item_about_list_2|item_about_list_3|item_about_list|prop_info|pet_...",
+     "BaseCityLevel",
+     "download_last_count"
+    ],
+    "empty_seen": false
+   },
+   "level": {
+    "types": {
+     "str(int)": 4
+    },
+    "examples": [
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "empty_seen": false,
+    "min": 2.0,
+    "max": 5.0
+   },
+   "token": {
+    "types": {
+     "str": 23
+    },
+    "examples": [
+     "<token>"
+    ],
+    "empty_seen": false
+   },
+   "base_info": {
+    "types": {
+     "str": 17
+    },
+    "examples": [
+     "NULL|1|4|70|1,1|0|4|1|0",
+     "NULL|1|4|80|1,1|0|4|1|0",
+     "NULL|1|4|90|1,1|0|4|1|0",
+     "NULL|1|4|100|1,1|0|4|1|0",
+     "NULL|1|5|100|1,1|0|4|1|0"
+    ],
+    "empty_seen": false
+   },
+   "pet_info": {
+    "types": {
+     "str": 17
+    },
+    "examples": [
+     "null"
+    ],
+    "empty_seen": false
+   },
+   "player_skin": {
+    "types": {
+     "str(int)": 17
+    },
+    "examples": [
+     "0"
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "eq_break_info": {
+    "types": {
+     "str": 17
+    },
+    "examples": [
+     "0|0|0|0#0|0|0|0#0|0|0|0#0|0|0|0#0|0|0|0#0|0|0|0"
+    ],
+    "empty_seen": false
+   },
+   "pet_info_2": {
+    "types": {
+     "str": 17
+    },
+    "examples": [
+     "null"
+    ],
+    "empty_seen": false
+   },
+   "follower_info": {
+    "types": {
+     "str": 17
+    },
+    "examples": [
+     "null"
+    ],
+    "empty_seen": false
+   },
+   "bodyTool_info": {
+    "types": {
+     "str": 17
+    },
+    "examples": [
+     "null"
+    ],
+    "empty_seen": false
+   },
+   "kit_info": {
+    "types": {
+     "str": 17
+    },
+    "examples": [
+     "null"
+    ],
+    "empty_seen": false
+   },
+   "skin_info": {
+    "types": {
+     "str": 17
+    },
+    "examples": [
+     "0,0,0,0,0,0,0,0,0,0,0,0"
+    ],
+    "empty_seen": false
+   },
+   "s_s_info": {
+    "types": {
+     "str": 17
+    },
+    "examples": [
+     ""
+    ],
+    "empty_seen": true
+   },
+   "equip_list": {
+    "types": {
+     "str": 17
+    },
+    "examples": [
+     "clothes_1_1*20261206^316|shose_2_2*20261206^359|pants_3_1*20261206^360|null|null|null|null",
+     "clothes_1_2*20261206^361|shose_2_2*20261206^359|pants_3_1*20261206^360|null|null|null|null",
+     "clothes_1_2*20261206^361|shose_2_2*20261206^359|pants_3_1*20261206^360|null|armor_5_2*20261206^363|null|null",
+     "clothes_1_2*20261206^361|shose_2_2*20261206^359|pants_3_1*20261206^360|hat_5_2*20261206^371|armor_5_2*20261206^363|nu..."
+    ],
+    "empty_seen": false
+   },
+   "ji_jia_list": {
+    "types": {
+     "str": 17
+    },
+    "examples": [
+     "null|null|null|null|null|null|null|null"
+    ],
+    "empty_seen": false
+   },
+   "weapon_list": {
+    "types": {
+     "str": 17
+    },
+    "examples": [
+     "near1_1_1*20261206^308|usp1_1_4*20261206^311|null|usp1_1_4*20261206^311",
+     "near1_1_1*20261206^308|usp1_1_4*20261206^311|ak1_1_2*20261206^362|ak1_1_2*20261206^362"
+    ],
+    "empty_seen": false
+   },
+   "wing_info": {
+    "types": {
+     "str": 17
+    },
+    "examples": [
+     "null"
+    ],
+    "empty_seen": false
+   },
+   "item_about_list_1": {
+    "types": {
+     "str": 17
+    },
+    "examples": [
+     "near1_1_1*1*20261206^308*0*0*0*0*0*0*0*0*0*0*0*0*0#0#0#0*0|usp1_1_4*1*20261206^311*0*0*0*epic_52_2*0*0*0*0*0*0*0*0*0#..."
+    ],
+    "empty_seen": false
+   },
+   "item_about_list_2": {
+    "types": {
+     "str": 17
+    },
+    "examples": [
+     "clothes_1_1*1*20261206^316*0*0*0*0*0*0*0*0*0*0*0*0*0#0#0#0*0|shose_2_2*1*20261206^359*0*0*0*0*0*0*0*0*0*0*0*0*0#0#0#0...",
+     "clothes_1_2*1*20261206^361*0*0*0*0*0*0*0*0*0*0*0*0*0#0#0#0*0|shose_2_2*1*20261206^359*0*0*0*0*0*0*0*0*0*0*0*0*0#0#0#0..."
+    ],
+    "empty_seen": false
+   },
+   "item_about_list_3": {
+    "types": {
+     "str": 17
+    },
+    "examples": [
+     "end"
+    ],
+    "empty_seen": false
+   },
+   "prop_info": {
+    "types": {
+     "str": 17
+    },
+    "examples": [
+     "4|81|7|489|0.002|0.0012|0.01|0.2024",
+     "4|91|8|521|0.002|0.002|0.01|0.2",
+     "4|172|8|815|0.002|0.002|0.01|0.2",
+     "4|198|8|815|0.002|0.002|0.01|0.2",
+     "5|172|8|815|0.002|0.002|0.01|0.2"
+    ],
+    "empty_seen": false
+   },
+   "BaseCityLevel": {
+    "types": {
+     "str(int)": 1
+    },
+    "examples": [
+     "1"
+    ],
+    "empty_seen": false,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "download_last_count": {
+    "types": {
+     "str(int)": 1
+    },
+    "examples": [
+     "1"
+    ],
+    "empty_seen": false,
+    "min": 1.0,
+    "max": 1.0
+   }
+  },
+  "response": {
+   "code": {
+    "types": {
+     "int": 23
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 23
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.ok": {
+    "types": {
+     "bool": 23
+    },
+    "examples": [
+     true
+    ],
+    "empty_seen": false
+   },
+   "data.time": {
+    "types": {
+     "int": 23
+    },
+    "examples": [
+     1796558090,
+     1796558486,
+     1796558863,
+     1796558918,
+     1796558973
+    ],
+    "empty_seen": false,
+    "min": 1796558090.0,
+    "max": 1796559730.0
+   }
+  }
+ },
+ "user.savePlayerBigData": {
+  "samples": 5,
+  "sources": [
+   "net_session_1.flows.jsonl",
+   "net_session_2.flows.jsonl"
+  ],
+  "request": {
+   "keys": {
+    "types": {
+     "str": 5
+    },
+    "examples": [
+     "playerAllDataByHand|level",
+     "playerAllData|level"
+    ],
+    "empty_seen": false
+   },
+   "playerAllDataByHand": {
+    "types": {
+     "str": 2
+    },
+    "examples": [
+     "7074451@Time_For_Reg###06.12.2026 10:56:12@@@7074451@Player_Name_CreateTime###NULL|0|0|0|0|0|0|0@@@7074451@Player_dif..."
+    ],
+    "empty_seen": false
+   },
+   "level": {
+    "types": {
+     "str(int)": 5
+    },
+    "examples": [
+     "2",
+     "5"
+    ],
+    "empty_seen": false,
+    "min": 2.0,
+    "max": 5.0
+   },
+   "token": {
+    "types": {
+     "str": 5
+    },
+    "examples": [
+     "<token>"
+    ],
+    "empty_seen": false
+   },
+   "playerAllData": {
+    "types": {
+     "str": 3
+    },
+    "examples": [
+     "7074451@Time_For_Reg###06.12.2026 10:56:12@@@7074451@Player_Name_CreateTime###NULL|0|0|0|0|0|0|0@@@7074451@Player_dif..."
+    ],
+    "empty_seen": false
+   }
+  },
+  "response": {
+   "code": {
+    "types": {
+     "int": 5
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 5
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.ok": {
+    "types": {
+     "bool": 5
+    },
+    "examples": [
+     true
+    ],
+    "empty_seen": false
+   },
+   "data.time": {
+    "types": {
+     "int": 5
+    },
+    "examples": [
+     1796558273,
+     1796559346,
+     1796559527,
+     1796559707,
+     1796559723
+    ],
+    "empty_seen": false,
+    "min": 1796558273.0,
+    "max": 1796559723.0
+   }
+  }
+ },
+ "user.updateRank": {
+  "samples": 1,
+  "sources": [
+   "net_session_2.flows.jsonl"
+  ],
+  "request": {
+   "rankName": {
+    "types": {
+     "str": 1
+    },
+    "examples": [
+     "base_city_level"
+    ],
+    "empty_seen": false
+   },
+   "rankValue": {
+    "types": {
+     "str(int)": 1
+    },
+    "examples": [
+     "1"
+    ],
+    "empty_seen": false,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "token": {
+    "types": {
+     "str": 1
+    },
+    "examples": [
+     "<token>"
+    ],
+    "empty_seen": false
+   }
+  },
+  "response": {
+   "code": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 1
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.ok": {
+    "types": {
+     "bool": 1
+    },
+    "examples": [
+     true
+    ],
+    "empty_seen": false
+   },
+   "data.time": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     1796559241
+    ],
+    "empty_seen": false,
+    "min": 1796559241.0,
+    "max": 1796559241.0
+   }
+  }
+ },
+ "user.getRank": {
+  "samples": 11,
+  "sources": [
+   "net_session_2.flows.jsonl",
+   "live_probe"
+  ],
+  "request": {
+   "rankName": {
+    "types": {
+     "str": 11
+    },
+    "examples": [
+     "instance_time_1_1",
+     "base_city_level",
+     "instance_time_400",
+     "ji_xian_time",
+     "speed_battle_floor"
+    ],
+    "empty_seen": false
+   },
+   "length": {
+    "types": {
+     "str(int)": 11
+    },
+    "examples": [
+     "20"
+    ],
+    "empty_seen": false,
+    "min": 20.0,
+    "max": 20.0
+   },
+   "token": {
+    "types": {
+     "str": 1
+    },
+    "examples": [
+     "<token>"
+    ],
+    "empty_seen": false
+   }
+  },
+  "response": {
+   "code": {
+    "types": {
+     "int": 11
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 11
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.myRankNo": {
+    "types": {
+     "bool": 10,
+     "int": 1
+    },
+    "examples": [
+     false,
+     595
+    ],
+    "empty_seen": false,
+    "min": 595.0,
+    "max": 595.0
+   },
+   "data.rank": {
+    "types": {
+     "array": 11
+    },
+    "examples": [],
+    "empty_seen": true
+   },
+   "data.rank[]": {
+    "types": {
+     "object": 98
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.rank[].rankValue": {
+    "types": {
+     "int": 98
+    },
+    "examples": [
+     545,
+     562,
+     575,
+     587,
+     595
+    ],
+    "empty_seen": false,
+    "min": 4.0,
+    "max": 943.0
+   },
+   "data.rank[].userid": {
+    "types": {
+     "str(int)": 98
+    },
+    "examples": [
+     "7072365",
+     "7072807",
+     "7072511",
+     "7073669",
+     "7072907"
+    ],
+    "empty_seen": false,
+    "min": 7072219.0,
+    "max": 7074211.0
+   },
+   "data.rank[].displayName": {
+    "types": {
+     "str": 97,
+     "str(int)": 1
+    },
+    "examples": [
+     "Alfinarko",
+     "spyowo",
+     "ee04",
+     "Zyro小谦",
+     "botak之力"
+    ],
+    "empty_seen": true,
+    "min": 83747388384839.0,
+    "max": 83747388384839.0
+   },
+   "data.rank[].like": {
+    "types": {
+     "str(int)": 98
+    },
+    "examples": [
+     "0",
+     "83",
+     "51",
+     "53",
+     "6"
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 83.0
+   },
+   "data.rank[].nameFlag": {
+    "types": {
+     "str": 98
+    },
+    "examples": [
+     "",
+     "0,7,10,13"
+    ],
+    "empty_seen": true
+   },
+   "data.time": {
+    "types": {
+     "int": 11
+    },
+    "examples": [
+     1796559254,
+     1796561290,
+     1796561294,
+     1796561298,
+     1796561302
+    ],
+    "empty_seen": false,
+    "min": 1796559254.0,
+    "max": 1796561326.0
+   },
+   "data.visitors": {
+    "types": {
+     "array": 3
+    },
+    "examples": [],
+    "empty_seen": true
+   },
+   "data.lastMyRankNo": {
+    "types": {
+     "bool": 4
+    },
+    "examples": [
+     false
+    ],
+    "empty_seen": false
+   },
+   "data.invitees": {
+    "types": {
+     "array": 1
+    },
+    "examples": [],
+    "empty_seen": true
+   }
+  }
+ },
+ "game.getOtherPlayerData": {
+  "samples": 3,
+  "sources": [
+   "net_session_2.flows.jsonl",
+   "live_probe"
+  ],
+  "request": {
+   "keys": {
+    "types": {
+     "str": 3
+    },
+    "examples": [
+     "userid|base_info|equip_list|weapon_list|item_about_list_1|item_about_list_2|item_about_list_3|item_about_list|prop_in...",
+     "pet_info|displayName|skin_info|s_s_info"
+    ],
+    "empty_seen": false
+   },
+   "userid": {
+    "types": {
+     "str(int)": 3
+    },
+    "examples": [
+     "7072365",
+     "7074451"
+    ],
+    "empty_seen": false,
+    "min": 7072365.0,
+    "max": 7074451.0
+   },
+   "token": {
+    "types": {
+     "str": 1
+    },
+    "examples": [
+     "<token>"
+    ],
+    "empty_seen": false
+   }
+  },
+  "response": {
+   "code": {
+    "types": {
+     "int": 3
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 3
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.base_info": {
+    "types": {
+     "str": 2
+    },
+    "examples": [
+     "Alfinarko|10|43|1450|3,1|48|12|22|19",
+     "NULL|1|5|170|1,2|0|4|1|0"
+    ],
+    "empty_seen": false
+   },
+   "data.equip_list": {
+    "types": {
+     "str": 2
+    },
+    "examples": [
+     "clothes_35_6*20261201^465|shose_42_6*20261205^505|pants_43_6*20261205^601|hat_38_6*20261204^672|armor_37_6*20261204^9...",
+     "clothes_1_2*20261206^361|shose_2_2*20261206^359|pants_3_1*20261206^360|hat_5_2*20261206^371|armor_5_2*20261206^363|nu..."
+    ],
+    "empty_seen": false
+   },
+   "data.weapon_list": {
+    "types": {
+     "str": 2
+    },
+    "examples": [
+     "near1_40_5*20261205^204|usp3_40_5*20261205^356|ak4_40_5*20261205^201|near1_40_5*20261205^204",
+     "near1_1_1*20261206^308|usp1_1_4*20261206^311|ak1_1_2*20261206^362|near1_1_1*20261206^308"
+    ],
+    "empty_seen": false
+   },
+   "data.item_about_list_1": {
+    "types": {
+     "str": 2
+    },
+    "examples": [
+     "pet5_0_5*1*20261204^330*0*0*0*epic_34_5*epic_21_7*0*0*0*p_s_1#0#0*1*0|bodyTool3_0_5*1*20261204^126*10*0*1900*epic_32_...",
+     "near1_1_1*1*20261206^308*0*0*0*0*0*0*0*0*0*0*0*0*0#0#0#0*0|usp1_1_4*1*20261206^311*0*0*0*epic_52_2*0*0*0*0*0*0*0*0*0#..."
+    ],
+    "empty_seen": false
+   },
+   "data.item_about_list_2": {
+    "types": {
+     "str": 2
+    },
+    "examples": [
+     "clothes_35_6*1*20261201^465*0*20261204^235*0*epic_52_6*epic_29_5*epic_16_5*0*0*0*0*0*0*0#0#0#0*2#2#1#3#3|stone14_0_4*...",
+     "clothes_1_2*1*20261206^361*0*0*0*0*0*0*0*0*0*0*0*0*0#0#0#0*0|shose_2_2*1*20261206^359*0*0*0*0*0*0*0*0*0*0*0*0*0#0#0#0..."
+    ],
+    "empty_seen": false
+   },
+   "data.item_about_list_3": {
+    "types": {
+     "str": 2
+    },
+    "examples": [
+     "end"
+    ],
+    "empty_seen": false
+   },
+   "data.prop_info": {
+    "types": {
+     "str": 2
+    },
+    "examples": [
+     "43|4612|749|20178|0.1182|0.1785|0.125|0.6686",
+     "5|190|44|843|0.002|0.001|0.01|0.21"
+    ],
+    "empty_seen": false
+   },
+   "data.pet_info": {
+    "types": {
+     "str": 3
+    },
+    "examples": [
+     "pet5_0_5*20261204^330",
+     "null"
+    ],
+    "empty_seen": false
+   },
+   "data.pet_info_2": {
+    "types": {
+     "str": 2
+    },
+    "examples": [
+     "null"
+    ],
+    "empty_seen": false
+   },
+   "data.follower_info": {
+    "types": {
+     "str": 2
+    },
+    "examples": [
+     "Farmer*43",
+     "null"
+    ],
+    "empty_seen": false
+   },
+   "data.bodyTool_info": {
+    "types": {
+     "str": 2
+    },
+    "examples": [
+     "bodyTool3_0_5*20261204^126|bodyTool4_0_5*20261202^720",
+     "null"
+    ],
+    "empty_seen": false
+   },
+   "data.player_skin": {
+    "types": {
+     "str(int)": 2
+    },
+    "examples": [
+     "0"
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data.kit_info": {
+    "types": {
+     "str": 2
+    },
+    "examples": [
+     "null"
+    ],
+    "empty_seen": false
+   },
+   "data.ji_jia_list": {
+    "types": {
+     "str": 2
+    },
+    "examples": [
+     "null|null|null|null|null|null|null|null"
+    ],
+    "empty_seen": false
+   },
+   "data.wing_info": {
+    "types": {
+     "str": 2
+    },
+    "examples": [
+     "null"
+    ],
+    "empty_seen": false
+   },
+   "data.eq_break_info": {
+    "types": {
+     "str": 2
+    },
+    "examples": [
+     "0|0|0|0#0|0|0|0#0|0|0|0#0|0|0|0#0|0|0|0#0|0|0|0"
+    ],
+    "empty_seen": false
+   },
+   "data.userid": {
+    "types": {
+     "str(int)": 3
+    },
+    "examples": [
+     "7072365",
+     "7074451"
+    ],
+    "empty_seen": false,
+    "min": 7072365.0,
+    "max": 7074451.0
+   },
+   "data.time": {
+    "types": {
+     "int": 3
+    },
+    "examples": [
+     1796559258,
+     1796561239,
+     1796561243
+    ],
+    "empty_seen": false,
+    "min": 1796559258.0,
+    "max": 1796561243.0
+   },
+   "data.displayName": {
+    "types": {
+     "str": 1
+    },
+    "examples": [
+     ""
+    ],
+    "empty_seen": true
+   },
+   "data.skin_info": {
+    "types": {
+     "str": 1
+    },
+    "examples": [
+     "0,0,0,0,0,0,0,0,0,0,0,0"
+    ],
+    "empty_seen": false
+   },
+   "data.s_s_info": {
+    "types": {
+     "str": 1
+    },
+    "examples": [
+     ""
+    ],
+    "empty_seen": true
+   }
+  }
+ },
+ "user.getPlayerBigDataList": {
+  "samples": 2,
+  "sources": [
+   "net_session_2.flows.jsonl",
+   "live_probe"
+  ],
+  "request": {
+   "token": {
+    "types": {
+     "str": 1
+    },
+    "examples": [
+     "<token>"
+    ],
+    "empty_seen": false
+   }
+  },
+  "response": {
+   "code": {
+    "types": {
+     "int": 2
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 2
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.list": {
+    "types": {
+     "array": 2
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.list[]": {
+    "types": {
+     "object": 4
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.list[].level": {
+    "types": {
+     "str(int)": 4
+    },
+    "examples": [
+     "5"
+    ],
+    "empty_seen": false,
+    "min": 5.0,
+    "max": 5.0
+   },
+   "data.list[].updatedat": {
+    "types": {
+     "int": 4
+    },
+    "examples": [
+     1796559723,
+     1796559707
+    ],
+    "empty_seen": false,
+    "min": 1796559707.0,
+    "max": 1796559723.0
+   },
+   "data.list[].displayName": {
+    "types": {
+     "str": 4
+    },
+    "examples": [
+     ""
+    ],
+    "empty_seen": true
+   },
+   "data.list[].byhand": {
+    "types": {
+     "int": 4
+    },
+    "examples": [
+     0,
+     1
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 1.0
+   },
+   "data.time": {
+    "types": {
+     "int": 2
+    },
+    "examples": [
+     1796559725,
+     1796561219
+    ],
+    "empty_seen": false,
+    "min": 1796559725.0,
+    "max": 1796561219.0
+   }
+  }
+ },
+ "user.getPlayerBigData": {
+  "samples": 3,
+  "sources": [
+   "net_session_2.flows.jsonl",
+   "live_probe"
+  ],
+  "request": {
+   "keys": {
+    "types": {
+     "str": 3
+    },
+    "examples": [
+     "playerAllData",
+     "playerAllDataByHand"
+    ],
+    "empty_seen": false
+   },
+   "token": {
+    "types": {
+     "str": 1
+    },
+    "examples": [
+     "<token>"
+    ],
+    "empty_seen": false
+   }
+  },
+  "response": {
+   "code": {
+    "types": {
+     "int": 3
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 3
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.bigdata": {
+    "types": {
+     "str": 2
+    },
+    "examples": [
+     "7074451@Time_For_Reg###06.12.2026 10:56:12@@@7074451@Player_Name_CreateTime###NULL|0|0|0|0|0|0|0@@@7074451@Player_dif..."
+    ],
+    "empty_seen": false
+   },
+   "data.timerange": {
+    "types": {
+     "str(int)": 2
+    },
+    "examples": [
+     "2147483647"
+    ],
+    "empty_seen": false,
+    "min": 2147483647.0,
+    "max": 2147483647.0
+   },
+   "data.bigdataUpdatedat": {
+    "types": {
+     "str(int)": 2
+    },
+    "examples": [
+     "1796559723"
+    ],
+    "empty_seen": false,
+    "min": 1796559723.0,
+    "max": 1796559723.0
+   },
+   "data.time": {
+    "types": {
+     "int": 3
+    },
+    "examples": [
+     1796559729,
+     1796561223,
+     1796561227
+    ],
+    "empty_seen": false,
+    "min": 1796559729.0,
+    "max": 1796561227.0
+   }
+  }
+ },
+ "user.rollback": {
+  "samples": 1,
+  "sources": [
+   "net_session_2.flows.jsonl"
+  ],
+  "request": {
+   "timestamp": {
+    "types": {
+     "str(int)": 1
+    },
+    "examples": [
+     "1796559723"
+    ],
+    "empty_seen": false,
+    "min": 1796559723.0,
+    "max": 1796559723.0
+   },
+   "timerange": {
+    "types": {
+     "str(int)": 1
+    },
+    "examples": [
+     "2147483647"
+    ],
+    "empty_seen": false,
+    "min": 2147483647.0,
+    "max": 2147483647.0
+   },
+   "token": {
+    "types": {
+     "str": 1
+    },
+    "examples": [
+     "<token>"
+    ],
+    "empty_seen": false
+   }
+  },
+  "response": {
+   "code": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 1
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.ok": {
+    "types": {
+     "bool": 1
+    },
+    "examples": [
+     true
+    ],
+    "empty_seen": false
+   },
+   "data.time": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     1796559730
+    ],
+    "empty_seen": false,
+    "min": 1796559730.0,
+    "max": 1796559730.0
+   }
+  }
+ },
+ "user.operationlog": {
+  "samples": 1,
+  "sources": [
+   "net_session_2.flows.jsonl"
+  ],
+  "request": {
+   "key": {
+    "types": {
+     "str": 1
+    },
+    "examples": [
+     "gold"
+    ],
+    "empty_seen": false
+   },
+   "value": {
+    "types": {
+     "str": 1
+    },
+    "examples": [
+     "-0_0_下载存档"
+    ],
+    "empty_seen": false
+   },
+   "token": {
+    "types": {
+     "str": 1
+    },
+    "examples": [
+     "<token>"
+    ],
+    "empty_seen": false
+   }
+  },
+  "response": {
+   "code": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 1
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.ok": {
+    "types": {
+     "bool": 1
+    },
+    "examples": [
+     true
+    ],
+    "empty_seen": false
+   },
+   "data.time": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     1796559730
+    ],
+    "empty_seen": false,
+    "min": 1796559730.0,
+    "max": 1796559730.0
+   }
+  }
+ },
+ "game.getFestival": {
+  "samples": 1,
+  "sources": [
+   "live_probe"
+  ],
+  "request": {},
+  "response": {
+   "code": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 1
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.time": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     1796561180
+    ],
+    "empty_seen": false,
+    "min": 1796561180.0,
+    "max": 1796561180.0
+   }
+  }
+ },
+ "game.getLottery": {
+  "samples": 1,
+  "sources": [
+   "live_probe"
+  ],
+  "request": {},
+  "response": {
+   "code": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 1
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.time": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     1796561184
+    ],
+    "empty_seen": false,
+    "min": 1796561184.0,
+    "max": 1796561184.0
+   }
+  }
+ },
+ "user.getNews": {
+  "samples": 2,
+  "sources": [
+   "live_probe"
+  ],
+  "request": {
+   "lang": {
+    "types": {
+     "str": 2
+    },
+    "examples": [
+     "ru",
+     "en"
+    ],
+    "empty_seen": false
+   }
+  },
+  "response": {
+   "code": {
+    "types": {
+     "int": 2
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 2
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.news": {
+    "types": {
+     "array": 2
+    },
+    "examples": [],
+    "empty_seen": true
+   },
+   "data.time": {
+    "types": {
+     "int": 2
+    },
+    "examples": [
+     1796561188,
+     1796561192
+    ],
+    "empty_seen": false,
+    "min": 1796561188.0,
+    "max": 1796561192.0
+   }
+  }
+ },
+ "user.getNotice": {
+  "samples": 1,
+  "sources": [
+   "live_probe"
+  ],
+  "request": {},
+  "response": {
+   "code": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 1
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.mail": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data.friendLike": {
+    "types": {
+     "array": 1
+    },
+    "examples": [],
+    "empty_seen": true
+   },
+   "data.boss": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data.boss_search": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data.time": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     1796561196
+    ],
+    "empty_seen": false,
+    "min": 1796561196.0,
+    "max": 1796561196.0
+   }
+  }
+ },
+ "user.getEvent": {
+  "samples": 1,
+  "sources": [
+   "live_probe"
+  ],
+  "request": {},
+  "response": {
+   "code": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 1
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.event": {
+    "types": {
+     "object": 1
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.event.curWeek": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     2
+    ],
+    "empty_seen": false,
+    "min": 2.0,
+    "max": 2.0
+   },
+   "data.event.seasonNo": {
+    "types": {
+     "str(int)": 1
+    },
+    "examples": [
+     "56"
+    ],
+    "empty_seen": false,
+    "min": 56.0,
+    "max": 56.0
+   },
+   "data.event.seasonST": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     1795564800
+    ],
+    "empty_seen": false,
+    "min": 1795564800.0,
+    "max": 1795564800.0
+   },
+   "data.event.seasonET": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     1799884800
+    ],
+    "empty_seen": false,
+    "min": 1799884800.0,
+    "max": 1799884800.0
+   },
+   "data.event.seasonET_T": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     1799798400
+    ],
+    "empty_seen": false,
+    "min": 1799798400.0,
+    "max": 1799798400.0
+   },
+   "data.nextEvent": {
+    "types": {
+     "object": 1
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.nextEvent.curWeek": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     -1
+    ],
+    "empty_seen": false,
+    "min": -1.0,
+    "max": -1.0
+   },
+   "data.nextEvent.seasonNo": {
+    "types": {
+     "str(int)": 1
+    },
+    "examples": [
+     "57"
+    ],
+    "empty_seen": false,
+    "min": 57.0,
+    "max": 57.0
+   },
+   "data.nextEvent.seasonST": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     1799884800
+    ],
+    "empty_seen": false,
+    "min": 1799884800.0,
+    "max": 1799884800.0
+   },
+   "data.nextEvent.seasonET": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     1804204800
+    ],
+    "empty_seen": false,
+    "min": 1804204800.0,
+    "max": 1804204800.0
+   },
+   "data.nextEvent.seasonET_T": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     1804118400
+    ],
+    "empty_seen": false,
+    "min": 1804118400.0,
+    "max": 1804118400.0
+   },
+   "data.time": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     1796561200
+    ],
+    "empty_seen": false,
+    "min": 1796561200.0,
+    "max": 1796561200.0
+   }
+  }
+ },
+ "user.getClosePlayers": {
+  "samples": 1,
+  "sources": [
+   "live_probe"
+  ],
+  "request": {},
+  "response": {
+   "code": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 1
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.myRankNo": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     549
+    ],
+    "empty_seen": false,
+    "min": 549.0,
+    "max": 549.0
+   },
+   "data.rank": {
+    "types": {
+     "array": 1
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.rank[]": {
+    "types": {
+     "object": 6
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.rank[].rankValue": {
+    "types": {
+     "int": 6
+    },
+    "examples": [
+     6
+    ],
+    "empty_seen": false,
+    "min": 6.0,
+    "max": 6.0
+   },
+   "data.rank[].userid": {
+    "types": {
+     "str(int)": 6
+    },
+    "examples": [
+     "7072975",
+     "7072884",
+     "7072701",
+     "7072464",
+     "7072404"
+    ],
+    "empty_seen": false,
+    "min": 7072216.0,
+    "max": 7072975.0
+   },
+   "data.rank[].displayName": {
+    "types": {
+     "str": 6
+    },
+    "examples": [
+     ""
+    ],
+    "empty_seen": true
+   },
+   "data.rank[].like": {
+    "types": {
+     "str(int)": 6
+    },
+    "examples": [
+     "0"
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data.rank[].nameFlag": {
+    "types": {
+     "str": 6
+    },
+    "examples": [
+     ""
+    ],
+    "empty_seen": true
+   },
+   "data.time": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     1796561203
+    ],
+    "empty_seen": false,
+    "min": 1796561203.0,
+    "max": 1796561203.0
+   }
+  }
+ },
+ "user.getFriendList": {
+  "samples": 2,
+  "sources": [
+   "live_probe"
+  ],
+  "request": {
+   "rankCount": {
+    "types": {
+     "str(int)": 2
+    },
+    "examples": [
+     "50"
+    ],
+    "empty_seen": false,
+    "min": 50.0,
+    "max": 50.0
+   },
+   "random": {
+    "types": {
+     "str(bool)": 2
+    },
+    "examples": [
+     "False",
+     "True"
+    ],
+    "empty_seen": false
+   }
+  },
+  "response": {
+   "code": {
+    "types": {
+     "int": 2
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 2
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.list": {
+    "types": {
+     "array": 2
+    },
+    "examples": [],
+    "empty_seen": true
+   },
+   "data.time": {
+    "types": {
+     "int": 2
+    },
+    "examples": [
+     1796561207,
+     1796561211
+    ],
+    "empty_seen": false,
+    "min": 1796561207.0,
+    "max": 1796561211.0
+   }
+  }
+ },
+ "user.getFriendRequestList": {
+  "samples": 1,
+  "sources": [
+   "live_probe"
+  ],
+  "request": {
+   "rankCount": {
+    "types": {
+     "str(int)": 1
+    },
+    "examples": [
+     "50"
+    ],
+    "empty_seen": false,
+    "min": 50.0,
+    "max": 50.0
+   }
+  },
+  "response": {
+   "code": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 1
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.list": {
+    "types": {
+     "array": 1
+    },
+    "examples": [],
+    "empty_seen": true
+   },
+   "data.time": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     1796561215
+    ],
+    "empty_seen": false,
+    "min": 1796561215.0,
+    "max": 1796561215.0
+   }
+  }
+ },
+ "user.getUnbilledOrderList": {
+  "samples": 1,
+  "sources": [
+   "live_probe"
+  ],
+  "request": {
+   "timerange": {
+    "types": {
+     "str(int)": 1
+    },
+    "examples": [
+     "2592000"
+    ],
+    "empty_seen": false,
+    "min": 2592000.0,
+    "max": 2592000.0
+   }
+  },
+  "response": {
+   "code": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 1
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.list": {
+    "types": {
+     "array": 1
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.list[]": {
+    "types": {
+     "object": 1
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.list[].orderno": {
+    "types": {
+     "str": 1
+    },
+    "examples": [
+     "226AD622FFDE01FF956F4F5F86C738E0"
+    ],
+    "empty_seen": false
+   },
+   "data.list[].rootkey": {
+    "types": {
+     "str": 1
+    },
+    "examples": [
+     "charge_16"
+    ],
+    "empty_seen": false
+   },
+   "data.time": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     1796561231
+    ],
+    "empty_seen": false,
+    "min": 1796561231.0,
+    "max": 1796561231.0
+   }
+  }
+ },
+ "user.pullWebChargeResult": {
+  "samples": 1,
+  "sources": [
+   "live_probe"
+  ],
+  "request": {},
+  "response": {
+   "code": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 1
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.list": {
+    "types": {
+     "array": 1
+    },
+    "examples": [],
+    "empty_seen": true
+   },
+   "data.time": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     1796561235
+    ],
+    "empty_seen": false,
+    "min": 1796561235.0,
+    "max": 1796561235.0
+   }
+  }
+ },
+ "guild.getUserGuildInfo": {
+  "samples": 1,
+  "sources": [
+   "live_probe"
+  ],
+  "request": {},
+  "response": {
+   "code": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 1
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.guild": {
+    "types": {
+     "object": 1
+    },
+    "examples": [],
+    "empty_seen": true
+   },
+   "data.time": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     1796561247
+    ],
+    "empty_seen": false,
+    "min": 1796561247.0,
+    "max": 1796561247.0
+   }
+  }
+ },
+ "guild.getGuildList": {
+  "samples": 1,
+  "sources": [
+   "live_probe"
+  ],
+  "request": {},
+  "response": {
+   "code": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 1
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.ranks": {
+    "types": {
+     "array": 1
+    },
+    "examples": [],
+    "empty_seen": true
+   },
+   "data.time": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     1796561251
+    ],
+    "empty_seen": false,
+    "min": 1796561251.0,
+    "max": 1796561251.0
+   }
+  }
+ },
+ "guild.getGuildZoneRank": {
+  "samples": 1,
+  "sources": [
+   "live_probe"
+  ],
+  "request": {},
+  "response": {
+   "code": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 1
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.guilds": {
+    "types": {
+     "array": 1
+    },
+    "examples": [],
+    "empty_seen": true
+   },
+   "data.time": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     1796561255
+    ],
+    "empty_seen": false,
+    "min": 1796561255.0,
+    "max": 1796561255.0
+   }
+  }
+ },
+ "guild.getGuildBigZoneRank": {
+  "samples": 1,
+  "sources": [
+   "live_probe"
+  ],
+  "request": {},
+  "response": {
+   "code": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 1
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.guilds": {
+    "types": {
+     "array": 1
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.guilds[]": {
+    "types": {
+     "object": 5
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.guilds[].guildid": {
+    "types": {
+     "str(int)": 5
+    },
+    "examples": [
+     "5287",
+     "5297",
+     "5292",
+     "5288",
+     "5295"
+    ],
+    "empty_seen": false,
+    "min": 5287.0,
+    "max": 5297.0
+   },
+   "data.guilds[].guildname": {
+    "types": {
+     "str": 5
+    },
+    "examples": [
+     "三和廟",
+     "Appagnan",
+     "Fury😃Z",
+     "SweetieFox",
+     "thunder"
+    ],
+    "empty_seen": false
+   },
+   "data.guilds[].zoneid": {
+    "types": {
+     "str(int)": 5
+    },
+    "examples": [
+     "656",
+     "658"
+    ],
+    "empty_seen": false,
+    "min": 656.0,
+    "max": 658.0
+   },
+   "data.guilds[].level": {
+    "types": {
+     "str(int)": 5
+    },
+    "examples": [
+     "8",
+     "4",
+     "3",
+     "1"
+    ],
+    "empty_seen": false,
+    "min": 1.0,
+    "max": 8.0
+   },
+   "data.guilds[].chapter": {
+    "types": {
+     "str(int)": 5
+    },
+    "examples": [
+     "9",
+     "4",
+     "3",
+     "1"
+    ],
+    "empty_seen": false,
+    "min": 1.0,
+    "max": 9.0
+   },
+   "data.guilds[].total": {
+    "types": {
+     "str(int)": 5
+    },
+    "examples": [
+     "27",
+     "23",
+     "22",
+     "20"
+    ],
+    "empty_seen": false,
+    "min": 20.0,
+    "max": 27.0
+   },
+   "data.guilds[].membercount": {
+    "types": {
+     "int": 5
+    },
+    "examples": [
+     22,
+     21,
+     6,
+     18,
+     1
+    ],
+    "empty_seen": false,
+    "min": 1.0,
+    "max": 22.0
+   },
+   "data.guilds[].commandername": {
+    "types": {
+     "str": 5
+    },
+    "examples": [
+     "Grando",
+     "Foutre22",
+     "Naldob",
+     "struggler𒉭 ",
+     "GuestFaiz"
+    ],
+    "empty_seen": false
+   },
+   "data.time": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     1796561259
+    ],
+    "empty_seen": false,
+    "min": 1796561259.0,
+    "max": 1796561259.0
+   }
+  }
+ },
+ "guild.getGuildBossList": {
+  "samples": 1,
+  "sources": [
+   "live_probe"
+  ],
+  "request": {
+   "status": {
+    "types": {
+     "str(int)": 1
+    },
+    "examples": [
+     "1"
+    ],
+    "empty_seen": false,
+    "min": 1.0,
+    "max": 1.0
+   }
+  },
+  "response": {
+   "code": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 1
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.boss": {
+    "types": {
+     "array": 1
+    },
+    "examples": [],
+    "empty_seen": true
+   },
+   "data.time": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     1796561263
+    ],
+    "empty_seen": false,
+    "min": 1796561263.0,
+    "max": 1796561263.0
+   }
+  }
+ },
+ "guild.getGuildChapterLog": {
+  "samples": 1,
+  "sources": [
+   "live_probe"
+  ],
+  "request": {},
+  "response": {
+   "code": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     -10012
+    ],
+    "empty_seen": false,
+    "min": -10012.0,
+    "max": -10012.0
+   },
+   "msg": {
+    "types": {
+     "str": 1
+    },
+    "examples": [
+     ""
+    ],
+    "empty_seen": true
+   }
+  }
+ },
+ "guild.getGuildDonateLog": {
+  "samples": 1,
+  "sources": [
+   "live_probe"
+  ],
+  "request": {},
+  "response": {
+   "code": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     -10012
+    ],
+    "empty_seen": false,
+    "min": -10012.0,
+    "max": -10012.0
+   },
+   "msg": {
+    "types": {
+     "str": 1
+    },
+    "examples": [
+     ""
+    ],
+    "empty_seen": true
+   }
+  }
+ },
+ "guild.getGuildSignLog": {
+  "samples": 1,
+  "sources": [
+   "live_probe"
+  ],
+  "request": {},
+  "response": {
+   "code": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     -10012
+    ],
+    "empty_seen": false,
+    "min": -10012.0,
+    "max": -10012.0
+   },
+   "msg": {
+    "types": {
+     "str": 1
+    },
+    "examples": [
+     ""
+    ],
+    "empty_seen": true
+   }
+  }
+ },
+ "mine.getGuildMineInfo": {
+  "samples": 1,
+  "sources": [
+   "live_probe"
+  ],
+  "request": {},
+  "response": {
+   "code": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 1
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.mine": {
+    "types": {
+     "object": 1
+    },
+    "examples": [],
+    "empty_seen": true
+   },
+   "data.time": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     1796561278
+    ],
+    "empty_seen": false,
+    "min": 1796561278.0,
+    "max": 1796561278.0
+   }
+  }
+ },
+ "mine.getGuildMineLog": {
+  "samples": 1,
+  "sources": [
+   "live_probe"
+  ],
+  "request": {},
+  "response": {
+   "code": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 1
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.logs": {
+    "types": {
+     "array": 1
+    },
+    "examples": [],
+    "empty_seen": true
+   },
+   "data.time": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     1796561282
+    ],
+    "empty_seen": false,
+    "min": 1796561282.0,
+    "max": 1796561282.0
+   }
+  }
+ },
+ "mine.getGuildMineRank": {
+  "samples": 1,
+  "sources": [
+   "live_probe"
+  ],
+  "request": {},
+  "response": {
+   "code": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     0
+    ],
+    "empty_seen": false,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "data": {
+    "types": {
+     "object": 1
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.rank": {
+    "types": {
+     "array": 1
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.rank[]": {
+    "types": {
+     "object": 2
+    },
+    "examples": [],
+    "empty_seen": false
+   },
+   "data.rank[].guildid": {
+    "types": {
+     "str(int)": 2
+    },
+    "examples": [
+     "5297",
+     "5287"
+    ],
+    "empty_seen": false,
+    "min": 5287.0,
+    "max": 5297.0
+   },
+   "data.rank[].guildname": {
+    "types": {
+     "str": 2
+    },
+    "examples": [
+     "Appagnan",
+     "三和廟"
+    ],
+    "empty_seen": false
+   },
+   "data.rank[].level": {
+    "types": {
+     "str(int)": 2
+    },
+    "examples": [
+     "4",
+     "8"
+    ],
+    "empty_seen": false,
+    "min": 4.0,
+    "max": 8.0
+   },
+   "data.rank[].chapter": {
+    "types": {
+     "str(int)": 2
+    },
+    "examples": [
+     "4",
+     "9"
+    ],
+    "empty_seen": false,
+    "min": 4.0,
+    "max": 9.0
+   },
+   "data.rank[].total": {
+    "types": {
+     "str(int)": 2
+    },
+    "examples": [
+     "23",
+     "27"
+    ],
+    "empty_seen": false,
+    "min": 23.0,
+    "max": 27.0
+   },
+   "data.rank[].membercount": {
+    "types": {
+     "int": 2
+    },
+    "examples": [
+     21,
+     22
+    ],
+    "empty_seen": false,
+    "min": 21.0,
+    "max": 22.0
+   },
+   "data.rank[].commandername": {
+    "types": {
+     "str": 2
+    },
+    "examples": [
+     "Foutre22",
+     "Grando"
+    ],
+    "empty_seen": false
+   },
+   "data.rank[].mineral": {
+    "types": {
+     "int": 2
+    },
+    "examples": [
+     861,
+     138
+    ],
+    "empty_seen": false,
+    "min": 138.0,
+    "max": 861.0
+   },
+   "data.time": {
+    "types": {
+     "int": 1
+    },
+    "examples": [
+     1796561286
+    ],
+    "empty_seen": false,
+    "min": 1796561286.0,
+    "max": 1796561286.0
+   }
+  }
+ }
+}

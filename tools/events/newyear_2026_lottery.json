@@ -1,0 +1,51 @@
+{
+  "gifts": [
+    {"key": "nyl_g1", "date": "12.6",  "rewards": [{"name": "other60", "count": "5"}]},
+    {"key": "nyl_g2", "date": "12.13", "rewards": [{"name": "other60", "count": "5"}, {"name": "other61", "count": "5"}]},
+    {"key": "nyl_g3", "date": "12.20", "rewards": [{"name": "other60", "count": "5"}]},
+    {"key": "nyl_g4", "date": "12.25", "rewards": [{"name": "other60", "count": "10"}, {"name": "other62", "count": "2"}]},
+    {"key": "nyl_g5", "date": "12.31", "rewards": [{"name": "other60", "count": "10"}, {"name": "other62", "count": "3"}]}
+  ],
+  "recharges": [
+    {"key": "nyl_r1", "charge": "charge_6", "amount": "3", "rewards": [{"name": "other60", "count": "5"}]},
+    {"key": "nyl_r2", "charge": "charge_1", "amount": "3", "rewards": [{"name": "other60", "count": "12"}, {"name": "other62", "count": "1"}]},
+    {"key": "nyl_r3", "charge": "charge_3", "amount": "1", "rewards": [{"name": "other60", "count": "40"}, {"name": "other62", "count": "5"}]}
+  ],
+  "equipmentes": [
+    {"key": "nyl_d1",  "rewards": [{"name": "other49", "count": "1"}]},
+    {"key": "nyl_d2",  "rewards": [{"name": "other3",  "count": "5000"}]},
+    {"key": "nyl_d3",  "rewards": [{"name": "other62", "count": "1"}]},
+    {"key": "nyl_d4",  "rewards": [{"name": "other33", "count": "1"}]},
+    {"key": "nyl_d5",  "rewards": [{"name": "other61", "count": "3"}]},
+    {"key": "nyl_d6",  "rewards": [{"name": "other11", "count": "1"}]},
+    {"key": "nyl_d7",  "rewards": [{"name": "other54", "count": "1"}]},
+    {"key": "nyl_d8",  "rewards": [{"name": "other65", "count": "1"}]},
+    {"key": "nyl_d9",  "rewards": [{"name": "other2",  "count": "20"}]},
+    {"key": "nyl_d10", "rewards": [{"name": "other20", "count": "1"}]},
+    {"key": "nyl_d11", "rewards": [{"name": "other61", "count": "5"}]},
+    {"key": "nyl_d12", "rewards": [{"name": "other16", "count": "1"}]}
+  ],
+  "rebates": [
+    {"key": "nyl_f1", "amount": "10",  "rewards": [{"name": "other62", "count": "2"}]},
+    {"key": "nyl_f2", "amount": "30",  "rewards": [{"name": "other21", "count": "1"}]},
+    {"key": "nyl_f3", "amount": "60",  "rewards": [{"name": "other67", "count": "1"}]},
+    {"key": "nyl_f4", "amount": "100", "rewards": [{"name": "other55", "count": "1"}]}
+  ],
+  "tasks": {"tasks": "3,4,8,9,11,14,15,16,18,19"},
+  "exchange": [
+    {"key": "nyl_x1", "price": "5",  "discount": "", "amount": "5", "reset": "1", "price_type": "6", "level": "", "rewards": [{"name": "other3",  "count": "10000"}]},
+    {"key": "nyl_x2", "price": "10", "discount": "", "amount": "5", "reset": "0", "price_type": "6", "level": "", "rewards": [{"name": "other33", "count": "1"}]},
+    {"key": "nyl_x3", "price": "15", "discount": "", "amount": "3", "reset": "0", "price_type": "6", "level": "", "rewards": [{"name": "other12", "count": "1"}]},
+    {"key": "nyl_x4", "price": "20", "discount": "", "amount": "3", "reset": "0", "price_type": "6", "level": "", "rewards": [{"name": "other66", "count": "1"}]},
+    {"key": "nyl_x5", "price": "3",  "discount": "", "amount": "3", "reset": "0", "price_type": "7", "level": "", "rewards": [{"name": "other38", "count": "1"}]},
+    {"key": "nyl_x6", "price": "3",  "discount": "", "amount": "3", "reset": "0", "price_type": "7", "level": "", "rewards": [{"name": "other39", "count": "1"}]},
+    {"key": "nyl_x7", "price": "8",  "discount": "", "amount": "2", "reset": "0", "price_type": "7", "level": "", "rewards": [{"name": "other68", "count": "1"}]},
+    {"key": "nyl_x8", "price": "12", "discount": "", "amount": "1", "reset": "0", "price_type": "7", "level": "", "rewards": [{"name": "other36", "count": "1"}]}
+  ],
+  "shop": [
+    {"key": "nyl_s1", "price": "20",    "discount": "",   "amount": "5", "reset": "1", "price_type": "1", "level": "", "rewards": [{"name": "other60", "count": "1"}]},
+    {"key": "nyl_s2", "price": "100",   "discount": "88", "amount": "3", "reset": "0", "price_type": "1", "level": "", "rewards": [{"name": "other60", "count": "5"}]},
+    {"key": "nyl_s3", "price": "8000",  "discount": "",   "amount": "3", "reset": "1", "price_type": "2", "level": "", "rewards": [{"name": "other61", "count": "2"}]},
+    {"key": "nyl_s4", "price": "20000", "discount": "",   "amount": "1", "reset": "1", "price_type": "2", "level": "", "rewards": [{"name": "other60", "count": "1"}]}
+  ]
+}

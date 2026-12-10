@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "_m.html" import pager, csrf_field, rewards_editor, dtinput with context %}
+{% block content %}
+<h1>Gift codes</h1>
+<div class="cards">
+  <div class="card"><div class="n">{{ stats.n or 0 }}</div><div class="l">codes</div></div>
+  <div class="card"><div class="n">{{ stats.en or 0 }}</div><div class="l">enabled</div></div>
+  <div class="card"><div class="n">{{ stats.uses or 0 }}</div><div class="l">total uses</div></div>
+</div>
+<div class="panel">
+  <h2>Create</h2>
+  <form method="post" action="/admin/codes/create" class="stack">
+    {{ csrf_field() }}
+    <div class="row">
+      <label class="check"><input type="radio" name="mode" value="single" checked> single code</label>
+      <label>code (empty = random) <input name="code" size="18"></label>
+      <label class="check"><input type="radio" name="mode" value="bulk"> bulk random</label>
+      <label>count <input type="number" name="count" value="10" min="1" max="10000"></label>
+      <label>prefix <input name="prefix" size="8"></label>
+      <label>random length <input type="number" name="length" value="10" min="4" max="32"></label>
+    </div>
+    <div class="row">
+      <label>type (one code per type per player; empty = no limit) <input name="type" size="14"></label>
+      <label>max uses (0 = unlimited) <input type="number" name="max_uses" value="0" min="0"></label>
+      <label>valid from (UTC) {{ dtinput('start', None) }}</label>
+      <label>valid until (UTC) {{ dtinput('end', None) }}</label>
+      <label>note / batch <input name="note"></label>
+      <label class="check"><input type="checkbox" name="enabled" value="1" checked> enabled</label>
+    </div>
+    <div class="field"><b>Rewards</b> {{ rewards_editor('rewards', []) }}</div>
+    <button class="primary">Create</button>
+  </form>
+  <p class="small muted">Typical: max uses 0 + type "launch2026" = public code everyone can use once; bulk + max uses 1 = personal codes.</p>
+</div>
+
+<form class="row" method="get" style="margin-bottom:8px">
+  <label>search code / type / note <input name="q" value="{{ q }}"></label>
+  <label>show <select name="show">{% for v, l in [('', 'all'), ('active', 'usable now'), ('enabled', 'enabled'), ('disabled', 'disabled'), ('exhausted', 'used up')] %}<option value="{{ v }}" {{ 'selected' if v == show }}>{{ l }}</option>{% endfor %}</select></label>
+  <button>Filter</button>
+  <a class="btn" href="/admin/codes/export{{ qs(page=None) }}">⬇ Export list (txt)</a>
+</form>
+{{ pager(p) }}
+<form method="post" action="/admin/codes/bulk">
+  {{ csrf_field() }}
+  <div class="tablewrap"><table class="t compact">
+    <tr><th><input type="checkbox" data-check-all="code"></th><th>code</th><th>type</th><th>rewards</th><th class="num">uses</th><th>window</th><th>state</th><th>note</th><th>created</th></tr>
+    {% for c in rows %}
+    {% set usable = c.enabled and (not c.start or c.start <= now) and (not c.end or c.end > now) and (not c.max_uses or c.uses < c.max_uses) %}
+    <tr><td><input type="checkbox" name="code" value="{{ c.code }}"></td>
+      <td class="mono"><a href="/admin/codes/view?code={{ c.code|urlencode }}">{{ c.code }}</a></td><td>{{ c.type }}</td>
+      <td class="small">{{ rewards_label(jload(c.rewards, []))|trunc(100) }}</td>
+      <td class="num">{{ c.uses }}{% if c.max_uses %} / {{ c.max_uses }}{% endif %}</td>
+      <td class="small">{{ c.start|ts(False) }} → {{ c.end|ts(False) }}</td>
+      <td>{% if usable %}<span class="badge ok">usable</span>{% elif not c.enabled %}<span class="badge">disabled</span>{% else %}<span class="badge warn">inactive</span>{% endif %}</td>
+      <td class="small">{{ c.note or '' }}</td><td class="small nowrap">{{ c.created|ts(False) }}</td></tr>
+    {% else %}<tr><td colspan="9" class="muted">no codes</td></tr>{% endfor %}
+  </table></div>
+  <div class="row" style="margin-top:8px">
+    <label>with selected <select name="op"><option value="enable">enable</option><option value="disable">disable</option>
+      <option value="reset">reset uses (allow again)</option><option value="delete">delete</option></select></label>
+    <button data-x="1" onclick="return this.form.op.value !== 'delete' || confirm('Delete selected codes and their usage records?')">Apply</button>
+  </div>
+</form>
+{{ pager(p) }}
+<h2>By type</h2>
+<table class="t compact" style="max-width:500px"><tr><th>type</th><th class="num">codes</th><th class="num">uses</th></tr>
+{% for t in types %}<tr><td><a href="/admin/codes?q={{ t.type|urlencode }}">{{ t.type or '(none)' }}</a></td><td class="num">{{ t.n }}</td><td class="num">{{ t.uses or 0 }}</td></tr>{% endfor %}</table>
+{% endblock %}

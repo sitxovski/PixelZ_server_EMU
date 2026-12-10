@@ -1,0 +1,18 @@
+'use strict';
+const mod = Process.findModuleByName('libil2cpp.so');
+const at = (r) => mod.base.add(r);
+const strNew = new NativeFunction(mod.findExportByName('il2cpp_string_new'), 'pointer', ['pointer']);
+const attach = new NativeFunction(mod.findExportByName('il2cpp_thread_attach'), 'pointer', ['pointer']);
+const domain = new NativeFunction(mod.findExportByName('il2cpp_domain_get'), 'pointer', [])();
+const cur = new NativeFunction(at(0x384c328), 'pointer', ['pointer']);
+const inv = new NativeFunction(at(0x384c2c8), 'pointer', ['pointer']);
+const name = new NativeFunction(at(0x384c7ec), 'pointer', ['pointer', 'pointer']);
+const tryParse = new NativeFunction(at(0x3872f68), 'bool', ['pointer', 'pointer', 'pointer']);
+const tryParseP = new NativeFunction(at(0x38732a0), 'bool', ['pointer', 'int', 'pointer', 'pointer', 'pointer']);
+const str = (p) => { if (p.isNull()) return null; const n = p.add(0x10).readS32(); return n > 0 ? p.add(0x14).readUtf16String(n) : ''; };
+attach(domain);
+const out = Memory.alloc(8), s = strNew(Memory.allocUtf8String('1.3'));
+const r = { currentCulture: str(name(cur(NULL), NULL)) };
+r.tryParse_current = { ok: !!tryParse(s, out, NULL), value: out.readDouble() };
+r.tryParse_invariant = { ok: !!tryParseP(s, 167 /* NumberStyles.Float|AllowThousands */, inv(NULL), out, NULL), value: out.readDouble() };
+send({ kind: 'culture', data: r });

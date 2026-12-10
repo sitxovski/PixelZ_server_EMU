@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ name }} <span class="muted small">{{ '{:,}'.format(size) }} bytes</span></h1>
+<form class="row" method="get" style="margin-bottom:10px">
+  <label>last N lines <input type="number" name="n" value="{{ n }}"></label>
+  <label>contains <input name="q" value="{{ q }}"></label>
+  <button class="primary">Show</button> <a href="/admin/logs">← files</a> <a class="btn" href="/admin/logs/{{ name }}/download">⬇ download</a>
+</form>
+<p class="small muted">{{ lines|length }} line(s), newest first.</p>
+{% for l in lines %}
+<div class="panel" style="padding:6px 10px; margin-bottom:6px">
+  {% if l.obj %}
+    <div class="small">
+      {% if l.obj.id %}<a href="/admin/requests/{{ l.obj.id }}">#{{ l.obj.id }}</a>{% endif %}
+      <span class="nowrap">{{ l.obj.ts|ts }}</span>
+      {% if l.obj.category %}<span class="cat-{{ l.obj.category }}">{{ l.obj.category }}</span>{% endif %}
+      <b>{{ l.obj.method or l.obj.path or '' }}</b>
+      {% if l.obj.user_id %}user <a href="/admin/players/{{ l.obj.user_id }}">{{ l.obj.user_id }}</a>{% endif %}
+      {% if l.obj.note %}<span class="muted">{{ l.obj.note|trunc(160) }}</span>{% endif %}
+    </div>
+    <details><summary class="small">details</summary><pre>{{ l.obj|jpretty }}</pre></details>
+  {% else %}<div class="pre-inline">{{ l.raw|trunc(2000) }}</div>{% endif %}
+</div>
+{% else %}<p class="muted">empty</p>{% endfor %}
+{% endblock %}

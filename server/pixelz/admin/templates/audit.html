@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_m.html" import pager with context %}
+{% block content %}
+<h1>Admin audit log</h1>
+<form class="panel row" method="get">
+  <label>action <select name="action"><option value="">any</option>
+    {% for a in actions %}<option {{ 'selected' if a == action }}>{{ a }}</option>{% endfor %}</select></label>
+  <label>target contains <input name="target" value="{{ target }}"></label>
+  <button class="primary">Filter</button> <a href="/admin/audit">reset</a>
+</form>
+{{ pager(p) }}
+<div class="tablewrap"><table class="t">
+  <tr><th>#</th><th>time (UTC)</th><th>admin</th><th>ip</th><th>action</th><th>target</th><th>detail</th></tr>
+  {% for r in rows %}
+  <tr><td>{{ r.id }}</td><td class="nowrap">{{ r.ts|ts }}</td><td>{{ r.user }}</td><td>{{ r.ip }}</td><td>{{ r.action }}</td>
+    <td>{{ r.target }}</td><td class="wrap small mono">{{ r.detail|trunc(400) if r.detail }}</td></tr>
+  {% else %}<tr><td colspan="7" class="muted">no admin actions recorded yet</td></tr>{% endfor %}
+</table></div>
+{{ pager(p) }}
+{% endblock %}

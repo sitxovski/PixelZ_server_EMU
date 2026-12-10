@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "_m.html" import csrf_field, dtinput, postbtn with context %}
+{% block content %}
+<h1>{{ kind|capitalize }} {% if saved_id %}#{{ saved_id }}{% else %}(new){% endif %} {{ ev.title }}</h1>
+{% for k, s in samples.items() %}<script type="application/json" id="sample-{{ k }}">{{ s|tojson }}</script>{% endfor %}
+<div class="grid">
+<div class="panel" style="grid-column: span 2; min-width: 0">
+  <form method="post" action="/admin/events/save" class="stack" id="evform">
+    {{ csrf_field() }}
+    <input type="hidden" name="id" value="{{ saved_id or '' }}">
+    <input type="hidden" name="kind" value="{{ kind }}">
+    <div class="row">
+      <label style="flex:1">title (required — shown in the activity panel) <input name="title" class="wide" value="{{ ev.title }}"></label>
+      {% if kind == 'lottery' %}<label>lottery id (new id = progress reset) <input name="lottery_id" value="{{ ev.lottery_id or '' }}" size="10"></label>{% endif %}
+    </div>
+    <div class="row">
+      <label>start (UTC) {{ dtinput('startat', ev.startat, True) }}</label>
+      <label>end (UTC) {{ dtinput('endat', ev.endat, True) }}</label>
+      <span class="actions">
+        <button type="button" class="small" data-now="startat">start = now</button>
+        <button type="button" class="small" data-shift="endat|86400">end +1 d</button>
+        <button type="button" class="small" data-shift="endat|604800">end +7 d</button>
+      </span>
+      <label class="check"><input type="checkbox" name="enabled" value="1" {{ 'checked' if ev.enabled }}> enabled</label>
+      <label>note <input name="note" value="{{ ev.note or '' }}"></label>
+    </div>
+    <div class="field">
+      <div class="row" style="justify-content:space-between">
+        <b>Payload JSON — lists: {{ list_keys|join(', ') }}</b>
+        <span class="actions">
+          <button type="button" class="small" data-sample="sample-{{ kind }}" data-target="payload">Load sample</button>
+          <button type="button" class="small" data-json-format="payload">Format / validate</button>
+          <span id="payload-status"></span>
+        </span>
+      </div>
+      <textarea name="payload" id="payload" class="tall">{{ payload_text }}</textarea>
+    </div>
+    <div class="actions">
+      <button class="primary">Save</button>
+      <button formaction="/admin/events/preview">Validate & preview (no save)</button>
+      <a class="btn" href="/admin/events">back</a>
+    </div>
+  </form>
+  {% if saved_id %}<div class="actions" style="margin-top:10px">
+    {{ postbtn('/admin/events/%d/duplicate'|format(saved_id), 'Duplicate') }}
+    {{ postbtn('/admin/events/%d/delete'|format(saved_id), 'Delete', cls='danger', confirm='Delete this event permanently?') }}
+  </div>{% endif %}
+</div>
+<div class="panel" style="min-width:0">
+  <h2>Validation</h2>
+  {% if warnings %}<ul class="warnlist">{% for w in warnings %}<li>{{ w }}</li>{% endfor %}</ul>
+  {% else %}<p class="okline">No warnings — the client parser accepts this config.</p>{% endif %}
+  <h3>Field reference</h3>
+  <table class="t compact small">
+    {% for lk in list_keys %}<tr><th>{{ lk }}</th><td>{% if lk == 'tasks' %}{"tasks": "1,2,3"} (holiday_quest ids 1–20){% else %}{{ item_keys.get(lk, ())|join(', ') }}{% endif %}</td></tr>{% endfor %}
+  </table>
+  <p class="small muted">All values are sent as strings. gifts.date = "M.D". shop/exchange: reset "1" = daily. price_type: exchange "4" = horn (other57) else candy (other56); shop "2" = gold else silver.
+  festival: gifts+recharges and shop+exchange are only read in pairs.</p>
+  <details><summary>Holiday quests ({{ quests|length }})</summary>
+    <table class="t compact small">{% for q in quests %}<tr><td>{{ q.id }}</td><td>{{ q.en or q.cn }}</td></tr>{% endfor %}</table></details>
+  <p class="small">Charge keys: {{ charge_keys|join(', ') }} · <a href="/admin/items" target="_blank">item catalog</a></p>
+</div>
+</div>
+<div class="panel">
+  <h2>Preview — exact <code>{{ 'game.getFestival' if kind == 'festival' else 'game.getLottery' }}</code> response while active</h2>
+  <pre>{{ preview|jpretty }}</pre>
+</div>
+{% endblock %}

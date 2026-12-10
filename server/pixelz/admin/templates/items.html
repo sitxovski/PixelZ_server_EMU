@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_m.html" import pager with context %}
+{% block content %}
+<h1>Item catalog <span class="muted small">(GDE ItemRoot keys — use them in rewards)</span></h1>
+{% if not cat.loaded %}<div class="flash warn">GDE data not loaded: {{ cat.error }} — rewards pickers accept free-form keys.</div>{% endif %}
+<form class="panel row" method="get">
+  <label>search key / name (en, ru, cn) <input name="q" value="{{ q }}" autofocus></label>
+  <label>type <select name="type"><option value="">any</option>
+    {% for t in types %}<option value="{{ t }}" {{ 'selected' if t|string == type }}>{{ t }}</option>{% endfor %}</select></label>
+  <button class="primary">Search</button>
+</form>
+{{ pager(p) }}
+<div class="tablewrap"><table class="t compact">
+  <tr><th>key</th><th>English</th><th>Русский</th><th>中文</th><th>type</th><th>sub</th><th>rarity</th></tr>
+  {% for i in items %}
+  <tr><td class="mono">{{ i.key }}</td><td>{{ i.en }}</td><td>{{ i.ru }}</td><td>{{ i.cn }}</td><td>{{ i.type }}</td><td>{{ i.sub }}</td><td>{{ i.rarity }}</td></tr>
+  {% endfor %}
+</table></div>
+{{ pager(p) }}
+
+<h2>ChargeRoot packages (purchases / web grants / mail reOrder)</h2>
+<table class="t compact">
+  <tr><th>key</th><th>title</th><th>price</th><th>contents</th></tr>
+  {% for c in cat.charges %}
+  <tr><td class="mono">{{ c.key }}</td><td>{{ c.en or c.cn }}{% if c.ru %} / {{ c.ru }}{% endif %}</td><td>${{ c.price_en }} / ¥{{ c.price_cn }}</td>
+    <td class="small">{% for r in c.rewards %}{{ r.name }}×{{ r.count }}{{ ', ' if not loop.last }}{% endfor %}</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Holiday quests (festival / lottery <code>tasks</code> ids)</h2>
+<table class="t compact">
+  <tr><th>id</th><th>key</th><th>text</th></tr>
+  {% for q in cat.quests %}<tr><td>{{ q.id }}</td><td class="mono">{{ q.key }}</td><td>{{ q.en or q.cn }}{% if q.ru %} / {{ q.ru }}{% endif %}</td></tr>{% endfor %}
+</table>
+{% endblock %}

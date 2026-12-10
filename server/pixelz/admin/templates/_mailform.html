@@ -1,0 +1,34 @@
+{% from "_m.html" import rewards_editor, dtinput with context %}
+{% macro mail_fields(m=None, rewards=None, i18n=None, langs=[], charge_keys=[]) %}
+<div class="row">
+  <label style="flex:1">title (default) <input name="title" class="wide" value="{{ m.title if m }}"></label>
+</div>
+<label class="field">content (default)<textarea name="content" rows="4">{{ m.content if m }}</textarea></label>
+<details {{ 'open' if i18n }}>
+  <summary>Translations (shown to clients whose lang matches; default text otherwise)</summary>
+  <div class="grid" style="margin-top:8px">
+  {% for lang in langs %}
+    <div class="field"><b>{{ lang }}</b>
+      <input name="title_{{ lang }}" placeholder="title" value="{{ (i18n or {}).get(lang, {}).get('title', '') }}">
+      <textarea name="content_{{ lang }}" rows="2" placeholder="content">{{ (i18n or {}).get(lang, {}).get('content', '') }}</textarea>
+    </div>
+  {% endfor %}
+  {% for lang, v in (i18n or {}).items() if lang not in langs %}
+    <div class="field"><b>other: {{ lang }}</b>
+      <input type="hidden" name="lang_other" value="{{ lang }}">
+      <input name="title_other" value="{{ v.title }}"><textarea name="content_other" rows="2">{{ v.content }}</textarea></div>
+  {% else %}
+    <div class="field"><b>other language code</b><input name="lang_other" placeholder="e.g. it">
+      <input name="title_other" placeholder="title"><textarea name="content_other" rows="2" placeholder="content"></textarea></div>
+  {% endfor %}
+  </div>
+</details>
+<div class="field" style="margin-top:8px"><b>Rewards</b> {{ rewards_editor('rewards', rewards) }}</div>
+<div class="row">
+  <label>visible from (UTC, optional) {{ dtinput('start', m.start if m) }}</label>
+  <label>visible until (UTC, optional) {{ dtinput('end', m.end if m) }}</label>
+  <label>re-deliver purchase (reOrder) <select name="re_order"><option value="">— none —</option>
+    {% for k in charge_keys %}<option {{ 'selected' if m and m.re_order == k }}>{{ k }}</option>{% endfor %}</select></label>
+  <label>admin note <input name="note" value="{{ m.note if m and m.note }}"></label>
+</div>
+{% endmacro %}

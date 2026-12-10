@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_m.html" import ulink, postbtn with context %}
+{% block content %}
+<h1>Request #{{ r.id }} <span class="cat-{{ r.category }}">{{ r.category }}</span></h1>
+<div class="actions">
+  {% if prev %}<a class="btn" href="/admin/requests/{{ prev.id }}">‹ older</a>{% endif %}
+  {% if nxt %}<a class="btn" href="/admin/requests/{{ nxt.id }}">newer ›</a>{% endif %}
+  <a class="btn" href="/admin/requests">journal</a>
+  {% if r.method %}<a class="btn" href="/admin/requests?method={{ r.method|urlencode }}">same method</a>{% endif %}
+  {% if r.user_id %}<a class="btn" href="/admin/requests?user={{ r.user_id }}">same user</a>{% endif %}
+  {{ postbtn('/admin/requests/%d/delete'|format(r.id), 'Delete', confirm='Delete this entry?', cls='danger') }}
+</div>
+<div class="panel" style="margin-top:12px">
+  <dl class="kv">
+    <dt>time</dt><dd>{{ r.ts|ts }} UTC <span class="muted">({{ r.ts }})</span></dd>
+    <dt>method</dt><dd>{{ r.method or '—' }}</dd>
+    <dt>HTTP</dt><dd>{{ r.http_method }} {{ r.path }} → {{ r.http_status }}</dd>
+    <dt>ip</dt><dd>{{ r.ip }}</dd>
+    <dt>user</dt><dd>{{ ulink(r.user_id) }}</dd>
+    <dt>response code</dt><dd>{{ r.resp_code }}</dd>
+    <dt>duration</dt><dd>{{ r.duration_ms }} ms</dd>
+    {% if r.note %}<dt>note</dt><dd class="mono">{{ r.note }}</dd>{% endif %}
+  </dl>
+</div>
+{% if r.error %}<h2>Error / traceback</h2><pre>{{ r.error }}</pre>{% endif %}
+<h2>Decrypted params</h2>
+{% if params %}
+<table class="t compact">
+  {% for k, v in params.items() %}<tr><th>{{ k }}</th><td class="wrap mono">{{ v|trunc(3000) }}</td></tr>{% endfor %}
+</table>
+{% else %}<p class="muted">none</p>{% endif %}
+<details><summary>plain request body</summary><pre>{{ r.req_plain }}</pre></details>
+<details><summary>raw (encrypted) body</summary><pre>{{ r.req_body }}</pre></details>
+<h2>Response</h2>
+<pre>{{ r.resp_json|jpretty }}</pre>
+<h2>Request headers</h2>
+{% if headers %}<table class="t compact">{% for k, v in headers.items() %}<tr><th>{{ k }}</th><td class="wrap mono">{{ v }}</td></tr>{% endfor %}</table>
+{% else %}<p class="muted">none</p>{% endif %}
+{% endblock %}

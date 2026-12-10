@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title ~ ' · ' if title }}Pixelz admin</title>
+<link rel="stylesheet" href="/admin/static/admin.css">
+<script src="/admin/static/admin.js" defer></script>
+</head>
+<body data-game-now="{{ game_now }}">
+<header class="topbar">
+  <button class="navtoggle" type="button" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">☰</button>
+  <a class="brand" href="/admin/">Pixelz admin</a>
+  <span class="clock" title="game clock = real clock + time_offset (UTC)">
+    game {{ game_now|ts }} UTC{% if time_offset %} <span class="badge warn">offset {{ time_offset|duration }}</span>{% endif %}
+  </span>
+  {% if maintenance %}<a class="badge bad" href="/admin/settings#quick">MAINTENANCE</a>{% endif %}
+  {% if version_state != 'open' %}<a class="badge warn" href="/admin/settings#quick">versionState={{ version_state }}</a>{% endif %}
+  <span class="who">{{ admin_user }}</span>
+</header>
+<nav class="sidebar">
+  {% for group, items in nav %}
+  <div class="navgroup">{{ group }}</div>
+  {% for href, label in items %}
+  <a href="{{ href }}" class="{{ 'on' if (href.rstrip('/') or '/admin') == active }}">{{ label }}</a>
+  {% endfor %}
+  {% endfor %}
+</nav>
+<main>
+  {% if msg %}<div class="flash ok">{{ msg }}</div>{% endif %}
+  {% if err %}<div class="flash bad">{{ err }}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% from "_m.html" import postbtn, ulink with context %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="cards">
+  <div class="card"><div class="n">{{ stats.total }}</div><div class="l">players total</div></div>
+  <div class="card"><div class="n">{{ stats.online }}</div><div class="l">online (seen &lt; 5 min)</div></div>
+  <div class="card"><div class="n">{{ stats.active24 }}</div><div class="l">active 24 h</div></div>
+  <div class="card"><div class="n">{{ stats.new_today }}</div><div class="l">new today (UTC)</div></div>
+  <div class="card"><div class="n">{{ stats.banned }}</div><div class="l">banned</div></div>
+  <div class="card"><a href="/admin/orders?status=0"><div class="n">{{ stats.pending_orders }}</div></a><div class="l">pending orders (charge_mode={{ charge_mode }})</div></div>
+  <div class="card"><a href="/admin/grants"><div class="n">{{ stats.pending_grants }}</div></a><div class="l">undelivered web grants</div></div>
+</div>
+
+<div class="grid">
+  <div class="panel">
+    <h2>Server clock</h2>
+    <dl class="kv">
+      <dt>real UTC</dt><dd class="mono">{{ real_now|ts }} <span class="muted">({{ real_now }})</span></dd>
+      <dt>time_offset</dt><dd class="mono">{{ time_offset }} s {% if time_offset %}({{ time_offset|duration }}){% endif %}</dd>
+      <dt>game clock</dt><dd class="mono"><b>{{ game_now|ts }}</b> <span class="muted">({{ game_now }})</span></dd>
+      <dt>versionState</dt><dd>{{ version_state }}</dd>
+      <dt>maintenance</dt><dd>
+        {% if maintenance %}<span class="badge bad">ON</span> {{ postbtn('/admin/quick/maintenance', 'Turn off', fields={'on': ''}) }}
+        {% else %}<span class="badge ok">off</span> {{ postbtn('/admin/quick/maintenance', 'Turn on', confirm='Reject all game calls except login with -899?', cls='danger', fields={'on': '1'}) }}{% endif %}
+      </dd>
+    </dl>
+    <p class="small"><a href="/admin/settings#quick">change clock / state →</a></p>
+  </div>
+
+  <div class="panel">
+    <h2>Season</h2>
+    <dl class="kv">
+      <dt>current</dt><dd><b>#{{ season.seasonNo }}</b> · week {{ season.curWeek }}</dd>
+      <dt>window</dt><dd class="mono small">{{ season.seasonST|ts }} → {{ season.seasonET|ts }}</dd>
+      <dt>ends in</dt><dd>{{ (season.seasonET - game_now)|duration }}</dd>
+      <dt>next</dt><dd>#{{ next_season.seasonNo }} from {{ next_season.seasonST|ts }}</dd>
+    </dl>
+    <p class="small"><a href="/admin/calendar">calendar & overrides →</a></p>
+  </div>
+
+  <div class="panel">
+    <h2>Events now</h2>
+    {% for label, e in [('Festival', fest), ('Lottery', lot)] %}
+      <div><b>{{ label }}:</b>
+      {% if e %}<a href="/admin/events/{{ e.id }}">{{ e.title }}</a> <span class="badge ok">active</span>
+        <span class="small muted">until {{ e.endat|ts }} ({{ (e.endat - game_now)|duration }} left)</span>
+      {% else %}<span class="muted">none</span>{% endif %}</div>
+    {% endfor %}
+    {% if upcoming %}<h3>Upcoming</h3>
+    <ul class="small">{% for e in upcoming %}<li><a href="/admin/events/{{ e.id }}">{{ e.kind }}: {{ e.title }}</a> — {{ e.startat|ts }} ({{ e.startat|ago(game_now) }})</li>{% endfor %}</ul>
+    {% endif %}
+    <p class="small"><a href="/admin/events">manage events →</a></p>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="panel">
+    <h2>Requests last 24 h</h2>
+    <table class="t compact">
+      {% for c, n in cat_rows %}
+      <tr><td><a class="cat-{{ c }}" href="/admin/requests?cat={{ c }}">{{ c }}</a></td><td class="num">{{ n }}</td>
+        <td style="width:50%"><div class="bar" style="width: {{ (100 * n / cat_max)|round(1) }}%"></div></td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  <div class="panel">
+    <h2>Top methods 24 h</h2>
+    <table class="t compact">
+      <tr><th>method</th><th class="num">calls</th><th class="num">avg ms</th></tr>
+      {% for r in top_methods %}<tr><td><a href="/admin/requests?method={{ r.method|urlencode }}">{{ r.method }}</a></td><td class="num">{{ r.c }}</td><td class="num">{{ '%.1f'|format(r.ms or 0) }}</td></tr>
+      {% else %}<tr><td colspan="3" class="muted">no traffic</td></tr>{% endfor %}
+    </table>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Latest problems <a class="small" href="/admin/requests/attention">(grouped view)</a></h2>
+  <div class="tablewrap"><table class="t compact">
+    <tr><th>#</th><th>time</th><th>category</th><th>method</th><th>user</th><th>detail</th></tr>
+    {% for r in latest_bad %}
+    <tr><td><a href="/admin/requests/{{ r.id }}">{{ r.id }}</a></td><td class="nowrap">{{ r.ts|ts }}</td>
+      <td class="cat-{{ r.category }}">{{ r.category }}</td><td>{{ r.method or r.path }}</td><td>{{ ulink(r.user_id) }}</td>
+      <td class="wrap small">{{ (r.error or r.note or '')|trunc(160) }}</td></tr>
+    {% else %}<tr><td colspan="6" class="muted">nothing — all good</td></tr>{% endfor %}
+  </table></div>
+</div>
+
+<div class="grid">
+  <div class="panel">
+    <h2>Recently seen players</h2>
+    <table class="t compact">
+      <tr><th>id</th><th>name</th><th>lvl</th><th>last seen</th></tr>
+      {% for u in recent_users %}<tr><td>{{ ulink(u.id) }}</td><td>{{ u.display_name }}</td><td>{{ u.level }}</td><td>{{ u.last_seen|ago(game_now) }}</td></tr>
+      {% else %}<tr><td colspan="4" class="muted">no players yet</td></tr>{% endfor %}
+    </table>
+  </div>
+  <div class="panel">
+    <h2>Recent admin actions</h2>
+    <table class="t compact">
+      {% for a in audit_rows %}<tr><td class="nowrap small">{{ a.ts|ts }}</td><td>{{ a.action }}</td><td>{{ a.target }}</td></tr>
+      {% else %}<tr><td class="muted">none</td></tr>{% endfor %}
+    </table>
+    <p class="small"><a href="/admin/audit">full audit log →</a></p>
+  </div>
+</div>
+{% endblock %}

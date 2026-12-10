@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "_m.html" import csrf_field with context %}
+{% block content %}
+<h1>{{ label }} — <a href="/admin/players/{{ u.id }}?tab=saves">{{ u.display_name or u.id }}</a>
+  {% if hid %}<span class="badge warn">history #{{ hid }} (read-only)</span>{% endif %}</h1>
+{% if not row %}<div class="flash warn">No save in this slot.</div>{% else %}
+<div class="panel">
+  <dl class="kv">
+    <dt>updated</dt><dd>{{ row.updatedat|ts }}</dd><dt>level</dt><dd>{{ row.level }}</dd>
+    <dt>records</dt><dd>{{ total }}{% if q %} ({{ recs|length }} shown){% endif %}</dd>
+    <dt>uid prefixes</dt><dd>{{ uids|join(', ') }}{% if uids and uids != [u.id|string] %} <span class="badge warn">differs from player id</span>{% endif %}</dd>
+    {% if hid %}<dt>source</dt><dd>{{ row.source }}</dd>{% endif %}
+  </dl>
+  <div class="actions" style="margin-top:8px">
+    <a class="btn" href="/admin/players/{{ u.id }}/save/{{ slot }}/download{{ '?hid=%d'|format(hid) if hid }}">⬇ Download</a>
+    {% if hid %}
+    <form method="post" action="/admin/players/{{ u.id }}/save/{{ slot }}/restore" class="inline" data-confirm="Restore this version into the slot?">
+      {{ csrf_field() }}<input type="hidden" name="hid" value="{{ hid }}"><input type="hidden" name="target" value="{{ slot }}">
+      <button class="primary">Restore this version</button></form>
+    {% endif %}
+  </div>
+</div>
+<form class="row" method="get" style="margin-bottom:10px">
+  {% if hid %}<input type="hidden" name="hid" value="{{ hid }}">{% endif %}
+  <label>filter key / value <input name="q" value="{{ q }}" autofocus></label><button>Filter</button>
+</form>
+<div class="tablewrap"><table class="t compact">
+  <tr><th>#</th><th>key</th><th>value</th>{% if not hid %}<th></th>{% endif %}</tr>
+  {% for r in recs %}
+  <tr>
+    <td class="small muted">{{ r.i }}</td>
+    {% if r.key is none %}
+      <td colspan="2" class="wrap mono small"><span class="badge warn">unparsed</span> {{ r.raw|trunc(500) }}</td>{% if not hid %}<td></td>{% endif %}
+    {% elif hid %}
+      <td class="mono">{{ r.key }}</td><td class="wrap mono small">{{ r.value }}</td>
+    {% else %}
+      <td class="mono">{{ r.key }}{% if r.uid != u.id|string %} <span class="badge warn">uid {{ r.uid }}</span>{% endif %}</td>
+      <td style="width:65%"><form method="post" action="/admin/players/{{ u.id }}/save/{{ slot }}/record" class="row">
+        {{ csrf_field() }}<input type="hidden" name="key" value="{{ r.key }}"><input type="hidden" name="i" value="{{ r.i }}"><input type="hidden" name="q" value="{{ q }}">
+        <textarea name="value" rows="1" style="min-height:30px;flex:1">{{ r.value }}</textarea><button class="small">Save</button></form></td>
+      <td><form method="post" action="/admin/players/{{ u.id }}/save/{{ slot }}/record" class="inline" data-confirm="Delete record {{ r.key }}?">
+        {{ csrf_field() }}<input type="hidden" name="key" value="{{ r.key }}"><input type="hidden" name="i" value="{{ r.i }}"><input type="hidden" name="op" value="delete"><input type="hidden" name="q" value="{{ q }}">
+        <button class="small danger">×</button></form></td>
+    {% endif %}
+  </tr>
+  {% endfor %}
+</table></div>
+{% if not hid %}
+<div class="panel" style="margin-top:12px">
+  <h2>Add record</h2>
+  <form method="post" action="/admin/players/{{ u.id }}/save/{{ slot }}/record" class="row">
+    {{ csrf_field() }}<label>key <input name="key"></label><label style="flex:1">value <input name="value" class="wide"></label>
+    <button class="primary">Add / set</button>
+  </form>
+  <p class="small muted">Every edit writes a new history version (source admin:record). The client only sees it after downloading the save (server_command mustBackDb).</p>
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

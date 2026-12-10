@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>SQL console <span class="muted small">(read-only connection)</span></h1>
+<form method="get" class="panel stack">
+  <textarea name="q" rows="5" autofocus>{{ q }}</textarea>
+  <div class="row"><label>max rows <input type="number" name="limit" value="{{ limit }}"></label><button class="primary">Run</button>
+    <span class="small muted">tables: {% for t in tables %}<a href="?q={{ ('SELECT * FROM \"' ~ t ~ '\" LIMIT 50')|urlencode }}">{{ t }}</a>{{ ', ' if not loop.last }}{% endfor %}</span></div>
+</form>
+{% if sql_err %}<div class="flash bad">{{ sql_err }}</div>{% endif %}
+{% if cols %}
+<p class="small muted">{{ rows|length }} row(s) in {{ took }} ms</p>
+<div class="tablewrap"><table class="t compact">
+  <tr>{% for c in cols %}<th>{{ c }}</th>{% endfor %}</tr>
+  {% for r in rows %}<tr>{% for v in r %}<td class="wrap small">{% if v is none %}<span class="muted">NULL</span>{% else %}{{ v|trunc(300) }}{% endif %}</td>{% endfor %}</tr>{% endfor %}
+</table></div>
+{% elif q and not sql_err %}<p class="muted">statement ran, no result set ({{ took }} ms)</p>{% endif %}
+{% endblock %}
