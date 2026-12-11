@@ -40,7 +40,7 @@
 > | `keys\` | 🔑 The APK signing key (needed to change the address and to update the installed game) |
 > | `README.md` / `README_RU.md` | 📖 Step-by-step guide: PC setup, network, APK address, 3 ways to install, troubleshooting |
 >
-> SHA-256: `86ec81e1fa578573d858ddf96455a098d152d73101debcb84a8948bedef7f2ec`
+> SHA-256: `465b9a78f49a11e0593785eb010d8da197407c2cc72cc4677741c0e756fd2806`
 
 ---
 
