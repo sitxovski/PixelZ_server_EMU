@@ -1,37 +1,37 @@
 {
   "gifts": [
-    {"key": "ny_g1", "date": "12.6",  "rewards": [{"name": "other56", "count": "30"}, {"name": "other3", "count": "5000"}]},
-    {"key": "ny_g2", "date": "12.10", "rewards": [{"name": "other32", "count": "2"}, {"name": "other56", "count": "30"}]},
-    {"key": "ny_g3", "date": "12.15", "rewards": [{"name": "other56", "count": "50"}, {"name": "other14", "count": "3"}]},
-    {"key": "ny_g4", "date": "12.20", "rewards": [{"name": "other20", "count": "1"}, {"name": "other56", "count": "30"}]},
-    {"key": "ny_g5", "date": "12.24", "rewards": [{"name": "other57", "count": "3"}, {"name": "other2", "count": "50"}]},
-    {"key": "ny_g6", "date": "12.25", "rewards": [{"name": "other53", "count": "1"}, {"name": "other56", "count": "50"}]},
-    {"key": "ny_g7", "date": "12.28", "rewards": [{"name": "other66", "count": "1"}, {"name": "other56", "count": "30"}]},
-    {"key": "ny_g8", "date": "12.31", "rewards": [{"name": "other57", "count": "5"}, {"name": "other2", "count": "100"}, {"name": "other38", "count": "1"}]}
+    {"key": "nyg1", "date": "12.6",  "rewards": [{"name": "other56", "count": "30"}, {"name": "other3", "count": "5000"}]},
+    {"key": "nyg2", "date": "12.10", "rewards": [{"name": "other32", "count": "2"}, {"name": "other56", "count": "30"}]},
+    {"key": "nyg3", "date": "12.15", "rewards": [{"name": "other56", "count": "50"}, {"name": "other14", "count": "3"}]},
+    {"key": "nyg4", "date": "12.20", "rewards": [{"name": "other20", "count": "1"}, {"name": "other56", "count": "30"}]},
+    {"key": "nyg5", "date": "12.24", "rewards": [{"name": "other57", "count": "3"}, {"name": "other2", "count": "50"}]},
+    {"key": "nyg6", "date": "12.25", "rewards": [{"name": "other53", "count": "1"}, {"name": "other56", "count": "50"}]},
+    {"key": "nyg7", "date": "12.28", "rewards": [{"name": "other66", "count": "1"}, {"name": "other56", "count": "30"}]},
+    {"key": "nyg8", "date": "12.31", "rewards": [{"name": "other57", "count": "5"}, {"name": "other2", "count": "100"}, {"name": "other38", "count": "1"}]}
   ],
   "recharges": [
-    {"key": "ny_r1", "charge": "charge_6", "amount": "3", "rewards": [{"name": "other57", "count": "2"}, {"name": "other56", "count": "20"}]},
-    {"key": "ny_r2", "charge": "charge_1", "amount": "2", "rewards": [{"name": "other57", "count": "5"}, {"name": "other33", "count": "1"}]},
-    {"key": "ny_r3", "charge": "charge_2", "amount": "1", "rewards": [{"name": "other57", "count": "10"}, {"name": "other21", "count": "1"}]}
+    {"key": "nyr1", "charge": "charge_6", "amount": "3", "rewards": [{"name": "other57", "count": "2"}, {"name": "other56", "count": "20"}]},
+    {"key": "nyr2", "charge": "charge_1", "amount": "2", "rewards": [{"name": "other57", "count": "5"}, {"name": "other33", "count": "1"}]},
+    {"key": "nyr3", "charge": "charge_2", "amount": "1", "rewards": [{"name": "other57", "count": "10"}, {"name": "other21", "count": "1"}]}
   ],
   "tasks": {"tasks": "1,2,5,6,7,10,12,13,17,20"},
   "shop": [
-    {"key": "ny_s1", "price": "5000",  "discount": "",   "amount": "3", "reset": "1", "price_type": "2", "level": "", "rewards": [{"name": "other56", "count": "20"}]},
-    {"key": "ny_s2", "price": "30",    "discount": "",   "amount": "2", "reset": "1", "price_type": "1", "level": "", "rewards": [{"name": "other32", "count": "1"}]},
-    {"key": "ny_s3", "price": "10000", "discount": "",   "amount": "1", "reset": "1", "price_type": "2", "level": "", "rewards": [{"name": "other10", "count": "2"}]},
-    {"key": "ny_s4", "price": "20",    "discount": "",   "amount": "1", "reset": "1", "price_type": "1", "level": "", "rewards": [{"name": "other37", "count": "1"}]},
-    {"key": "ny_s5", "price": "50",    "discount": "40", "amount": "5", "reset": "0", "price_type": "1", "level": "", "rewards": [{"name": "other57", "count": "1"}]}
+    {"key": "nys1", "price": "5000",  "discount": "",   "amount": "3", "reset": "1", "price_type": "2", "level": "", "rewards": [{"name": "other56", "count": "20"}]},
+    {"key": "nys2", "price": "30",    "discount": "",   "amount": "2", "reset": "1", "price_type": "1", "level": "", "rewards": [{"name": "other32", "count": "1"}]},
+    {"key": "nys3", "price": "10000", "discount": "",   "amount": "1", "reset": "1", "price_type": "2", "level": "", "rewards": [{"name": "other10", "count": "2"}]},
+    {"key": "nys4", "price": "20",    "discount": "",   "amount": "1", "reset": "1", "price_type": "1", "level": "", "rewards": [{"name": "other37", "count": "1"}]},
+    {"key": "nys5", "price": "50",    "discount": "40", "amount": "5", "reset": "0", "price_type": "1", "level": "", "rewards": [{"name": "other57", "count": "1"}]}
   ],
   "exchange": [
-    {"key": "ny_e1",  "price": "20",  "discount": "", "amount": "5", "reset": "1", "price_type": "4", "level": "",   "rewards": [{"name": "other3", "count": "8000"}]},
-    {"key": "ny_e2",  "price": "40",  "discount": "", "amount": "5", "reset": "0", "price_type": "4", "level": "",   "rewards": [{"name": "other33", "count": "1"}]},
-    {"key": "ny_e3",  "price": "60",  "discount": "", "amount": "3", "reset": "0", "price_type": "4", "level": "",   "rewards": [{"name": "other20", "count": "1"}]},
-    {"key": "ny_e4",  "price": "80",  "discount": "", "amount": "3", "reset": "0", "price_type": "4", "level": "",   "rewards": [{"name": "other52", "count": "1"}]},
-    {"key": "ny_e5",  "price": "120", "discount": "", "amount": "2", "reset": "0", "price_type": "4", "level": "",   "rewards": [{"name": "other66", "count": "1"}]},
-    {"key": "ny_e6",  "price": "10",  "discount": "", "amount": "2", "reset": "0", "price_type": "5", "level": "",   "rewards": [{"name": "other38", "count": "1"}]},
-    {"key": "ny_e7",  "price": "10",  "discount": "", "amount": "2", "reset": "0", "price_type": "5", "level": "",   "rewards": [{"name": "other39", "count": "1"}]},
-    {"key": "ny_e8",  "price": "20",  "discount": "", "amount": "1", "reset": "0", "price_type": "5", "level": "",   "rewards": [{"name": "other53", "count": "1"}]},
-    {"key": "ny_e9",  "price": "25",  "discount": "", "amount": "1", "reset": "0", "price_type": "5", "level": "10", "rewards": [{"name": "pet13_0_1", "count": "1"}]},
-    {"key": "ny_e10", "price": "30",  "discount": "", "amount": "1", "reset": "0", "price_type": "5", "level": "",   "rewards": [{"name": "other48", "count": "1"}]}
+    {"key": "nye1",  "price": "20",  "discount": "", "amount": "5", "reset": "1", "price_type": "4", "level": "",   "rewards": [{"name": "other3", "count": "8000"}]},
+    {"key": "nye2",  "price": "40",  "discount": "", "amount": "5", "reset": "0", "price_type": "4", "level": "",   "rewards": [{"name": "other33", "count": "1"}]},
+    {"key": "nye3",  "price": "60",  "discount": "", "amount": "3", "reset": "0", "price_type": "4", "level": "",   "rewards": [{"name": "other20", "count": "1"}]},
+    {"key": "nye4",  "price": "80",  "discount": "", "amount": "3", "reset": "0", "price_type": "4", "level": "",   "rewards": [{"name": "other52", "count": "1"}]},
+    {"key": "nye5",  "price": "120", "discount": "", "amount": "2", "reset": "0", "price_type": "4", "level": "",   "rewards": [{"name": "other66", "count": "1"}]},
+    {"key": "nye6",  "price": "10",  "discount": "", "amount": "2", "reset": "0", "price_type": "5", "level": "",   "rewards": [{"name": "other38", "count": "1"}]},
+    {"key": "nye7",  "price": "10",  "discount": "", "amount": "2", "reset": "0", "price_type": "5", "level": "",   "rewards": [{"name": "other39", "count": "1"}]},
+    {"key": "nye8",  "price": "20",  "discount": "", "amount": "1", "reset": "0", "price_type": "5", "level": "",   "rewards": [{"name": "other53", "count": "1"}]},
+    {"key": "nye9",  "price": "25",  "discount": "", "amount": "1", "reset": "0", "price_type": "5", "level": "10", "rewards": [{"name": "pet13_0_1", "count": "1"}]},
+    {"key": "nye10", "price": "30",  "discount": "", "amount": "1", "reset": "0", "price_type": "5", "level": "",   "rewards": [{"name": "other48", "count": "1"}]}
   ]
 }

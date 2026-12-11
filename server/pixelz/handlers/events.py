@@ -6,6 +6,7 @@ Festival: new instance needs startat > previous endat (client wipes progress). L
 Everything per-player (claims, draws, purchases) is client-side; the server only serves the config.
 """
 import datetime as _dt
+import re
 
 from .. import db
 from ..registry import api
@@ -24,6 +25,8 @@ LIST_KEYS = {
     "festival": ("gifts", "recharges", "tasks", "shop", "exchange"),
     "lottery": ("gifts", "recharges", "tasks", "shop", "exchange", "equipmentes", "rebates"),
 }
+_KEY_BAD = re.compile(r"[^A-Za-z0-9]")   # see normalize(): client save format is key_state|key_state
+
 ITEM_FIELDS = {
     "gifts": ("key", "date", "rewards"),
     "recharges": ("key", "charge", "amount", "rewards"),
@@ -66,6 +69,17 @@ def normalize(kind: str, payload: dict):
                                         for r in (it.get("rewards") or [])]
                 elif f in it:
                     clean[f] = _s(it[f])
+            if clean.get("key"):
+                # The client stores claim/purchase state locally as "key_state|key_state" and parses it with
+                # Split('|') then Split('_')[0] / [1] (AutoSellActivityObj.initAutoSellFeedbackListObj @0x29286DC,
+                # same pattern for gifts/recharges/shop/exchange). A key containing '_' or '|' never matches its
+                # saved state, so every reload shows the reward as unclaimed again (infinite rewards, found
+                # 2026-12-11). Keys are therefore reduced to [A-Za-z0-9].
+                safe = _KEY_BAD.sub("", clean["key"])
+                if safe != clean["key"]:
+                    warn.append("%s: key %r -> %r (only letters and digits survive the client's save format)"
+                                % (lk, clean["key"], safe))
+                    clean["key"] = safe
             for f in ("key",):
                 if not clean.get(f):
                     warn.append("%s: item without key skipped" % lk)

@@ -286,6 +286,8 @@ Holiday ("festival") activity config. Static analysis of client v1.070 (`libil2c
    - `shop` **and** `exchange` must both be present (0x294E03C/0x294E058).
 5. Daily refresh: `SaveUtil.loadHolidayShopOrChangeRefreshTime` + `MyHttpUtil.checkSkipOneDayUseTime(saved, gb_server_time)`. On a new day it resets the counters of items with `reset=="1"` and saves `timeToStr(gb_server_time)` (culture `DateTime.ToString`, local only). Then `V_Activity_Holiday_UI$$openEnterBtn` @0x20A5A40 shows the event button.
 
+**Item keys must be `[A-Za-z0-9]` only (confirmed 2026-12-11).** The client keeps per-item claim/purchase state in local prefs as `key_state|key_state…` (e.g. `autoSell_feedback_about` = `f1_1|f2_0`) and parses it with `Split('|')`, then `Split('_')` taking `[0]` as the key and `[1]` as the state (`AutoSellActivityObj$$initAutoSellFeedbackListObj` @0x29286DC: `Split(0x7c)` then `Split(0x5f)`; the gift/recharge/shop/exchange lists use the same SaveUtil pattern). A key such as `nyl_f1` is looked up as `nyl`, never matches, and the reward shows as unclaimed after every reload (`Map_99X_Load.Start` → `getLottery`/`getFestival` → `Init`) — observed live: lottery rebates re-claimed every ~10 min while the cloud save kept `nyl_f1_1|…`. The server strips everything except letters and digits from keys (`handlers/events.py normalize`).
+
 **Nested shapes** (mapped with `JsonMapper.ToObject<T>` on each array element. **All DTO members are C# `string`**, so every value must be a JSON *string*: a JSON number put into a string member throws `JsonException` in LitJson and kills the whole festival. Duplicate `key` values in one list throw from `Dictionary.Add`.)
 
 `gifts[]` → `HolidayLoginGiftData` (`initHolidayLoginGiftListObj` @0x294E1B8):
@@ -470,6 +472,76 @@ Festival quest rewards (`UI_HolidayQuestItem$$clickGetBtn` @0x2B3AA94): `reward_
   - `s_s_info` (required, string),
   - `displayName` (optional).
 - On transport failure: "通信失败,请确保网络通畅". A `code != 0` goes through generic Request handling. An unknown userid should still return defaults rather than an error (guess, safest).
+
+## Public profile string formats
+Exact formats of the public profile strings (`user.savePlayerData` upload = `game.getOtherPlayerData` reply).
+Sources: producer `MyHttpUtil.updateMyData` @0x1B8AB7C; consumers `V_Gameing_UI_Root_3.showOtherPlayerInfo` @0x2C11374,
+`openOtherPlayerBaseCityInfo` @0x2C0AF0C, `getOtherPlayerItemSaveStr` @0x2C165F4, `OtherPlayerObj.readLocalData` @0x295ACE4 /
+`initEquip` @0x295BAA4, item parser `CollectObj..ctor(key,count,saveInfoArr)` @0x2920398; live samples in
+`captures/net_session_2.flows.jsonl` (a level-43 player, the owner's level 4-6 uploads). Field offsets from `dump.cs`.
+Bot generator implementing all of this: `server/pixelz/bot_profiles.py` (self-check `server/tests/test_bot_profiles.py`).
+
+**General parsing.** Values are `ToString()`'d (JSON `null` crashes → use `"null"`). Item fields are read with
+`Util.getValInArr(arr, idx)` @0x1B808C8, which returns `"0"` for a missing index — so short records are tolerated, but a
+non-numeric value in an `Int32.Parse` / `Single.Parse` field throws. Floats are written with the device culture
+(`ObscuredFloat.ToString`) and parsed with `Single.Parse` (culture-sensitive): always send `.` decimals.
+
+**base_info** = `name|shelterLv|level|achievements×10|difficulty,chapter|science|bFloor|deepHole|survivors` (9 fields):
+`MyGameGolbal.playerObj.playerName` (`NULL`/`""` = no name → client shows a default) | `sysObj.curBaseCityLevel` |
+`playerObj.curLevel` | `MyGameGolbal.Achieve_get_count × 10` | `getCurDifficultProcessId`,`getChapterProcessId` |
+`scienceListObj.getAllPointCount` | `sysObj.curMiJingBFloorLevel` (zombie HQ floor, live start value 4) |
+`getCurDeepHole1000ProcessId` (endless abyss) | `sysObj.curBaseCitySurvivorCount`.
+Live: `NULL|1|5|170|1,2|0|4|1|0` (lv5), `…|10|43|1450|3,1|48|12|22|19` (lv43). `openOtherPlayerBaseCityInfo` Int32-parses the
+numbers and splits field 4 on `,`; `OtherPlayerObj.readLocalData` Int32-parses the level and loads GDE `level<N>`
+(PlayerRoot level1..221 exist) — the level must exist in GDE. Limits: 11 difficulties × 21 chapters (GDE `chapter_<d>_<n>`,
+`Consts.const_cur_version_dif_*_chapter_open_number` 17/19/21), shelter ≤ 40, max player level 220 (`Consts` @0x1B36A64).
+
+**prop_info** = `level|atk|def|maxHp|dodge|hit|crit|critDmg` — PlayerObj `curLevel`(0x20) `curAtk`(0x2A8) `curDef`(0x2D0)
+`maxHp`(0x160) | ObscuredFloat `curShanbiRate`(0x340) `curMingzhongRate`(0x2F8) `curCrticalRate`(0x310)
+`curCrticalDamageRate`(0x328). showOtherPlayerInfo splits on `|` and `Single.Parse`s fields 4-7. Base values: crit = GDE
+`level<N>.crtical` (0.01), critDmg starts at 0.2 (lv5 live `…|0.01|0.21`).
+
+**weapon_list** = 4 slots `near|usp|ak|inHand`, **equip_list** = 7 slots `clothes|shose|pants|hat|armor|null|null`
+(EquipRoot types 0/1/2 and 11..15; slots 6-7 always `null` live). Each slot `null` or `<itemKey>*<localKey>`.
+Slot 4 of weapon_list is the weapon in hand — a copy of one of slots 1-3 (live `near1_1_1…|usp1_1_4…|null|usp1_1_4…`).
+- `itemKey` = `<base>_<itemLevel>_<rarity>`; GDE has only `<base>_<itemLevel>_1` (ItemRoot) and `eq_<base>_<itemLevel>_1`
+  (EquipRoot) — `ClacUtil.ClacTrueEquipBaseData` @0x1B34300 rebuilds `eq_…_1` and scales stats by rarity
+  (`Consts.atkProRef/hpProRef/defProRef` float arrays, values not extracted). Rarities seen: 1, 2, 4, 5, 6 (7 exists: epic
+  ranges below). Item level must be ≤ player level (live).
+- `localKey` = `<yyyyMMdd>^<n>` from `Util.genItemLocalKey` @0x1B7EB44: acquisition date + per-day counter
+  (`item_local_key_idx`, reset daily). Live counters 103..958. The pair `key*local` must be unique.
+
+**item_about_list_1/_2/_3**: `|`-joined detail records ending with `end`. `_1` = pet, pet 2, kit, body tools, weapons
+(each weapon followed by its socketed stone record), wing; `_2` = equipment (+ stones); `_3` = guess: mech (ji jia) parts (always `end`
+live). The client rebuilds `item_about_list = _1|_2|_3` and finds each slot's record with `getOtherPlayerItemSaveStr`:
+split on `*`, match `[0] == key` and `[2] == local` (stones: `[2] == stone local key`). A slot without a matching record
+breaks the view. Record layouts (`*`-separated, `[i]` = `saveInfoArr` index in `CollectObj..ctor`):
+- weapon / equipment (17): `[0]` key `[1]` 1 `[2]` local `[3]` 0/1 (guess: lock flag; 1 seen on weapons only) `[4]`
+  socketed stone local key or 0 `[5]` 0 `[6..8]` epic1..3 `[9..10]` s_epic1..2 (`GDEItemRootData.set_epic1..s_epic2`)
+  `[11..14]` 0 `[15]` rock local keys `0#0#0#0` (`#`-split, 4 sockets) `[16]` rock-epic levels `a#b#c#d#e` (Int32 1..3 →
+  GDE `rock_epic_<1..5>_<lv>`, `genRockEpic` for rarity ≥ 6) or `0`.
+- stone (6): `stone<N>_0_<r>*1*<local>*stone_<4000+N>_<lv>*1*0` — `[3]` StoneRoot affix key, `[4]` "1" = socketed.
+- pet (14): `pet<N>_0_<r>*1*<local>*0*0*0*e1*e2*e3*s1*s2*<skills>*<isLevelUpPet>*<isRedPet2>`; skills `a#b#c`, slot i
+  holds a `p_s_*` key with PetSkillRoot `min_rarity` 5/6/7 or `0`. Live: `p_s_1#0#0` (r5), `0#0#0` (r4).
+- body tool (12): `bodyTool<N>_0_<r>*1*<local>*<toolLv>*0*<exp>*e1*e2*e3*s1*s2*0`; `[3]` → GDE BodyToolRoot
+  `bodyTool<N>_<toolLv>`, `[5]` total exp within that level's `[exp, next_exp)` (`exp_7` columns for rarity 7).
+  Live: `bodyTool3_0_5*…*10*0*1900*…` (lv10 range 1800..2125).
+- Epic keys `epic_<type>_<lv>` (EquipEpicRoot); types < 1000 in `[6..8]`, ≥ 1000 ("super") in `[9..10]`. Epic level
+  range by item rarity: r4 1-2, r5 3-7, r6 5-8, r7 8-10 (`Consts.const_rarity_N_epic_level_min/max`). Live counts: r4 1,
+  r5 2-3 (+0-1 super), r6 3 (+0-2 super). Type-per-slot pools in bot_profiles.py are a guess from live items +
+  `use_in_part`.
+
+**pet_info / pet_info_2** = `null` or `<petKey>*<local>` (curPet 0x840 / curPet2 0x848 `data_key*local_key`).
+**bodyTool_info** = `null` or `key*local|key*local` (`SaveUtil.loadBodyToolList`). **follower_info** = `null` or
+`<FollowerFight_All_Pb name>*<follower level>` (`Farmer`/`Girl_Hunter`/`Cowboy`, `MyGameGolbal.curFollowerFightObj`, GDE
+`<name>_level_<n>` 1..220). **kit_info**, **wing_info** = `null` (format with data not captured). **ji_jia_list** = 8 slots,
+`null` each. **eq_break_info** = 6 groups `a|b|c|d` joined by `#` (`SaveUtil.loadEqBreakAbout`, parsed by
+`EqBreakListObj..ctor` only if ≠ `"0"`). **player_skin** = int (Int32.Parse, texture `player_skin_<n>`). **skin_info** =
+12 comma ints. **s_s_info** = string (`SaveUtil.loadSSurvivorAbout`, `""` live). **nameFlag** = `<0|1>,<title id>…`.
+
+Unlock levels (`Consts..cctor` @0x1B36A64, `.rodata` values): body tool 20, 2nd body tool 28, eq-break 24, kit 55,
+core 62, ji jia 70, game jewel 73, wing 80, rock socket 4 at 85, guild 18, world boss 35. Not found (guesses used by the bot
+generator): first pet ~6 (live owner got a pet at 6), follower ~15, stones ~15.
 
 ### game.getServerTime  ✅ captured (7)
 - client: `MyHttpUtil$$getServerTime`, `MyHttpUtil$$checkSkipOneDay`

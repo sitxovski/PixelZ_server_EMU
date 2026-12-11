@@ -29,6 +29,8 @@ Holiday ("festival") activity config. Static analysis of client v1.070 (`libil2c
    - `shop` **and** `exchange` must both be present (0x294E03C/0x294E058).
 5. Daily refresh: `SaveUtil.loadHolidayShopOrChangeRefreshTime` + `MyHttpUtil.checkSkipOneDayUseTime(saved, gb_server_time)`. On a new day it resets the counters of items with `reset=="1"` and saves `timeToStr(gb_server_time)` (culture `DateTime.ToString`, local only). Then `V_Activity_Holiday_UI$$openEnterBtn` @0x20A5A40 shows the event button.
 
+**Item keys must be `[A-Za-z0-9]` only (confirmed 2026-12-11).** The client keeps per-item claim/purchase state in local prefs as `key_state|key_state…` (e.g. `autoSell_feedback_about` = `f1_1|f2_0`) and parses it with `Split('|')`, then `Split('_')` taking `[0]` as the key and `[1]` as the state (`AutoSellActivityObj$$initAutoSellFeedbackListObj` @0x29286DC: `Split(0x7c)` then `Split(0x5f)`; the gift/recharge/shop/exchange lists use the same SaveUtil pattern). A key such as `nyl_f1` is looked up as `nyl`, never matches, and the reward shows as unclaimed after every reload (`Map_99X_Load.Start` → `getLottery`/`getFestival` → `Init`) — observed live: lottery rebates re-claimed every ~10 min while the cloud save kept `nyl_f1_1|…`. The server strips everything except letters and digits from keys (`handlers/events.py normalize`).
+
 **Nested shapes** (mapped with `JsonMapper.ToObject<T>` on each array element. **All DTO members are C# `string`**, so every value must be a JSON *string*: a JSON number put into a string member throws `JsonException` in LitJson and kills the whole festival. Duplicate `key` values in one list throw from `Dictionary.Add`.)
 
 `gifts[]` → `HolidayLoginGiftData` (`initHolidayLoginGiftListObj` @0x294E1B8):
