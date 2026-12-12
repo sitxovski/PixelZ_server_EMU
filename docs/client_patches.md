@@ -69,6 +69,13 @@ signed and verified in a staging dir and moved into the output dir only when eve
 - `tools/build_lua_bundle.py <out>` with no module args bundles every module (festive first). Syntax-check with lupa
   (installed in the venv) before building.
 
+### Rewarded ads: the `isGetReward` latch (free_iap_ads v2, 2026-12-12)
+`ADPlayer.OnBasedVideoClosed` delivers the reward through a delayed callback (`<OnBasedVideoClosed>b__8_0` @0x20AE204):
+`reward = canGetReward (+0x20) && !isGetReward (+0x22)`, then sets `isGetReward`. Only the original `ADPlayer.Load`
+(@0x20ADB14, `sturh` = `canPlayAd:1, isGetReward:0`) clears it. v1 of our hook replaced `Load` without clearing the latch,
+so only the first ad after each game start paid out; every later ad button ended in `…ViewOver(false)` with no message.
+Traced on the device with `tools/frida/ad_trace.js` (guild salary button). All ad buttons share this code.
+
 ### Future hotfixes
 Add more Lua modules to `tools/build_lua_bundle.py` (each is appended inside `do … end` and installed from `Init`).
 The same bundle can also be delivered by our server through the original hot-update path

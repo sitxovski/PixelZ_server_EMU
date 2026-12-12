@@ -84,6 +84,12 @@ def main():
     check("bot guild has members, leader online", len(mem) >= 3 and abs(int(mem[0]["updatedat"]) - now) < 300, mem[:2])
     logs = call(a, "guild.getGuildSignLog")["data"]["logs"]
     check("bots signed today", len(logs) >= 1, logs)
+    # the guild check at server start (handlers/bots.py guild_turn): both sign-ins, donations and a chapter
+    check("bots sign with coins and gold", {"1", "2"} <= {x["type"] for x in logs}, logs[:3])
+    don = call(a, "guild.getGuildDonateLog")["data"]["logs"]
+    check("bots donate several items", len({x["goodkey"] for x in don}) >= 5, don[:3])
+    check("bots fight guild chapters", len(call(a, "guild.getGuildChapterLog")["data"]["logs"]) >= 1)
+    check("bots found / fight a guild boss", len(call(a, "guild.getGuildBossList", {"status": "0"})["data"]["boss"]) >= 1)
     call(a, "guild.quitGuild")
 
     r = call(a, "guild.createGuild", {"guild_name": "Smk" + t[-5:]})

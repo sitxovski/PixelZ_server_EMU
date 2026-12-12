@@ -119,10 +119,20 @@ User request 2026-12-06: 100 players, always online, always accepting friend / g
   leaderboards, friend lists, guild list/members.
 - Behaviour (wrappers around the normal handlers): always online (`last_seen` = game clock, thread every 60 s);
   friend requests to a bot are accepted at once; every bot friend sends one gift a day (`getNotice.friendLike`);
-  bots in a guild sign + donate daily; `bots_guild_applicants` (2) free bots apply to a real player's guild every
+  bots send 1 friend request to every real player per `bots_friend_invite_interval` (300 s) while friends + pending <
+  `friend_cap` (each bot asks a player at most once a day); `bots_guild_applicants` (2) free bots apply to a real player's guild every
   `bots_guild_apply_interval` (120 s) until members + pending applications reach the capacity (joined directly when the
-  guild has auto-accept; missed intervals are caught up on the next guild call / getNotice); bots chip at alive guild bosses (`bots_boss_damage_pct` per hour,
-  never below 10% HP); 0..`bots_daily_visits` shelter visits a day. `bots_enabled` off = they stop acting.
+  guild has auto-accept); 0..`bots_daily_visits` shelter visits a day. `bots_enabled` off = they stop acting.
+- **Guild check (user request 2026-12-12):** every `bots_guild_check_interval` (600 s) `guild_turn` lets every bot of
+  every guild check what it can still do today and do it through the normal handlers (same daily limits as players):
+  coin + gold sign-in; 6 donations and `bots_guild_chapters` (2, the client's daily count) battles in the current guild
+  chapter, spread over the day (`_due`, missed ones are caught up); guild bosses: one challenge per boss on their own,
+  the others are kept to assist - `boss_assist` runs every minute and lets `bots_boss_assist` (3) bots join while a real
+  player is fighting a boss (avg hit `bots_boss_hit_permille` of max HP); on mine fight days one run per check (max
+  `bots_mine_runs` 2) and up to `bots_mine_buffs` 3 speed buffs per guild. Bots find up to `bots_boss_finds` (2)
+  bosses a day when none is alive. In a real player's guild they stop at 10% HP and finish the boss only in its last
+  `bots_boss_finish_hours` (3) hours. Bots do not use mine debuffs on other guilds. Runs in the background thread, so
+  no client call is needed; guilds without bots and test accounts' applicants are skipped.
 - Strongest bot = **`sitxovski`** (user request 2026-12-11, `STAR_NAME` / `_ensure_star`): picked once at startup as the
   bot with the highest level (then shelter level, then lowest id), remembered in `bot_state.star_id` (a `bots_seed` change
   does not move it), raised to the top bot level + shelter level (first bot on the `base_city_level` board) and renamed

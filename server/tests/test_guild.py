@@ -245,7 +245,7 @@ def run():
     data(a, "mine.commitMineral", {"mineral": "50"})
     data(e, "mine.commitMineral", {"mineral": "30"})
     mi = data(a, "mine.getGuildMineInfo")["mine"]
-    check("mine info", mi["rank"] == 1 and mi["mineral"] == 150 and mi["buff"] == [], mi)
+    check("mine info", mi["rank"] >= 1 and mi["mineral"] == 150 and mi["buff"] == [], mi)
     re_ = data(e, "mine.getGuildMineInfo")["mine"]["rank"]
     check("mine info e", re_ >= 2 and data(e, "mine.getGuildMineRank")["rank"][re_ - 1]["guildid"] == gid2, re_)
     data(b, "mine.commitBuff", {"buff": "21", "level": "0,06"})
@@ -260,8 +260,9 @@ def run():
     check("attacker log has debuff", [x["type"] for x in data(e, "mine.getGuildMineLog")["logs"]][0] == "2")
     mr = data(e, "mine.getGuildMineRank")["rank"]
     ids = [x["guildid"] for x in mr]
-    check("mine rank order", ids[0] == gid and ids.index(gid2) > 0 and mr[0]["mineral"] == 150
-          and isinstance(mr[0]["membercount"], int) and mr[0]["level"] == "2", mr[:2])
+    own = mr[ids.index(gid)]                       # bot guilds mine too: only the relative order is ours
+    check("mine rank order", ids.index(gid2) > ids.index(gid) and own["mineral"] == 150
+          and isinstance(own["membercount"], int) and own["level"] == "2", own)
     # closed day: commits ignored
     today = time.gmtime(settings.now()).tm_wday + 1          # game clock (admin time_offset)
     settings.set("mine_fight_days", [today % 7 + 1])

@@ -16,7 +16,7 @@
 --   OnBasedVideoClosed -> OnCustomAdGetReward(true). We replace LeitingAdPlayer.Load/Play with the success callbacks,
 --   so the SDK is never called (no 15 s timeout, no paused timeScale).
 -- =====================================================================================
-local FX = { version = 1, iap = true, ads = true, installed = false }
+local FX = { version = 2, iap = true, ads = true, installed = false }
 PixelzFree = FX
 PixelzLoginListeners = PixelzLoginListeners or {}
 
@@ -60,6 +60,9 @@ function FX.install()
         if not FX.ads then return self:Load(adId, adName, isInit) end
         self.canPlayAd = true
         self.canGetReward = false
+        -- "already rewarded" latch: set by the delayed callback of OnBasedVideoClosed (@0x20AE204) and cleared only by
+        -- the original ADPlayer.Load (@0x20ADB14) we replace; without this only the first ad per launch pays out.
+        self.isGetReward = false
         log("free ad loaded: " .. tostring(adName))
         self:OnBasedVideoLoaded()
     end)

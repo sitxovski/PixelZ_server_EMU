@@ -35,8 +35,6 @@
       (moves the account to its original id + imports captured saves/profile).
 - [x] Local server implementation — `server/` (see `docs/server.md`; protocol in docs/protocol.md, API in
       docs/api_reference.md).
-- [ ] Next client rebuild: `tools/hotfix/festive.lua` got a defensive guard after the 2026-12-06 release (malformed
-      `festive_calendar` window → off instead of a Lua error in the shelter/big-map hooks); the installed APK set
-      does not contain it yet.
+- [x] Client rebuild 2026-12-12: contains the `festive.lua` guard and free_iap_ads v2 (ad reward latch), installed on the phone.
 - [x] Client redirect to our server — `assets/BuildSet.txt` (`tools/make_buildset.py`), server URL = `--server` of
       `tools/build_client.py`; verified on the phone over Tailscale (2026-12-06). See `docs/client_patches.md` patch 4.

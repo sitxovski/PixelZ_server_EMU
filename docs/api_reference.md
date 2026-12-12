@@ -659,6 +659,9 @@ generator): first pet ~6 (live owner got a pet at 6), follower ~15, stones ~15.
 - request keys: `contribution`, `exp` (+ `token` after login)
 - response: not captured live — see notes / code
 
+- Daily limits in `GuildConst..cctor` (read from the binary, 2026-12-12): coin sign-in 2000 coins → 100 exp / 50 contribution, gold
+  sign-in 15 gold → 300 / 150, mine 2 challenges + 3 buffs (+ 2 debuffs, third value) per day. Donations: 6 items of the day, 50 exp / 25 contribution
+  each, once per item (captured). Chapter battles: 2 a day (observed: the owner did 2, `guild_chapter_info` then shows 0 left).
 - Shared shapes / error handling: see `## guild.*`.
 - Client: `MyHttpUtil.guildChapterOnce(exp, contribution)` 0x1B86790 -> `ServerService.request`, **fire-and-forget**. Callers
   `V_Guild_Chapter_UI.goGuildChapterBattle` (0x2ADADD0) and `UI_GuildChapterItem.rushBtnClick` (0x2B3241C, sweep), both with exp=100, contribution=50,

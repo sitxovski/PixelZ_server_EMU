@@ -9,13 +9,16 @@ friends, guild lists/members). Behaviour on top (wrappers around the normal hand
 
 - always online: their last_seen is kept at the game clock (background thread) -> FriendPlayer.lastLoginTime,
   guild member updatedat look "just now"; leaders are never impeachable.
-- friends: a friend request to a bot is accepted at once (both directions); bots never refuse.
+- friends: a friend request to a bot is accepted at once (both directions); bots never refuse. Bots also ask real
+  players: bots_friend_invites (1) request per bots_friend_invite_interval (5 min) while the friend list has room.
 - gifts: a gift (user.likeFriend) to a bot is returned the same day; every bot friend also sends one gift per day
   (delivered via user.getNotice.friendLike — the client builds the reward mail locally, capped by its daily quota).
 - guilds: settings.bots_guilds guilds led by bots (auto-accept, so applyGuild / joinGuildQuick succeed at once).
   When a real player leads a guild, bots_guild_applicants free bots apply every bots_guild_apply_interval seconds
-  (2 per 2 min) until it is full (the leader's approve always succeeds; auto-accept guilds take them directly). Bots in any guild sign + donate once a day (guild exp, contribution, logs) and hit
-  alive guild bosses a little (never the killing blow, so the kill stays with the player).
+  (2 per 2 min) until it is full (the leader's approve always succeeds; auto-accept guilds take them directly).
+  Every bots_guild_check_interval seconds (10 min) every bot in a guild checks what it can still do today and does it
+  through the same handlers and daily limits as a player: coin + gold sign-in, all donations, guild chapter, finding
+  and fighting guild bosses, mine runs and mine buffs on fight days (see guild_turn).
 - visits: each day 0-2 bots visit the player's shelter (user.getRank visitors[]).
 All numbers are settings (admin UI). Bots are regenerated/extended by ensure_bots() at startup.
 """
@@ -24,8 +27,8 @@ import threading
 import time
 
 from .. import db, game, settings
-from ..registry import HANDLERS
-from . import guild, mail, ranks, social  # noqa: F401  (handlers to wrap must be registered first)
+from ..registry import HANDLERS, ApiError, Ctx
+from . import guild, mail, mine, ranks, social  # noqa: F401  (handlers to wrap must be registered first)
 
 settings.DEFS.update({
     "bots_enabled": (True, "Bot players act (auto-accept friends, gifts, guild sign/donate/applications, boss help, "
@@ -36,9 +39,19 @@ settings.DEFS.update({
     "bots_guilds": (8, "Number of guilds led by bots", "int"),
     "bots_guild_applicants": (2, "Bots that apply to a real player's guild per interval, until it is full", "int"),
     "bots_guild_apply_interval": (120, "Seconds between bot application batches to a real player's guild", "int"),
+    "bots_friend_invites": (1, "Friend requests bots send to every real player per interval (while there is a free slot)", "int"),
+    "bots_friend_invite_interval": (300, "Seconds between the bots' friend requests to a player", "int"),
     "bots_daily_visits": (2, "Max bot visits to a player's shelter per day", "int"),
-    "bots_boss_damage_pct": (6, "Percent of max HP all bots of a guild deal to each alive guild boss per hour "
-                                "(stops at 10% HP left)", "int"),
+    "bots_guild_check_interval": (600, "Seconds between the bots' guild checks (sign, donate, chapter, boss, mine)", "int"),
+    "bots_guild_chapters": (2, "Guild chapter (dungeon) battles per bot per day; the client gives players 2", "int"),
+    "bots_boss_finds": (2, "Guild bosses the bots of one guild find per day (only while none is alive)", "int"),
+    "bots_boss_hit_permille": (16, "Average damage of one bot boss challenge, 1/1000 of the boss's max HP "
+                                   "(scaled by the bot's level)", "int"),
+    "bots_boss_finish_hours": (3, "In a real player's guild bots leave a boss at 10% HP and finish it only in its last "
+                                  "N hours, so the player can take part (bot guilds kill freely)", "int"),
+    "bots_boss_assist": (3, "Bots that join per minute while a real player is fighting a guild boss", "int"),
+    "bots_mine_runs": (2, "Mine runs per bot per fight day (client: GuildConst.dailyMineChallengeTime = 2)", "int"),
+    "bots_mine_buffs": (3, "Mine buffs the bots of one guild buy per fight day", "int"),
 })
 
 SDK_PREFIX = "bot_"
@@ -281,15 +294,18 @@ def _ensure_guilds():
             guild.add_exp(gid, rng.randint(2000, 60000), now)
 
 
-# --------------------------------------------------------------------------------------------- always online
+# --------------------------------------------------------------------------------------------- background thread
 def _touch_loop():
     while True:
         try:
             if enabled():
                 db.x("UPDATE users SET last_seen=?, last_login=? WHERE substr(sdk_id,1,4)=?",
                      (settings.now(), settings.now(), SDK_PREFIX))
+                guilds_tick(settings.now())
+                boss_assist(settings.now())
+                friend_invites_tick(settings.now())
         except Exception as e:                           # never kill the thread
-            print("bots touch error:", e)
+            print("bots touch error:", repr(e))
         time.sleep(60)
 
 
@@ -330,6 +346,34 @@ def daily_gifts(uid, now):
          "substr(sdk_id,1,4)=?)", (uid, SDK_PREFIX))
 
 
+def friend_invites_tick(now):
+    """Every bots_friend_invite_interval seconds bots_friend_invites bots ask each real player to be friends, as long
+    as friends + pending requests < friend_cap; with no free slot they just look again next time. One bot asks the
+    same player at most once a day (a refusal is respected until tomorrow)."""
+    if not enabled():
+        return
+    r = db.q1("SELECT value FROM bot_state WHERE key='friend_invites'")
+    last = int(r["value"]) if r else 0
+    if 0 <= now - last < max(60, int(settings.get("bots_friend_invite_interval"))):
+        return
+    db.x("INSERT OR REPLACE INTO bot_state(key,value) VALUES('friend_invites',?)", (str(now),))
+    cap, per, day = int(settings.get("friend_cap")), int(settings.get("bots_friend_invites")), _day(now)
+    for u in db.q("SELECT * FROM users WHERE substr(sdk_id,1,4)<>? AND banned=0", (SDK_PREFIX,)):
+        if _is_test(u):
+            continue
+        with db.tx():
+            pending = db.q1("SELECT COUNT(*) c FROM friend_requests WHERE to_id=?", (u["id"],))["c"]
+            room = min(per, cap - social.friend_count(u["id"]) - pending)
+            if room <= 0:
+                continue
+            for b in db.q("SELECT id FROM users WHERE substr(sdk_id,1,4)=? AND id NOT IN (SELECT friend_id FROM friends "
+                          "WHERE user_id=?) AND id NOT IN (SELECT from_id FROM friend_requests WHERE to_id=?) AND "
+                          "(? || ':' || id) NOT IN (SELECT key FROM bot_daily WHERE kind='invite' AND day=?) "
+                          "ORDER BY RANDOM() LIMIT ?", (SDK_PREFIX, u["id"], u["id"], str(u["id"]), day, room)):
+                db.x("INSERT OR IGNORE INTO friend_requests(from_id,to_id,ts) VALUES(?,?,?)", (b["id"], u["id"], now))
+                _done_today("invite", "%d:%d" % (u["id"], b["id"]), now)
+
+
 def daily_visits(uid, now):
     if not enabled() or _done_today("visit", uid, now):
         return
@@ -340,34 +384,139 @@ def daily_visits(uid, now):
              (uid, b, game.display_name(game.user(b)), "visit", now))
 
 
-def guild_daily(gid, now):
-    """Bots of the guild sign + donate once a day."""
-    if not enabled() or _done_today("guild", gid, now):
+# Donation item keys (client: GuildConst.listDonateData; these six were sent by the real client on 2026-12-12 with
+# exp 50 / contribution 25 each). Sign-in and chapter amounts: docs/api_db/notes/guild.md.
+DONATE_KEYS = ("water1", "material2", "material7", "material11", "material15", "material17")
+
+
+def _guild_bots(gid):
+    return db.q("SELECT u.* FROM guild_members m JOIN users u ON u.id=m.user_id "
+                "WHERE m.guild_id=? AND substr(u.sdk_id,1,4)=? ORDER BY u.id", (gid, SDK_PREFIX))
+
+
+def _is_test(u) -> bool:
+    """Accounts of server/tests (their guilds stay isolated from bots)."""
+    return str(u["sdk_id"]).startswith(("smoke_a_", "smoke_b_", "gt_", "adm_"))
+
+
+def _do(fn, u, now, **params) -> bool:
+    """One action of bot u through the normal API handler: True if allowed, False if the server refuses (limit used up)."""
+    ctx = Ctx(method="bot", params={k: str(v) for k, v in params.items()}, now=now, lang="en", ip="", headers={}, user=u)
+    try:
+        fn(ctx)
+        return True
+    except ApiError:
+        return False
+
+
+def _logged(kind, u, day):
+    return [(r["type"], r["goodkey"]) for r in
+            db.q("SELECT type, goodkey FROM guild_logs WHERE user_id=? AND kind=? AND day=?", (u["id"], kind, day))]
+
+
+def _due(total, u, now) -> int:
+    """How many of `total` daily actions bot u should have done by now: spread over the day with a per-bot phase (so
+    the guild sees donations / battles all day long); whatever was missed while the server was off is caught up."""
+    return min(total, int(total * 1.15 * (now % 86400) / 86400.0 + (u["id"] * 37 % 97) / 97.0) + 1)
+
+
+def _boss_turn(g, u, now, rng, own, assist=0):
+    """At most one challenge per call, on the boss with the least HP left that the bot may still challenge. In a real
+    player's guild a bot uses one challenge per boss on its own and keeps the rest to assist players (boss_assist) or
+    for the boss's last hours. assist = id of the boss a player is fighting (only that one is attacked)."""
+    for b in sorted((b for b in guild.guild_bosses(g["id"], now) if guild.alive(b, now)), key=lambda b: int(b["hp"])):
+        if assist and b["id"] != assist:
+            continue
+        top, hp = int(b["max_hp"]), int(b["hp"])
+        dmg = int(top * int(settings.get("bots_boss_hit_permille")) / 1000.0 * rng.uniform(0.5, 1.5)
+                  * (0.6 + int(u["level"]) / 60.0))
+        if not own and int(b["expire_time"]) - now > 3600 * int(settings.get("bots_boss_finish_hours")):
+            if not assist and guild.boss_times_left(b, u["id"]) < int(settings.get("guild_boss_times")):
+                continue
+            dmg = min(dmg, hp - top // 10)                  # leave the kill to the player while there is time
+        if dmg <= 0:
+            continue
+        if _do(guild.check_challenge, u, now, cache_id=b["id"]):
+            _do(guild.commit_boss_damage, u, now, cache_id=b["id"], damage=dmg)
+            return
+
+
+def boss_assist(now):
+    """Called every minute: when a real player hit a guild boss in the last 2 minutes, some bots join the fight."""
+    for r in db.q("SELECT DISTINCT b.guild_id gid, b.id boss FROM guild_boss_logs l JOIN guild_bosses b ON b.id=l.boss "
+                  "JOIN users u ON u.id=l.user_id WHERE l.type=3 AND l.ts>? AND b.kill_time=0 AND b.expire_time>? "
+                  "AND substr(u.sdk_id,1,4)<>?", (now - 120, now, SDK_PREFIX)):
+        g, bots = db.q1("SELECT * FROM guilds WHERE id=?", (r["gid"],)), _guild_bots(r["gid"])
+        rng = random.Random()
+        for u in rng.sample(bots, min(len(bots), int(settings.get("bots_boss_assist")))):
+            _boss_turn(g, u, now, rng, False, assist=r["boss"])
+
+
+def _mine_turn(g, u, now, rng, day):
+    """One mine run per check on fight days; the first bots also buy one speed buff each (guild_buff types 21 / 10)."""
+    r = db.q1("SELECT activities FROM mine_member_day WHERE guild_id=? AND day=? AND user_id=?", (g["id"], day, u["id"]))
+    if r is not None and int(r["activities"]) >= int(settings.get("bots_mine_runs")):
         return
-    g = db.q1("SELECT * FROM guilds WHERE id=?", (gid,))
+    n = db.q1("SELECT COUNT(*) c, COALESCE(SUM(b.from_user=?),0) own FROM mine_buffs b JOIN users x ON x.id=b.from_user "
+              "WHERE b.guild_id=? AND b.day=? AND b.kind=1 AND substr(x.sdk_id,1,4)=?", (u["id"], g["id"], day, SDK_PREFIX))
+    if n["c"] < int(settings.get("bots_mine_buffs")) and not n["own"]:
+        typ, lv = rng.choice([(21, "0.03"), (21, "0.06"), (10, "0.01"), (10, "0.02")])
+        _do(mine.commit_buff, u, now, buff=typ, level=lv)
+    _do(mine.commit_activity, u, now)
+    _do(mine.commit_mineral, u, now, mineral=rng.randint(40, 80) + int(u["level"]))
+
+
+def guild_turn(gid, now):
+    """Every bot of the guild checks what it can still do today and does it (called every bots_guild_check_interval)."""
+    g = db.q1("SELECT g.*, u.sdk_id lead_sdk FROM guilds g JOIN users u ON u.id=g.leader_id WHERE g.id=?", (gid,))
     if g is None:
         return
-    rng = random.Random(hash((gid, _day(now))))
-    day = _day(now)
-    members = db.q("SELECT m.user_id FROM guild_members m JOIN users u ON u.id=m.user_id "
-                   "WHERE m.guild_id=? AND substr(u.sdk_id,1,4)=?", (gid, SDK_PREFIX))
-    for m in members:
-        if rng.random() < 0.85:
-            u = game.user(m["user_id"])
-            typ = 2 if rng.random() < 0.3 else 1
-            exp, con = (300, 150) if typ == 2 else (100, 50)
-            ts = now - rng.randint(0, 6 * 3600)
-            guild.add_exp(gid, exp, now)
-            db.x("UPDATE guild_members SET contribution=contribution+? WHERE user_id=?", (con, m["user_id"]))
-            db.x("INSERT INTO guild_logs(guild_id,kind,day,user_id,name,type,goodkey,exp,contribution,ts) "
-                 "VALUES(?,?,?,?,?,?,?,?,?,?)", (gid, "sign", day, u["id"], game.display_name(u), typ, "", exp, con, ts))
-            if rng.random() < 0.5:
-                key = rng.choice(["material12", "material13", "material14", "other1", "other2"])
-                db.x("UPDATE guild_members SET contribution=contribution+20 WHERE user_id=?", (m["user_id"],))
-                guild.add_exp(gid, 40, now)
-                db.x("INSERT INTO guild_logs(guild_id,kind,day,user_id,name,type,goodkey,exp,contribution,ts) "
-                     "VALUES(?,?,?,?,?,?,?,?,?,?)",
-                     (gid, "donate", day, u["id"], game.display_name(u), 0, key, 40, 20, ts + 30))
+    own = str(g["lead_sdk"]).startswith(SDK_PREFIX)
+    rng, day = random.Random(), _day(now)
+    bots = _guild_bots(gid)
+    rng.shuffle(bots)
+    if bots and not any(guild.alive(b, now) for b in guild.guild_bosses(gid, now)):
+        day_start = now - now % 86400
+        found = db.q1("SELECT COUNT(*) c FROM guild_bosses b JOIN users u ON u.id=b.finder_id WHERE b.guild_id=? AND "
+                      "b.created>=? AND substr(u.sdk_id,1,4)=?", (gid, day_start, SDK_PREFIX))["c"]
+        if found < int(settings.get("bots_boss_finds")):
+            _do(lambda ctx: guild.spawn_boss(ctx, g), bots[0], now)
+    mine_day, mine_open = mine.fight_day(now)
+    for u in bots:
+        signed = {t for t, _ in _logged("sign", u, day)}
+        for typ, exp, con in ((1, 100, 50), (2, 300, 150)):          # coin and gold sign-in
+            if typ not in signed:
+                _do(guild.sign, u, now, type=typ, exp=exp, contribution=con)
+        donated = {k for _, k in _logged("donate", u, day)}
+        left = [k for k in DONATE_KEYS if k not in donated]
+        for key in rng.sample(left, max(0, _due(len(DONATE_KEYS), u, now) - len(donated))):
+            _do(guild.donate, u, now, goodkey=key, exp=50, contribution=25)
+        # A real battle in the guild's current chapter (advances its progress), not a sweep of a finished one.
+        for _ in range(_due(int(settings.get("bots_guild_chapters")), u, now) - len(_logged("chapter", u, day))):
+            _do(guild.commit_chapter, u, now, exp=100, contribution=50)
+        _boss_turn(g, u, now, rng, own)
+        if mine_open:
+            _mine_turn(g, u, now, rng, mine_day)
+
+
+def guilds_tick(now, force=False):
+    """Applicants for real players' guilds (own interval) + the bots' guild check when it is due."""
+    if not enabled():
+        return
+    gids = [r["id"] for r in db.q("SELECT id FROM guilds ORDER BY id")]
+    for gid in gids:
+        with db.tx():
+            guild_applicants_tick(gid, now)
+    r = db.q1("SELECT value FROM bot_state WHERE key='guild_check'")
+    last = int(r["value"]) if r else 0
+    if not force and 0 <= now - last < max(60, int(settings.get("bots_guild_check_interval"))):   # clock set back: run
+        return
+    db.x("INSERT OR REPLACE INTO bot_state(key,value) VALUES('guild_check',?)", (str(now),))
+    for gid in gids:
+        try:
+            guild_turn(gid, now)                             # every action is its own transaction (normal handlers)
+        except Exception as e:
+            print("bots guild %s error: %r" % (gid, e))
 
 
 def guild_applicants_tick(gid, now):
@@ -380,8 +529,7 @@ def guild_applicants_tick(gid, now):
     if g is None:
         return
     lu = game.user(g["leader_id"])
-    test_acc = lu is not None and str(lu["sdk_id"]).startswith(("smoke_a_", "smoke_b_", "gt_", "adm_"))  # keep other server tests isolated
-    if lu is None or str(lu["sdk_id"]).startswith(SDK_PREFIX) or test_acc:
+    if lu is None or str(lu["sdk_id"]).startswith(SDK_PREFIX) or _is_test(lu):
         return
     interval = max(10, int(settings.get("bots_guild_apply_interval")))
     per = max(0, int(settings.get("bots_guild_applicants")))
@@ -406,37 +554,6 @@ def guild_applicants_tick(gid, now):
             db.x("INSERT OR IGNORE INTO guild_applies(user_id,guild_id,ts) VALUES(?,?,?)", (b, gid, now))
         else:
             guild.add_member(b, gid, now)
-
-
-def guild_boss_tick(gid, now):
-    """Bots chip at alive bosses of their guild (time-based; never below 10% HP)."""
-    if not enabled():
-        return
-    bots = [r["user_id"] for r in db.q("SELECT m.user_id FROM guild_members m JOIN users u ON u.id=m.user_id "
-                                       "WHERE m.guild_id=? AND substr(u.sdk_id,1,4)=?", (gid, SDK_PREFIX))]
-    if not bots:
-        return
-    key = "boss_tick_%d" % gid
-    r = db.q1("SELECT value FROM bot_state WHERE key=?", (key,))
-    last = int(r["value"]) if r else now
-    db.x("INSERT OR REPLACE INTO bot_state(key,value) VALUES(?,?)", (key, str(now)))
-    hours = max(0.0, (now - last) / 3600.0)
-    if hours <= 0:
-        return
-    pct = int(settings.get("bots_boss_damage_pct"))
-    rng = random.Random(hash((gid, now)))
-    for b in db.q("SELECT * FROM guild_bosses WHERE guild_id=? AND hp>0 AND expire_time>?", (gid, now)):
-        floor = int(b["max_hp"]) // 10
-        dmg = min(int(b["hp"]) - floor, int(int(b["max_hp"]) * pct / 100.0 * hours))
-        if dmg <= 0:
-            continue
-        who = rng.choice(bots)
-        name = game.display_name(game.user(who))
-        db.x("UPDATE guild_bosses SET hp=hp-? WHERE id=?", (dmg, b["id"]))
-        db.x("INSERT INTO guild_boss_users(boss,user_id,used,damage) VALUES(?,?,1,?) "
-             "ON CONFLICT(boss,user_id) DO UPDATE SET damage=damage+excluded.damage", (b["id"], who, dmg))
-        db.x("INSERT INTO guild_boss_logs(boss,user_id,username,type,percent,ts) VALUES(?,?,?,3,?,?)",
-             (b["id"], who, name, dmg * 100.0 / max(1, int(b["max_hp"])), now))
 
 
 # --------------------------------------------------------------------------------------------- wrappers
@@ -482,12 +599,9 @@ def _pre_rank(ctx):
 
 def _pre_guild(ctx):
     m, g = guild.guild_of(ctx.uid)
-    with db.tx():
-        for row in db.q("SELECT id FROM guilds"):                # all guilds with bots act daily (cheap: once/day)
-            guild_daily(row["id"], ctx.now)
-        if g is not None:
+    if g is not None:
+        with db.tx():
             guild_applicants_tick(g["id"], ctx.now)
-            guild_boss_tick(g["id"], ctx.now)
 
 
 for _m in ("user.sendFriendRequest",):
